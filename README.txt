@@ -1,0 +1,4 @@
+CLASS QUEST V2 — Adventure Engine
+Ouvrir index.html ou publier sur GitHub Pages (recommandé pour la synchronisation). Autoriser les fenêtres contextuelles. Ouvrir la projection puis déplacer cette fenêtre vers le vidéoprojecteur. Les données restent dans le navigateur ; utiliser des pseudonymes. Exporter les scénarios depuis l’atelier. L’export global est une archive JSON, pas encore réimportable dans l’interface. Les huit univers utilisent des palettes et symboles provisoires. Les parcours à embranchements sont collectifs, les pouvoirs sont principalement déclenchés manuellement. Aucun serveur requis. La V2 utilise un stockage distinct de la V1.
+
+Version illustrée : conserver le dossier assets à côté de index.html. L6 est une illustration statique, les commandes fonctionnelles sont distinctes.
