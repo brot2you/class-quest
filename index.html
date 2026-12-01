@@ -1,15 +1,1683 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class Quest — Espace professeur</title><link rel="icon" href="assets/l3-icone.webp"><link rel="apple-touch-icon" href="assets/l3-icone.webp"><style>
-*{box-sizing:border-box}body{margin:0;background:#111827;color:#eee8db;font:16px system-ui}header,nav,main{padding:18px}header{background:#202b40;display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1,h2,h3{margin:0 0 12px}h1{font-family:Georgia;color:#f3ce83}nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #43516a}main{max-width:1400px;margin:auto}button,input,select,textarea{font:inherit;background:#26344b;color:#fff;border:1px solid #53647b;border-radius:8px;padding:9px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(1.25)}button:disabled{opacity:.4;cursor:default}.primary{background:#e8bc69;color:#211b13;font-weight:bold}.panel{background:#202b40;border:1px solid #40506a;border-radius:14px;padding:18px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.muted,small{color:#b9c5d8}label{display:block;margin:10px 0}textarea{width:100%;min-height:75px}.ok{background:#21654d}.abs{opacity:.55}.map{position:relative;min-height:360px;background:radial-gradient(ellipse at 50% 40%,var(--accent,#67513a),#101827 75%);border-radius:16px;overflow:hidden;border:1px solid #64748b}.map svg{position:absolute;width:100%;height:100%;inset:0}.node{position:absolute;transform:translate(-50%,-50%);width:90px;min-height:70px;text-align:center;background:#202b40;border:2px solid #68778b;border-radius:12px;padding:7px;font-size:12px;overflow-wrap:anywhere}.node b{display:block;font-size:25px}.node.active{border-color:#ffe3a0;box-shadow:0 0 25px #f4cb70}.node.visited{border-color:#55c49b}.node.locked{opacity:.65}.hero{font-size:clamp(25px,5vw,58px);text-align:center;padding:12px}.project{max-width:1600px}.project .map{height:45vh}.project h2{text-align:center;font-size:clamp(24px,4vw,48px)}.project .mission{text-align:center;font-size:clamp(18px,2.5vw,32px);white-space:pre-wrap}.bar{height:12px;background:#34445b;border-radius:12px;overflow:hidden}.bar i{display:block;height:100%;background:#e8bc69}.event{background:#e8bc69;color:#211b13;text-align:center;font-size:24px;padding:14px;border-radius:12px;animation:pop .4s}@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}a{color:#f3ce83}img{max-width:100%;max-height:300px;object-fit:contain} @media(max-width:600px){main{padding:10px}.node{width:65px;font-size:10px}.node b{font-size:20px}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Class Quest — by BROT2YOU</title>
+<meta name="description" content="Class Quest : transformez vos séances en aventures. Gratuit, sans compte, données dans le navigateur.">
+<link rel="icon" href="assets/l3-icone.webp">
+<link rel="apple-touch-icon" href="assets/l3-icone.webp">
+<meta name="theme-color" content="#0d1b45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:#f7efd9;background:#0b1430;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body:before{content:'';position:fixed;left:0;top:0;right:0;bottom:0;background:#0b1430 url(assets/fond.webp) center/cover no-repeat;z-index:-1}
+img{max-width:100%}
+img.ic{width:28px;height:30px;vertical-align:middle;flex:none}
+.lvl img.ic{width:26px;height:28px}
+button{font-family:inherit}
+a{color:#ffd774}
+.hidden{display:none!important}
 
-header[hidden],nav[hidden]{display:none!important}header .brand{width:240px;max-width:65vw;height:auto;border-radius:8px}header .seal{width:54px;height:54px}header .version{flex:1}.welcome{max-width:1100px;margin:auto}.welcome-banner{display:block;width:100%;max-height:none;border-radius:14px}.welcome-actions{justify-content:center;margin:18px 0}.welcome-actions button{padding:12px 20px}.welcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.welcome-grid img{width:100%;max-height:none;border-radius:10px}.welcome-grid figure{margin:0}.welcome-grid figcaption{padding:8px;color:#b9c5d8}.project-brand{display:block;width:180px;margin:0 auto 8px;border-radius:8px}@media(max-width:600px){.welcome-grid{grid-template-columns:1fr}}
- .cq-icon{width:36px;height:36px;object-fit:contain;vertical-align:middle;border-radius:8px;flex-shrink:0}button:has(.cq-icon){display:inline-flex;align-items:center;gap:7px;justify-content:center}nav button .cq-icon{width:46px;height:46px} @media(max-width:600px){nav button .cq-icon{width:32px;height:32px}}</style><style>
-:root{color-scheme:dark;--gold:#edc77d;--ink:#0c1424;--surface:#172338;--line:#34435b}body{background:radial-gradient(ellipse at 80% 0,#223550 0,transparent 48%),var(--ink);font:15px/1.5 system-ui;color:#f3f0e9}header{position:sticky;top:0;z-index:5;height:76px;padding:12px 26px;background:#101b2c;border-bottom:1px solid var(--line);flex-wrap:nowrap}header .brand{width:172px;max-height:52px;object-fit:contain}header .version{font-size:12px;color:#aab8cd;letter-spacing:.08em}header button{margin-left:auto}nav{position:fixed;top:76px;bottom:0;left:0;width:230px;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:24px 14px;background:#101b2c;border-right:1px solid var(--line);border-bottom:0;z-index:4}nav button{justify-content:flex-start!important;text-align:left;background:transparent;border:1px solid transparent;padding:10px 12px;min-height:48px}nav button.primary{background:#29364a;color:var(--gold);border-color:#6e6049;box-shadow:inset 3px 0 var(--gold)}nav button .cq-icon{width:28px;height:28px}main{margin:0 0 0 230px;max-width:none;padding:28px clamp(18px,3vw,48px)}h1,h2,h3{letter-spacing:-.025em}h2{font-size:23px}h3{font-size:17px}button,input,select,textarea{border-radius:9px;background:#202e44;border-color:#43536c;padding:9px 12px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.primary{background:linear-gradient(135deg,#f3d28e,#d5a451);color:#211b13;border-color:#e6bc70}.panel{background:linear-gradient(145deg,#1c2a40,#152136);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #0002}.panel .panel{background:#111d30;box-shadow:none;padding:12px}.context{display:flex;gap:16px;flex-wrap:wrap;align-items:end;padding:14px 18px;margin-bottom:24px;background:#142034;border:1px solid var(--line);border-radius:12px}.context label{margin:0;display:grid;gap:4px;color:#aebdd0;font-size:12px;flex:1;min-width:140px}.context select{width:100%;font-size:14px}.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:700}.home-title{font-size:clamp(28px,4vw,42px);margin:5px 0 20px;font-family:Georgia;color:#f5e5c4}.campaign{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow:hidden;padding:0;min-height:260px}.campaign-copy{padding:30px;align-self:center}.campaign-art{min-height:220px;background:linear-gradient(90deg,#172338 0%,transparent 35%),url('assets/l4-banniere.webp') center/cover no-repeat}.campaign h2{font-size:clamp(24px,3vw,36px);margin:10px 0}.campaign .bar{margin:18px 0 6px}.home-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.home-tool{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;text-align:left;gap:8px;padding:20px;min-height:150px;background:#172338;border:1px solid var(--line);border-radius:14px}.home-tool .cq-icon{width:46px;height:46px}.home-tool strong{font-size:17px}.home-tool small{font-weight:400}.home-section{margin:28px 0 12px}.regie-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}.regie-layout>section:last-child{position:sticky;top:100px}.map{min-height:300px;background:radial-gradient(ellipse at 50% 40%,var(--accent),#101827 85%)}.node{border-radius:10px;background:#142034}.project{margin:auto;max-width:1600px;padding:18px 30px}.project .project-brand{width:110px}.project .hero{font-size:clamp(24px,3vw,42px);padding:4px}.project .map{height:42vh}.project .mission{margin-top:14px}.cq-icon{width:25px;height:25px;border-radius:4px}summary{cursor:pointer;font-weight:600}label input:not([type=checkbox]):not([type=range]),label select{margin-left:6px} @media(max-width:1000px){.regie-layout{grid-template-columns:1fr}.regie-layout>section:last-child{position:static}.home-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){header{height:64px;padding:8px 14px}header .brand{width:125px}header .version{display:none}header button{font-size:12px}nav{top:auto;bottom:0;width:100%;height:auto;flex-direction:row;justify-content:space-around;gap:2px;padding:6px 3px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);overflow-x:auto}nav button{flex:1;min-width:0;flex-direction:column!important;justify-content:center!important;gap:3px!important;font-size:9px;padding:5px 2px;text-align:center}nav button .cq-icon{width:24px;height:24px}main{margin:0;padding:16px 12px 100px}.campaign{grid-template-columns:1fr}.campaign-art{order:-1;min-height:120px;background:linear-gradient(0deg,#172338,transparent 40%),url('assets/l4-banniere.webp') center/cover}.campaign-copy{padding:20px}.home-tool{min-height:120px;padding:14px}.context{gap:8px;padding:10px}.context label{min-width:100px}.project{padding:12px}.project .map{min-height:240px}}
-</style><header><img class="brand" src="assets/l1-logo.webp" alt="CLASS QUEST"><span class="version">ESPACE PROFESSEUR</span><button onclick="project()">▣ Ouvrir la projection</button></header><nav id="nav"></nav><main id="app"></main><script>
-'use strict';const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),copy=v=>JSON.parse(JSON.stringify(v));const themes=[['Dungeon Quest','🏰','🗝️','Pièces d’or','#74532e'],['Pirate Quest','🏝️','🧭','Doublons','#236b75'],['Space Quest','🪐','💠','Crédits','#423b91'],['Mystery Quest','🏚️','🔎','Jetons','#59436c'],['Magic Quest','🌳','🔮','Cristaux','#28644d'],['Lost Civilizations','🏛️','🏺','Artefacts','#93632e'],['Ocean Quest','🌊','🐚','Perles','#235a91'],['Time Quest','⏳','⚙️','Chronons','#75518a']];const em=['🐉','🦅','🦁','🐺','🦊','🦉','🐻','🦋','🐯','🐬','🐸','🦌'];const initialItems=[['Indice magique','🔮',15,'Révéler un indice'],['Temps bonus','⏳',20,'Ajouter 60 secondes'],['Seconde chance','✨',25,'Reprendre une réponse'],['Fragment','🧩',10,'Assembler la carte'],['Relique','💎',50,'Trésor'],['Alliance','🤝',20,'Coopérer avec une équipe']].map(([name,icon,price,effect])=>({id:uid(),name,icon,price,effect}));function makeClass(n=28,g=7){return {id:uid(),name:'Ma classe',groups:Array.from({length:g},(_,i)=>({id:uid(),name:'Équipe '+(i+1),icon:em[i%12],students:Array.from({length:Math.floor(n/g)+(i<n%g?1:0)},(_,j)=>({id:uid(),name:'Élève '+(i+1)+'-'+(j+1),absent:false}))}))}}function makeAdventure(){let steps=['La porte oubliée','La bibliothèque','La salle des échos','Le pont enchanté','Le trésor'].map((name,i)=>({id:uid(),name,task:['Réactivez les connaissances.','Lisez le document et échangez.','Écoutez et mettez en commun.','Réalisez la production.','Faites le bilan.'][i],story:'Une nouvelle mission vous attend.',icon:['🚪','📜','🔮','🌉','🏆'][i],x:[12,32,52,72,88][i],y:[70,30,70,30,65][i],next:[],mode:'individual',threshold:100,reward:10,resource:'',kind:'main'}));steps.forEach((s,i)=>{if(steps[i+1])s.next=[steps[i+1].id]});return {id:uid(),name:'Le secret du donjon',theme:0,steps,items:copy(initialItems),background:''}}let c0=makeClass(),a0=makeAdventure();const KEY='classquest-v2';let state={classes:[c0],adventures:[a0],cid:c0.id,aid:a0.id,runs:{}};try{let s=JSON.parse(localStorage.getItem(KEY));if(s?.classes?.length&&s?.adventures?.length)state=s}catch{}let tab='home',editStep='',projected=new URLSearchParams(location.search).has('projection'),channel;try{channel=new BroadcastChannel(KEY);channel.onmessage=e=>{if(projected){state=e.data;render()}}}catch{}window.addEventListener('storage',e=>{if(projected&&e.key===KEY&&e.newValue){state=JSON.parse(e.newValue);render()}});function C(){return state.classes.find(c=>c.id===state.cid)||state.classes[0]}function A(){return state.adventures.find(a=>a.id===state.aid)||state.adventures[0]}function R(){let k=C().id+':'+A().id;return state.runs[k]??=( {step:A().steps[0].id,visited:[],checks:{},wallet:{},event:'',end:0,remaining:0,finished:false})}function S(){return A().steps.find(s=>s.id===R().step)||A().steps[0]}function W(id){return R().wallet[id]??={gold:0,xp:0,items:{}}}function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Sauvegarde locale impossible : exportez vos données.')}channel?.postMessage(state)}function update(){save();render()}function project(){window.open(location.href.split('?')[0]+'?projection=1','cqProjection');save()}function setTab(t){tab=t;render()}function selectContext(k,v){state[k]=v;editStep='';update()}const iconMap={'Accueil':'p01-1','Mes classes':'p01-5','Inventaires':'p01-3','Bibliothèque':'p02-4','Mes aventures':'p01-2','Valider groupe':'p04-1','Valider la classe':'p04-1','✓ Classe validée':'p04-1','Pause':'p04-2','Reprendre':'p04-3','Forcer':'p04-5','Recommencer la campagne':'p04-6','Nouvelle aventure':'p01-2','Offrir':'p03-5','+10 XP':'p03-2','+10 monnaie':'p02-3','🏆 Bravo !':'p03-1','🎁 Coffre découvert':'p02-3',};function ico(id){return id?`<img class="cq-icon" src="assets/icons/${id}.webp" alt="" aria-hidden="true">`:''}function btn(t,js,cl=''){return `<button class="${cl}" onclick="${js}">${ico(iconMap[t])}${esc(t)}</button>`}function field(label,value,js,type='text'){return `<label>${esc(label)}<input type="${type}" value="${esc(value)}" onchange="${js}"></label>`}function options(arr,val){return arr.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(t)}</option>`).join('')}function checks(){return R().checks[S().id]??={}}function active(g){return g.students.filter(s=>!s.absent)}function progress(){let s=S(),ch=checks(),g=C().groups.filter(g=>active(g).length);let ids=s.mode==='group'?g.map(g=>g.id):s.mode==='class'||s.mode==='free'?['class']:g.flatMap(g=>active(g).map(s=>s.id));let n=ids.filter(id=>ch[id]).length;return {n,total:ids.length,p:ids.length?Math.round(n/ids.length*100):100}}function toggle(id){checks()[id]=!checks()[id];update()}function groupCheck(id){let g=C().groups.find(g=>g.id===id);active(g).forEach(s=>checks()[s.id]=true);update()}function advance(id,force=false){let r=R(),s=S();if(r.finished)return;if(!force&&progress().p<s.threshold)return;if(force&&!confirm('Valider manuellement cette étape ?'))return;if(!r.visited.includes(s.id)){r.visited.push(s.id);C().groups.filter(g=>active(g).length).forEach(g=>{W(g.id).gold+=Number(s.reward)||0;W(g.id).xp+=10})}r.event=id?'Passage débloqué !':'Aventure accomplie !';r.end=0;r.remaining=0;if(id)r.step=id;else r.finished=true;update()}function event(t){R().event=t;update()}function timer(n){R().end=Date.now()+n*1000;R().remaining=0;update()}function pause(){R().remaining=Math.max(0,Math.ceil((R().end-Date.now())/1000));R().end=0;update()}function tick(){let r=R(),n=r.end?Math.max(0,Math.ceil((r.end-Date.now())/1000)):r.remaining||0;let el=$('clock');if(el)el.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}setInterval(tick,250);
-function map(editor=false){let a=A(),r=R(),th=themes[a.theme]||themes[0];return `<div class="map" style="--accent:${th[4]};${a.background&&safeUrl(a.background)?`background-image:linear-gradient(#10182755,#10182755),url('${esc(a.background)}');background-size:cover`:''}"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${a.steps.flatMap(s=>s.next.map(id=>a.steps.find(t=>t.id===id)).filter(Boolean).map(t=>`<line x1="${s.x}" y1="${s.y}" x2="${t.x}" y2="${t.y}" stroke="#d7b575" stroke-width=".7" stroke-dasharray="2 1"/>`)).join('')}</svg>${a.steps.map(s=>`<${editor?'button':'div'} class="node ${s.id===r.step?'active':r.visited.includes(s.id)?'visited':'locked'}" style="left:${s.x}%;top:${s.y}%" ${editor?`onclick="editStep='${s.id}';render()"`:''}><b>${esc(editor||s.id===r.step||r.visited.includes(s.id)?s.icon:'🔒')}</b>${esc(s.name)}</${editor?'button':'div'}>`).join('')}</div>`}function safeUrl(u){return /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(u)&&!/[\s'"()<>]/.test(u)}function resource(s){if(!safeUrl(s.resource))return '';return `<p><a href="${esc(s.resource)}" target="_blank" rel="noopener">Ouvrir le document pédagogique</a></p>`}function projection(){document.querySelector('header').hidden=true;$('nav').hidden=true;$('app').className='project';let a=A(),s=S(),r=R(),th=themes[a.theme],p=progress();$('app').innerHTML=`<img class="project-brand" src="assets/l1-logo.webp" alt="Class Quest"><div class="hero">${th[1]} ${esc(a.name)}</div>${r.event?`<div class="event">${esc(r.event)}</div>`:''}<h2>${r.finished?'🏆 Aventure accomplie':esc(s.name)}</h2>${map()}<div class="panel mission">${esc(s.story)}<br>${esc(s.task)}${resource(s)}<div id="clock"></div></div><div class="bar"><i style="width:${p.p}%"></i></div><p style="text-align:center">Progression collective · ${p.p}%</p><div class="row" style="justify-content:center">${C().groups.map(g=>`<span>${esc(g.icon)} ${esc(g.name)} · ${W(g.id).gold} ${th[3]}</span>`).join('')}</div>`;tick()}
-function regie(){let s=S(),r=R(),p=progress(),a=A();return `<div class="grid regie-layout"><section class="panel"><h2>${esc(s.name)}</h2><p>${esc(s.task)}</p>${resource(s)}<div class="bar"><i style="width:${p.p}%"></i></div><p>${p.n}/${p.total} validations · objectif ${s.threshold}%</p>${s.mode==='individual'?C().groups.map(g=>`<div class="panel"><div class="row"><b>${esc(g.icon)} ${esc(g.name)}</b>${btn('Valider groupe',`groupCheck('${g.id}')`)}</div><div class="row">${g.students.map(t=>`<button ${t.absent?'disabled':''} class="${t.absent?'abs':checks()[t.id]?'ok':''}" onclick="toggle('${t.id}')">${esc(t.name)} ${t.absent?'(abs.)':checks()[t.id]?'✓':''}</button>`).join('')}</div></div>`).join(''):s.mode==='group'?C().groups.map(g=>`<button class="${checks()[g.id]?'ok':''}" onclick="toggle('${g.id}')">${esc(g.name)}</button>`).join(' '):btn(checks().class?'✓ Classe validée':'Valider la classe',"toggle('class')",checks().class?'ok':'')}<div class="row">${(s.next.length?s.next:['']).map(id=>`<button class="primary" ${p.p<s.threshold||r.finished?'disabled':''} onclick="advance('${id}')">${ico('p04-3')}${id?'Vers '+esc(a.steps.find(t=>t.id===id)?.name):'Terminer'}</button>${btn('Forcer',`advance('${id}',true)`)}`).join('')}</div></section><section class="panel">${map()}<h3>Chronomètre <span id="clock"></span></h3><div class="row"><input id="minutes" type="number" min="1" max="120" value="5" style="width:80px">${btn('Démarrer',"timer(Math.max(1,Math.min(120,Number($('minutes').value)||5))*60)")}${btn('Pause','pause()')}${btn('Reprendre','timer(R().remaining)')}</div><h3>Événements</h3><div class="row">${['🗝️ Clé obtenue','🎁 Coffre découvert','✨ Pouvoir bonus','📜 Indice révélé','🏆 Bravo !'].map(t=>btn(t,`event('${t}')`)).join('')}${btn('Effacer',"event('')")}</div><div class="row"><input id="customEvent" placeholder="Événement libre">${btn('Projeter',"event($('customEvent').value)")}</div>${btn('Recommencer la campagne',"if(confirm('Effacer cette progression ?')){delete state.runs[C().id+':'+A().id];update()}")}</section></div>`}
-function classes(){return `<section class="panel"><h2>Mes classes</h2><div class="row"><input id="cn" placeholder="Nom de classe"><input id="ns" type="number" min="1" max="100" value="28"><input id="ng" type="number" min="1" max="30" value="7"><select id="dist"><option value="auto">Équilibrée</option><option value="random">Aléatoire</option></select>${btn('Créer la classe','newClass()','primary')}</div><small>Nom · nombre d’élèves · nombre de groupes</small></section><section class="panel">${field('Nom de la classe',C().name,'C().name=this.value;update()')}<div class="row">${btn('Ajouter un groupe','C().groups.push({id:uid(),name:"Nouvelle équipe",icon:"🛡️",students:[]});update()')}${btn('Mélanger les élèves','shuffle()')}</div></section><div class="grid">${C().groups.map(g=>`<section class="panel">${field('Équipe',g.name,`group('${g.id}').name=this.value;update()`)}${field('Blason',g.icon,`group('${g.id}').icon=this.value;update()`)}${g.students.map(t=>`<div class="row"><input style="width:130px" value="${esc(t.name)}" onchange="student('${t.id}').name=this.value;update()"><label><input type="checkbox" ${t.absent?'checked':''} onchange="student('${t.id}').absent=this.checked;update()">Absent</label><select onchange="move('${t.id}',this.value)">${options(C().groups.map(x=>[x.id,x.name]),g.id)}</select>${btn('×',`if(confirm('Retirer cet élève ?')){group('${g.id}').students=group('${g.id}').students.filter(x=>x.id!=='${t.id}');update()}`)}</div>`).join('')}${btn('+ Élève',`group('${g.id}').students.push({id:uid(),name:'Nouvel élève',absent:false});update()`)}</section>`).join('')}</div>`}function group(id){return C().groups.find(g=>g.id===id)}function student(id){return C().groups.flatMap(g=>g.students).find(s=>s.id===id)}function move(id,to){let t=student(id);C().groups.forEach(g=>g.students=g.students.filter(s=>s.id!==id));group(to).students.push(t);update()}function shuffle(){let all=C().groups.flatMap(g=>g.students);for(let i=all.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}C().groups.forEach(g=>g.students=[]);all.forEach((s,i)=>C().groups[i%C().groups.length].students.push(s));update()}function newClass(){let n=Math.max(1,Math.min(100,Number($('ns').value)||1)),g=Math.max(1,Math.min(n,30,Number($('ng').value)||1)),c=makeClass(n,g),random=$('dist').value==='random';c.name=$('cn').value||'Classe '+(state.classes.length+1);state.classes.push(c);state.cid=c.id;if(random)shuffle();else update()}
-function editor(){let a=A(),s=a.steps.find(s=>s.id===editStep)||a.steps[0];editStep=s.id;return `<section class="panel"><h2>Atelier d’aventures</h2><div class="row">${btn('Nouvelle aventure','newAdventure()')}${btn('Dupliquer','duplicate()')}${btn('Exporter le scénario','download(A(),"scenario.json")')}</div>${field('Titre',a.name,'A().name=this.value;update()')}<label>Univers <select onchange="A().theme=Number(this.value);update()">${options(themes.map((t,i)=>[i,t[1]+' '+t[0]]),a.theme)}</select></label>${field('Décor personnalisé (URL image)',a.background,'A().background=this.value;update()')}<label>Importer un décor <input type="file" accept="image/png,image/jpeg,image/webp" onchange="loadImage(this)"></label>${btn('Retirer le décor','A().background="";update()')}${map(true)}<div class="row">${btn('+ Étape','addStep()','primary')}</div></section><section class="panel"><h2>Modifier l’étape</h2>${field('Titre',s.name,'E().name=this.value;update()')}${field('Symbole',s.icon,'E().icon=this.value;update()')}<label>Narration<textarea onchange="E().story=this.value;update()">${esc(s.story)}</textarea></label><label>Consigne<textarea onchange="E().task=this.value;update()">${esc(s.task)}</textarea></label>${field('Document (URL)',s.resource,'E().resource=this.value;update()')}<label>Type <select onchange="E().kind=this.value;update()">${options([['main','Principale'],['side','Secondaire']],s.kind)}</select></label><label>Validation <select onchange="E().mode=this.value;update()">${options([['individual','Individuelle'],['group','Par groupe'],['class','Collective'],['free','Libre']],s.mode)}</select></label>${field('Seuil (%)',s.threshold,'E().threshold=Math.max(0,Math.min(100,Number(this.value)));update()','number')}${field('Récompense par groupe',s.reward,'E().reward=Math.max(0,Number(this.value)||0);update()','number')}<label>Position horizontale <input type="range" min="10" max="90" value="${s.x}" onchange="E().x=Number(this.value);update()"></label><label>Position verticale <input type="range" min="15" max="85" value="${s.y}" onchange="E().y=Number(this.value);update()"></label><h3>Destinations possibles</h3>${a.steps.filter(t=>t.id!==s.id).map(t=>`<label><input type="checkbox" ${s.next.includes(t.id)?'checked':''} onchange="link('${t.id}',this.checked)"> ${esc(t.name)}</label>`).join('')}${btn('Définir comme départ','startStep()')}${btn('Supprimer cette étape','removeStep()')}</section>`}function E(){return A().steps.find(s=>s.id===editStep)}function newAdventure(){let a=makeAdventure();a.name='Nouvelle aventure';state.adventures.push(a);state.aid=a.id;editStep='';update()}function duplicate(){let a=copy(A());a.id=uid();a.name+=' (copie)';state.adventures.push(a);state.aid=a.id;update()}function addStep(){let s={id:uid(),name:'Nouvelle étape',icon:'✨',task:'',story:'',x:50,y:50,next:[],mode:'individual',threshold:100,reward:10,resource:'',kind:'main'};A().steps.push(s);editStep=s.id;update()}function link(id,on){E().next=on?[...new Set([...E().next,id])]:E().next.filter(x=>x!==id);update()}function startStep(){let a=A(),s=E();a.steps=[s,...a.steps.filter(t=>t.id!==s.id)];update()}function removeStep(){let a=A();if(a.steps.length===1||!confirm('Supprimer cette étape ?'))return;let id=E().id;a.steps=a.steps.filter(s=>s.id!==id);a.steps.forEach(s=>s.next=s.next.filter(x=>x!==id));Object.values(state.runs).forEach(r=>{if(r.step===id)r.step=a.steps[0].id});editStep='';update()}function loadImage(input){let f=input.files[0];if(!f)return;if(f.size>1500000)return alert('Image limitée à 1,5 Mo');let r=new FileReader();r.onload=()=>{if(safeUrl(r.result)){A().background=r.result;update()}};r.readAsDataURL(f)}
-function inventory(){let a=A(),th=themes[a.theme];return `<section class="panel"><h2>Trésors, pouvoirs et boutique</h2><p>Les objets sont attribués ou achetés par le professeur. Les aides indispensables restent libres.</p>${btn('+ Créer un objet','A().items.push({id:uid(),name:"Nouveau pouvoir",icon:"✨",price:10,effect:""});update()')}</section><div class="grid">${a.items.map(it=>`<section class="panel">${field('Nom',it.name,`item('${it.id}').name=this.value;update()`)}${field('Icône',it.icon,`item('${it.id}').icon=this.value;update()`)}${field('Prix',it.price,`item('${it.id}').price=Math.max(0,Number(this.value)||0);update()`,'number')}${field('Effet',it.effect,`item('${it.id}').effect=this.value;update()`)}</section>`).join('')}</div><div class="grid">${[{id:'class',name:'Inventaire collectif',icon:'🏆'},...C().groups,...C().groups.flatMap(g=>g.students.map(s=>({...s,icon:'👤'})))].map(g=>{let w=W(g.id);return `<details class="panel" ${g.students||g.id==='class'?'open':''}><summary>${esc(g.icon)} ${esc(g.name)} · ${w.gold} ${th[3]} · niveau ${1+Math.floor(w.xp/50)}</summary><div class="row">${btn('+10 monnaie',`W('${g.id}').gold+=10;update()`)}${btn('+10 XP',`W('${g.id}').xp+=10;update()`)}</div>${a.items.map(it=>`<div class="row"><span>${esc(it.icon)} ${esc(it.name)} × ${w.items[it.id]||0}</span>${btn('Offrir',`give('${g.id}','${it.id}',false)`)}<button ${w.gold<it.price?'disabled':''} onclick="give('${g.id}','${it.id}',true)">Acheter ${it.price}</button><button ${!w.items[it.id]?'disabled':''} onclick="use('${g.id}','${it.id}')">Utiliser</button></div>`).join('')}</details>`}).join('')}</div>`}function item(id){return A().items.find(i=>i.id===id)}function give(g,id,buy){let w=W(g),i=item(id);if(buy&&w.gold<i.price)return;if(buy)w.gold-=i.price;w.items[id]=(w.items[id]||0)+1;update()}function use(g,id){let w=W(g),i=item(id);if(!w.items[id])return;w.items[id]--;if(i.name==='Temps bonus'){if(R().end>Date.now())R().end+=60000;else R().remaining+=60}R().event=i.icon+' '+i.name+' : '+i.effect;update()}
-function download(data,name){let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}function validAdventure(a){return a&&typeof a.name==='string'&&Number.isInteger(a.theme)&&themes[a.theme]&&Array.isArray(a.items)&&Array.isArray(a.steps)&&a.steps.length&&a.steps.every(s=>/^[a-z0-9]+$/.test(s.id)&&Array.isArray(s.next)&&s.next.every(id=>a.steps.some(t=>t.id===id))&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&Number.isFinite(s.threshold))&&a.items.every(i=>/^[a-z0-9]+$/.test(i.id)&&Number.isFinite(i.price)&&i.price>=0)}function importFile(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let a=JSON.parse(r.result);if(!validAdventure(a))throw Error();a.id=uid();state.adventures.push(a);state.aid=a.id;update()}catch{alert('Scénario incompatible. Importez un scénario exporté depuis la V2.')}};r.readAsText(f)}function library(){return `<section class="panel"><h2>Bibliothèque</h2><div class="row">${btn('Exporter toutes les données','download(state,"classquest-backup.json")')}<label>Importer un scénario <input type="file" accept=".json" onchange="importFile(this)"></label></div><p>Les campagnes sont conservées séparément pour chaque couple classe / aventure.</p></section><div class="grid">${state.adventures.map(a=>`<section class="panel"><h2>${themes[a.theme][1]} ${esc(a.name)}</h2><p>${a.steps.length} étapes · ${themes[a.theme][0]}</p>${btn('Ouvrir',`state.aid='${a.id}';tab='regie';update()`)}${btn('Modifier',`state.aid='${a.id}';tab='editor';editStep='';update()`)}</section>`).join('')}</div>`}function home(){let a=A(),c=C(),r=R(),done=r.visited.length,total=a.steps.length,p=Math.round(done/Math.max(1,total)*100);let tools=[['classes','Mes classes','Organiser les élèves et les équipes','p01-5'],['library','Mes aventures','Choisir une campagne','p01-2'],['editor','Atelier','Construire les missions',''],['inventory','Inventaires','Gérer les trésors et pouvoirs','p01-3'],['regie','Régie professeur','Piloter la séance en direct',''],['library','Bibliothèque','Importer et sauvegarder','p02-4']];return `<div class="eyebrow">Tableau de bord</div><h1 class="home-title">Prêt pour une nouvelle quête ?</h1><section class="panel campaign"><div class="campaign-copy"><div class="eyebrow">Campagne sélectionnée · ${esc(themes[a.theme][0])}</div><h2>${esc(a.name)}</h2><p class="muted">${esc(c.name)} · ${c.groups.length} équipes · ${total} étapes</p><div class="bar"><i style="width:${p}%"></i></div><small>${done} / ${total} étapes accomplies</small><div class="row">${btn(r.finished?'Voir la campagne':done?'Reprendre la séance':'Lancer la séance',"setTab('regie')",'primary')}${btn('Projection','project()')}</div></div><div class="campaign-art" role="img" aria-label="Les univers de Class Quest"></div></section><h2 class="home-section">Préparer et gérer</h2><div class="home-tools">${tools.map(([t,n,d,i])=>`<button class="home-tool" onclick="setTab('${t}')">${ico(i)}<strong>${n}</strong><small>${d}</small></button>`).join('')}</div>`}function render(){if(projected){projection();return}$('nav').innerHTML=[['home','Accueil'],['regie','Régie professeur'],['classes','Mes classes'],['editor','Atelier'],['inventory','Inventaires'],['library','Bibliothèque']].map(([t,n])=>btn(n,`setTab('${t}')`,tab===t?'primary':'')).join('');$('app').innerHTML=`<div class="context"><label>Classe <select onchange="selectContext('cid',this.value)">${options(state.classes.map(c=>[c.id,c.name]),C().id)}</select></label><label>Aventure <select onchange="selectContext('aid',this.value)">${options(state.adventures.map(a=>[a.id,a.name]),A().id)}</select></label><label>Univers <select onchange="A().theme=Number(this.value);update()">${options(themes.map((t,i)=>[i,t[0]]),A().theme)}</select></label></div>`+({home,regie,classes,editor,inventory,library}[tab]());tick()}render();if(!projected)save();
-</script></html>
+/* ---------- Typo ---------- */
+.cinzel{font-family:'Cinzel',Georgia,serif}
+.gold-text{font-family:'Cinzel',Georgia,serif;font-weight:900;background:linear-gradient(180deg,#fff6cf 0%,#ffd76a 45%,#c7862c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2208) drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+h1,h2,h3{margin:0 0 12px;line-height:1.15}
+.h-title{font-size:clamp(24px,3vw,36px)}
+.h-sub{font-size:clamp(18px,2vw,23px)}
+.muted{color:#c7d2ee}
+.small{font-size:13px}
+
+/* ---------- Barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:6px 14px;background:linear-gradient(#18307a,#0d1b45);border-bottom:3px solid #e6b450;box-shadow:0 3px 0 #4a2e0b,0 8px 22px rgba(0,0,0,.55)}
+.tb-logo{height:54px;width:54px;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));transition:transform .2s}
+.tb-logo:hover{transform:rotate(-6deg) scale(1.06)}
+.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 10px 4px;border-radius:12px;background:transparent;border:2px solid transparent;color:#f3dfae;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.tab img{width:40px;height:40px;transition:transform .15s}
+.tab:hover img{transform:translateY(-2px) scale(1.07)}
+.tab.on{background:linear-gradient(#2a4ea6,#162c66);border-color:#e6b450;box-shadow:inset 0 0 14px rgba(255,214,120,.35),0 2px 0 #4a2e0b;color:#fff3c4}
+.tb-ctx{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;color:#c7d2ee;max-width:230px;text-align:right}
+.tb-ctx b{color:#ffe3a0;font-size:13px}
+.tb-actions{display:flex;gap:6px}
+
+/* ---------- Mise en page ---------- */
+.page{max-width:1500px;margin:0 auto;padding:22px clamp(12px,2.4vw,34px) 60px}
+.page-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.page-head .h-title{margin:0}
+.page-head .sp{flex:1}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.mt{margin-top:12px}
+.stack>*+*{margin-top:16px}
+
+/* ---------- Cadres (style maquette) ---------- */
+.frame{position:relative;background:linear-gradient(180deg,#1d3a82 0%,#14296a 55%,#0f2052 100%);border:3px solid #e6b450;border-radius:16px;box-shadow:0 0 0 2px #4a2e0b,inset 0 0 0 2px rgba(255,236,170,.25),inset 0 0 34px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.45);padding:18px}
+.frame>h2,.frame>h3{display:flex;align-items:center;gap:10px}
+.frame h2 img,.frame h3 img{width:40px;height:40px;margin:-6px 0}
+.parch{background:radial-gradient(ellipse at 30% 20%,#fff7df 0%,rgba(255,247,223,0) 60%),radial-gradient(ellipse at 80% 90%,rgba(196,150,80,.35),rgba(196,150,80,0) 55%),#f3e1b6;color:#3b2a14;border:2px solid #a77a37;border-radius:12px;box-shadow:inset 0 0 26px rgba(140,90,30,.35),0 6px 16px rgba(0,0,0,.35);padding:16px}
+.parch .muted{color:#7a5c33}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#fde9b5;background:linear-gradient(#2d55ad,#183476);border:2px solid #e6b450;border-radius:12px;padding:8px 14px;min-height:42px;box-shadow:0 3px 0 #4a2e0b,inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .08s,filter .15s;text-decoration:none;line-height:1.15}
+.btn:hover{filter:brightness(1.13)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2e0b}
+.btn img.ic{width:30px;height:30px;margin:-7px -2px}
+.btn .emo{font-size:18px}
+.btn-gold{color:#22170a;background:linear-gradient(#fff0b3,#f2c25a 50%,#c98a2e);border-color:#7a4f15;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.btn-red{color:#ffe7e7;background:linear-gradient(#c24545,#7a1f1f);border-color:#f0a0a0}
+.btn-green{color:#eaffef;background:linear-gradient(#2fae6a,#17673d);border-color:#9be7b9}
+.btn-ghost{background:rgba(10,20,50,.35);box-shadow:none}
+.btn-big{font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:clamp(16px,1.7vw,21px);padding:12px 20px;min-height:56px}
+.btn-sm{font-size:13px;padding:4px 9px;min-height:32px;border-radius:9px}
+.btn-sm img.ic{width:24px;height:24px;margin:-5px -2px}
+.btn-icon{padding:4px;min-width:42px}
+.btn:disabled,.btn.off{opacity:.42;filter:grayscale(.7);cursor:not-allowed;transform:none!important}
+.btn.ok{background:linear-gradient(#2fae6a,#17673d);border-color:#9be7b9;color:#fff}
+.btn.abs{background:#3a3f55;border-color:#777;color:#bbb;text-decoration:line-through}
+
+/* ---------- Champs ---------- */
+.field{display:block;margin:10px 0}
+.field>span{display:block;font-weight:800;font-size:13px;color:#ffe3a0;margin-bottom:4px}
+.parch .field>span{color:#6b4512}
+input,select,textarea{font:600 15px 'Nunito',system-ui,sans-serif;background:#0b1738;color:#fff;border:2px solid #4c6bb5;border-radius:10px;padding:9px 11px;width:100%;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#f2c25a;box-shadow:0 0 0 3px rgba(242,194,90,.25)}
+textarea{min-height:80px;resize:vertical}
+input[type=checkbox]{width:20px;height:20px;accent-color:#f2c25a;vertical-align:middle}
+input[type=number]{width:96px}
+.check{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:700;cursor:pointer}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
+
+/* ---------- Écran titre (maquette L6) ---------- */
+.title-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050b1c}
+.stage{position:relative;width:100vw;max-width:177.69vh;box-shadow:0 0 60px rgba(0,0,0,.8)}
+.stage:before{content:'';display:block;padding-top:56.28%}
+.stage-img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.hs{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;transition:box-shadow .2s,background .2s,transform .2s}
+.hs:hover,.hs:focus-visible{background:rgba(255,232,160,.13);box-shadow:0 0 0 2px rgba(255,226,140,.9),0 0 28px 6px rgba(255,205,90,.65);outline:none}
+.hs:active{transform:scale(.98)}
+.hs-main{border-radius:22px}
+.hs-hex{border-radius:30%}
+.hs-soft:hover,.hs-soft:focus-visible{background:rgba(255,232,160,.06);box-shadow:0 0 30px 8px rgba(255,205,90,.35)}
+.hs .tip{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);background:#0d1b45;border:2px solid #e6b450;color:#ffe3a0;font:800 13px 'Nunito';padding:3px 10px;border-radius:9px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+.hs:hover .tip,.hs:focus-visible .tip{opacity:1}
+.hs-main:after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:22px;box-shadow:0 0 0 0 rgba(255,214,110,.7);animation:breathe 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,214,110,0)}50%{box-shadow:0 0 22px 4px rgba(255,214,110,.45)}}
+.resume{position:absolute;left:1.4%;top:2.4%;max-width:30%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;z-index:4}
+.resume .btn{font-size:clamp(11px,1vw,15px);min-height:0;padding:clamp(4px,.6vw,9px) clamp(8px,1vw,14px)}
+.resume small{font-size:clamp(9px,.8vw,12px);color:#fff3c4;background:rgba(10,20,50,.7);padding:2px 8px;border-radius:7px}
+.stage-foot{position:absolute;right:1.2%;top:2.2%;display:flex;gap:6px;z-index:4}
+.stage-foot .btn{font-size:clamp(10px,.9vw,14px);min-height:0;padding:clamp(3px,.5vw,7px) clamp(7px,.8vw,12px);background:rgba(13,27,69,.8)}
+.home-mobile{display:none;width:100%;padding:16px;gap:10px;flex-direction:column}
+.signature{color:#b7c2e2;font-size:12px;padding:10px;text-align:center}
+@media (max-aspect-ratio:4/3) and (max-width:900px){.home-mobile{display:flex}.resume,.stage-foot{display:none}}
+
+/* ---------- Carte d'aventure ---------- */
+.map{position:relative;width:100%;border-radius:14px;overflow:hidden;border:3px solid #e6b450;box-shadow:0 0 0 2px #4a2e0b,inset 0 0 60px rgba(60,30,0,.55),0 10px 24px rgba(0,0,0,.5);container-type:inline-size;background-color:#e6cc92;background-size:cover;background-position:center;user-select:none;-webkit-user-select:none}
+.map:before{content:'';display:block;padding-top:56.25%}
+.map-art{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:.22;mix-blend-mode:multiply;filter:blur(1.5px) saturate(1.2);pointer-events:none}
+.map-deco{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.map svg.trails{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.trail{fill:none;stroke:#5a3d18;stroke-width:.55;stroke-dasharray:1.7 1.3;stroke-linecap:round;opacity:.85}
+.trail-glow{fill:none;stroke:#ffd76a;stroke-width:2.2;opacity:.28;stroke-linecap:round}
+.trail.done{stroke:#ffcf4d;stroke-dasharray:none;stroke-width:.9;opacity:1}
+.trail.open{stroke:#fff6d5;stroke-width:.75;opacity:1;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-6}}
+.node{position:absolute;width:9.2%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.node .medal{position:relative;width:100%;transition:transform .2s}
+.node .medal img{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55));pointer-events:none}
+.medal-emo{width:100%;padding-top:108%;position:relative;background:linear-gradient(#ffe9a0,#b9792a);clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}
+.medal-emo span{position:absolute;left:5%;top:4.5%;width:90%;height:91%;display:flex;align-items:center;justify-content:center;font-size:4.6cqw;background:radial-gradient(circle at 40% 30%,#3d6fe0,#13286a);clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}
+.plaque{position:absolute;left:50%;top:92%;transform:translateX(-50%);width:max-content;max-width:17cqw;padding:.25cqw .8cqw;background:linear-gradient(#fff6dc,#ead19a);color:#3b2a14;border:1.5px solid #8a5a1c;border-radius:.7cqw;font-weight:900;font-size:12px;font-size:max(9px,1.35cqw);line-height:1.15;box-shadow:0 2px 5px rgba(0,0,0,.45);white-space:normal}
+.node .badge-ok{position:absolute;right:-12%;top:-8%;width:44%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.node .lock{position:absolute;right:-4%;top:-2%;font-size:2.6cqw;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+.node .start-flag{position:absolute;left:-14%;top:-10%;font-size:2.6cqw}
+.st-locked .medal img,.st-locked .medal-emo{filter:grayscale(1) brightness(.7) drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.st-locked .plaque{opacity:.85;background:#d8c9a6}
+.st-next .medal img{filter:saturate(.75) drop-shadow(0 0 6px rgba(255,240,190,.9))}
+.st-current{z-index:3}
+.st-current .medal{animation:bob 1.6s ease-in-out infinite}
+.st-current:before{content:'';position:absolute;left:50%;top:44%;width:190%;height:0;padding-top:190%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,130,.75) 0%,rgba(255,200,80,.25) 40%,rgba(255,200,80,0) 68%);animation:pulse 1.8s ease-in-out infinite;pointer-events:none}
+.st-current .plaque{background:linear-gradient(#fff3b0,#f2c25a);border-color:#6b4512}
+.here{position:absolute;left:50%;top:-26%;transform:translate(-50%,0);font-size:2.4cqw;color:#fff;font-weight:900;background:#c0392b;border:2px solid #ffe3a0;border-radius:99px;padding:.1cqw .9cqw;white-space:nowrap;animation:bob 1.6s ease-in-out infinite;box-shadow:0 2px 6px rgba(0,0,0,.5);animation-name:bobx}
+@keyframes bobx{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-22%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+@keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.node.edit{cursor:grab;touch-action:none}
+.node.edit:active{cursor:grabbing}
+.node.sel .medal{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #ffd76a)}
+.node.clickable{cursor:pointer}
+.map-help{position:absolute;left:10px;bottom:8px;background:rgba(13,27,69,.85);color:#ffe3a0;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px;z-index:4;pointer-events:none}
+
+/* ---------- Cartes d'aventures / univers ---------- */
+.adv-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.adv-art{position:relative;height:150px;background-size:cover;background-position:center 30%;border-bottom:3px solid #e6b450}
+.adv-art:after{content:'';position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(10,20,50,.85))}
+.adv-art .uhex{position:absolute;left:12px;bottom:-22px;width:62px;z-index:2;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+.adv-art .uname{position:absolute;left:84px;bottom:8px;z-index:2;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffe3a0}
+.adv-body{padding:28px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.adv-body h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#fff3c4;margin:0}
+.adv-body .row:last-child{margin-top:auto}
+.adv-card.sel{box-shadow:0 0 0 2px #4a2e0b,0 0 0 6px #ffd76a,0 0 30px rgba(255,215,106,.6)}
+.uni-pick{display:flex;gap:8px;flex-wrap:wrap}
+.uni-pick button{background:none;border:0;padding:0;cursor:pointer;width:58px;opacity:.55;filter:grayscale(.5);transition:all .15s}
+.uni-pick button img{width:100%;display:block}
+.uni-pick button.on,.uni-pick button:hover{opacity:1;filter:none;transform:translateY(-3px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:2px solid #4c6bb5;background:#0f1f4c;color:#e8edff;font-weight:800;font-size:14px;cursor:pointer}
+.chip.on{border-color:#ffd76a;background:linear-gradient(#2d55ad,#183476);color:#fff3c4;box-shadow:0 0 12px rgba(255,215,106,.45)}
+.chip img{width:24px;height:26px}
+.bar{height:14px;background:#0a1534;border:2px solid #6b4512;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe9a3,#f2c25a,#d68f2c);border-radius:99px;transition:width .4s;box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.parch .bar{background:#d9c08b}
+
+/* ---------- Blasons d'équipe ---------- */
+.crest{display:inline-block;flex:none;width:46px;height:50px;padding:3px;background:linear-gradient(#fff0b3,#c98a2e);clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}
+.crest>span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:24px;background:radial-gradient(circle at 38% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--c,#3498db);clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}
+.crest.big{width:70px;height:76px;padding:4px}
+.crest.big>span{font-size:36px}
+button.crest{border:0;cursor:pointer}
+
+/* ---------- Équipes (classes) ---------- */
+.team{border-top:6px solid var(--c,#e6b450)}
+.team-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.team-head input{font-weight:900;font-size:17px}
+.students{display:flex;flex-wrap:wrap;gap:6px}
+.stu{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#0b1738;border:2px solid #4c6bb5;color:#fff;font-weight:800;font-size:14px;cursor:pointer;min-height:36px}
+.stu:hover{border-color:#ffd76a}
+.stu.abs{opacity:.55;text-decoration:line-through;border-style:dashed}
+.stu.ok{background:linear-gradient(#2fae6a,#17673d);border-color:#b8f5cf}
+.stu.ok:after{content:'✓'}
+
+/* ---------- Régie ---------- */
+.mission{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.m-ic{width:92px;flex:none}.m-ic img{width:100%;display:block}.pm-ic{width:7vw;max-width:110px;flex:none}.pm-ic img{width:100%;display:block}
+.mission h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(20px,2.2vw,28px);margin:0 0 6px;color:#4a2e0b}
+.story{font-style:italic;font-size:17px;margin:0 0 10px;color:#5a3d18}
+.task{font-weight:800;font-size:18px;margin:0;white-space:pre-wrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;padding:3px 9px;border-radius:99px;background:#5a3d18;color:#ffe9b0}
+.tag img{width:20px;height:22px;margin:-3px 0}
+.val-team{background:rgba(5,12,35,.45);border:2px solid rgba(230,180,80,.35);border-radius:12px;padding:10px;margin-top:10px}
+.val-team.done{border-color:#7ee0a6;background:rgba(30,110,65,.25)}
+.val-team .team-head{margin-bottom:6px}
+.val-team .team-head b{flex:1;font-size:16px}
+.val-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.val-group{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:2px solid #4c6bb5;background:#0b1738;color:#fff;font-weight:900;font-size:15px;cursor:pointer;text-align:left}
+.val-group.ok{border-color:#b8f5cf;background:linear-gradient(#2fae6a,#17673d)}
+.val-group .crest{width:40px;height:44px}
+.advance{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.advance .row .btn-big{flex:1}
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:#0a1534;stroke-width:9}
+.ring .fg{fill:none;stroke:#ffd76a;stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .25s linear}
+.ring.warn .fg{stroke:#ff6b5b}
+.ring .num{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:26px;color:#fff3c4}
+.ring.warn .num{color:#ffb4aa;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.5}}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.ev-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;border:2px solid #4c6bb5;background:#0b1738;color:#ffe9b0;font-weight:800;font-size:13px;cursor:pointer;text-align:center}
+.ev-btn:hover{border-color:#ffd76a;transform:translateY(-2px)}
+.ev-btn img{width:52px;height:56px}
+.wallets{display:flex;flex-direction:column;gap:8px}
+.wallet{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(5,12,35,.45);border:2px solid rgba(230,180,80,.3)}
+.wallet .nm{flex:1;min-width:0}
+.wallet .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wallet .nm small{color:#c7d2ee}
+.coins{font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:20px;color:#ffd76a;white-space:nowrap}
+.done-mark{width:30px}
+
+/* ---------- Trésors ---------- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:10px 0 4px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:900}
+.pod .step{width:120px;border-radius:12px 12px 0 0;background:linear-gradient(#ffe9a3,#c98a2e);color:#3a2208;font-family:'Cinzel',Georgia,serif;font-size:30px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;border:3px solid #7a4f15;border-bottom:0}
+.pod.p1 .step{height:110px}.pod.p2 .step{height:80px;filter:saturate(.3) brightness(1.1)}.pod.p3 .step{height:58px;filter:hue-rotate(-15deg) saturate(.8) brightness(.85)}
+.inv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.inv-item{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:10px;background:#0b1738;border:2px solid #4c6bb5;font-weight:800;font-size:13px}
+.inv-item img{width:30px;height:32px}
+.shop-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:12px;background:rgba(5,12,35,.45);border:2px solid rgba(230,180,80,.3);margin-top:8px}
+.shop-item img{width:56px}
+.shop-item .emo-big{font-size:38px;text-align:center}
+.lvl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#c7d2ee}
+.lvl .bar{flex:1;height:10px}
+
+/* ---------- Modale / toasts ---------- */
+#modal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.open{display:flex}
+.modal-back{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(3,8,22,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-box{position:relative;width:min(720px,100%);max-height:92vh;overflow:auto;animation:popin .28s cubic-bezier(.2,1.4,.4,1)}
+.modal-box.wide{width:min(1100px,100%)}
+.modal-x{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:50%;border:2px solid #e6b450;background:#0d1b45;color:#ffe3a0;font-size:22px;font-weight:900;cursor:pointer;z-index:2}
+@keyframes popin{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.icon-grid button{background:rgba(5,12,35,.45);border:2px solid transparent;border-radius:12px;padding:4px;cursor:pointer;font-size:34px;color:#fff}
+.icon-grid button img{width:100%;display:block}
+.icon-grid button.on,.icon-grid button:hover{border-color:#ffd76a;background:rgba(255,215,106,.15)}
+.help-steps{display:grid;gap:10px}
+.help-step{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.help-step img{width:64px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;background:linear-gradient(#1d3a82,#0f2052);border:2px solid #e6b450;border-radius:12px;padding:8px 14px 8px 8px;color:#fff3c4;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:toast 3.2s forwards;max-width:380px}
+.toast img{width:44px;height:48px}
+@keyframes toast{0%{transform:translateX(120%)}10%,85%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+
+/* ---------- Projection ---------- */
+.proj{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;gap:1.4vh;padding:1.6vh 2vw;overflow:hidden;background:#07102a}
+.proj-bg{position:absolute;left:-60px;top:-60px;right:-60px;bottom:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.42) saturate(1.3);z-index:0}
+.proj>*:not(.proj-bg):not(.ovl){position:relative;z-index:1}
+.proj-head{display:flex;align-items:center;gap:1.4vw}
+.proj-head .uhex{height:9vh}
+.proj-head .t{flex:1;min-width:0}
+.proj-head .t h1{font-size:clamp(22px,3.6vw,64px);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-head .t div{font-weight:800;font-size:clamp(12px,1.25vw,22px);color:#ffe3a0}
+.proj-head .ring{width:13vh;height:13vh}
+.proj-head .ring .num{font-size:3.6vh}
+.proj-head .emb{height:11vh}
+.proj-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.8vw;align-items:center}
+.proj-map .map{width:100%;max-width:calc((100vh - 36vh) * 1.7778);margin:0 auto}
+.proj-mission{max-height:calc(100vh - 30vh);overflow:auto;display:flex;flex-direction:column;gap:1.2vh;padding:2.2vh 1.6vw}
+.proj-mission .pm-head{display:flex;align-items:center;gap:1vw}
+.proj-mission h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(20px,2.3vw,44px);color:#4a2e0b;margin:0}
+.proj-mission .story{font-size:clamp(14px,1.25vw,26px);margin:0}
+.proj-mission .task{font-size:clamp(15px,1.45vw,30px)}
+.proj-mission .pbar{margin-top:auto}
+.proj-mission .pbar small{font-weight:900;font-size:clamp(12px,1.1vw,20px)}
+.proj-teams{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap}
+.pteam{display:flex;align-items:center;gap:.7vw;padding:.7vh .9vw;border-radius:14px;background:linear-gradient(#1d3a82,#0f2052);border:2px solid #e6b450;box-shadow:0 0 0 2px #4a2e0b;flex:1 1 12vw;min-width:0;max-width:26vw;position:relative}
+.pteam>div{min-width:0}.pteam b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pteam.done{border-color:#7ee0a6;box-shadow:0 0 0 2px #17673d,0 0 18px rgba(126,224,166,.6)}
+.pteam .crest{width:4.6vh;height:5vh;padding:.3vh}
+.pteam .crest>span{font-size:2.6vh}
+.pteam b{display:block;font-size:clamp(12px,1.15vw,22px)}
+.pteam .coins{font-size:clamp(14px,1.4vw,28px)}
+.pteam small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;color:#c7d2ee;font-size:clamp(10px,.85vw,16px)}
+.pteam .cnt{position:absolute;right:-8px;top:-10px;background:#ffd76a;color:#3a2208;font-weight:900;font-size:clamp(10px,.9vw,16px);padding:1px 7px;border-radius:99px;border:2px solid #4a2e0b}
+.pteam .cnt.full{background:#7ee0a6}
+.proj-tools{position:absolute!important;right:1vw;bottom:1vh;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:40!important}
+.proj-tools:hover{opacity:1}
+.sound-gate{position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80!important}
+.ovl{position:fixed;left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;background:radial-gradient(circle,rgba(10,20,50,.55) 0%,rgba(3,8,22,.9) 70%);overflow:hidden;text-align:center;padding:4vw}
+.ovl.show{display:flex;animation:fade .35s}
+.ovl .rays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(255,215,110,.16) 0deg 9deg,rgba(255,215,110,0) 9deg 18deg);animation:spin 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
+.ovl .ovl-ic{position:relative;width:34vmin;max-width:340px;animation:popbig .7s cubic-bezier(.2,1.6,.4,1)}
+.ovl .ovl-emo{position:relative;font-size:26vmin;line-height:1;animation:popbig .7s cubic-bezier(.2,1.6,.4,1)}
+.ovl .ovl-text{position:relative;font-size:clamp(28px,5.2vw,96px);margin-top:2vh;animation:rise .6s .15s both}
+.ovl .ovl-sub{position:relative;font-size:clamp(16px,2.2vw,40px);font-weight:900;color:#fff3c4;margin-top:1vh;animation:rise .6s .3s both}
+.conf{position:absolute;top:-5vh;width:1.2vmin;height:2vmin;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes popbig{0%{transform:scale(.1) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;height:100%}
+.final h2{font-size:clamp(30px,5vw,90px)}
+.final .podium .step{width:16vw;max-width:220px;font-size:5vh}
+.final .pod.p1 .step{height:22vh}.final .pod.p2 .step{height:16vh}.final .pod.p3 .step{height:11vh}
+.final .pod b{font-size:clamp(14px,1.6vw,30px)}
+
+/* projection : toasts plus grands */
+.v-projo .toast{font-size:clamp(16px,1.8vw,32px);padding:1vh 1.4vw 1vh .8vw;max-width:40vw}
+.v-projo .toast img{width:5vw;height:auto}
+.v-projo #toasts{bottom:15vh}
+
+/* ---------- Diplômes (impression) ---------- */
+#print{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body:before{display:none}
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#3b2a14}
+  .cert{page-break-after:always;break-after:page;height:185mm;border:6px double #a77a37;border-radius:10px;padding:12mm;text-align:center;font-family:Georgia,serif;background:#fffaf0;position:relative}
+  .cert img.e{width:42mm}
+  .cert h1{font-family:'Cinzel',Georgia,serif;font-size:34pt;margin:4mm 0;color:#7a4f15}
+  .cert .tn{font-family:'Cinzel',Georgia,serif;font-size:26pt;margin:2mm 0}
+  .cert p{font-size:14pt;margin:2mm 0}
+  .cert .members{font-size:12pt;color:#5a3d18}
+  .cert .sig{position:absolute;right:16mm;bottom:12mm;font-style:italic}
+  .cert .dt{position:absolute;left:16mm;bottom:12mm}
+}
+
+/* ---------- Réactif ---------- */
+@media (max-width:1100px){.g2{grid-template-columns:1fr}.tb-ctx{display:none}}
+@media (max-width:720px){
+  .topbar{padding:4px 8px;gap:6px}
+  .tb-logo{height:42px;width:42px}
+  .tab{padding:2px 6px;font-size:10.5px}
+  .tab img{width:32px;height:32px}
+  .tb-actions .lbl{display:none}
+  .mission{grid-template-columns:1fr}
+  .m-ic{width:64px}
+  .proj-main{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toasts"></div>
+<div id="ovl" class="ovl"></div>
+<div id="print"></div>
+<script type="application/json" id="data-univers">
+[
+ {"name":"Dungeon Quest","fr":"Le Donjon","cur":"Pièces d'or","coin":"🪙","c1":"#7a3d16","c2":"#f2a23a","c3":"#2a1408","pitch":"Châteaux, dragons et passages secrets : vos élèves deviennent chevaliers."},
+ {"name":"Pirate Quest","fr":"Les Pirates","cur":"Doublons","coin":"🪙","c1":"#0f5c6e","c2":"#3fc1c9","c3":"#062a33","pitch":"Cartes au trésor, tempêtes et krakens : l'équipage prend la mer."},
+ {"name":"Space Quest","fr":"L'Espace","cur":"Crédits","coin":"💠","c1":"#2c2470","c2":"#8f7bff","c3":"#0c0a2a","pitch":"Fusées, signaux mystérieux et astéroïdes : cap sur les étoiles."},
+ {"name":"Mystery Quest","fr":"Le Mystère","cur":"Jetons","coin":"🔍","c1":"#3b2852","c2":"#b48ae6","c3":"#150d20","pitch":"Manoir hanté, lettres anonymes et indices : l'enquête commence."},
+ {"name":"Magic Quest","fr":"La Magie","cur":"Cristaux","coin":"💎","c1":"#1d5b3a","c2":"#6fdc8c","c3":"#082515","pitch":"Grimoires, forêts enchantées et sortilèges : place aux apprentis mages."},
+ {"name":"Lost Civilizations","fr":"Les Civilisations perdues","cur":"Artefacts","coin":"🏺","c1":"#8a5a12","c2":"#f0c25a","c3":"#2e1d05","pitch":"Pyramides, hiéroglyphes et énigmes du Sphinx : l'expédition part."},
+ {"name":"Ocean Quest","fr":"L'Océan","cur":"Perles","coin":"🐚","c1":"#0d4a7a","c2":"#4fb6ff","c3":"#04182b","pitch":"Récifs, épaves et cités englouties : plongée vers Atlantide."},
+ {"name":"Time Quest","fr":"Le Temps","cur":"Chronons","coin":"⏳","c1":"#4a2a6a","c2":"#d38bff","c3":"#170b24","pitch":"Horloges, portails et paradoxes : voyage à travers les siècles."}
+]
+</script>
+<script type="application/json" id="data-modeles">
+{
+ "tasks":[
+  "Réactivez vos connaissances : chaque équipe note 5 mots ou idées vus la dernière fois.",
+  "Découvrez le document du jour et repérez les informations essentielles.",
+  "En binôme : répondez aux questions de compréhension.",
+  "En équipe : mettez en commun vos réponses et justifiez-les.",
+  "Entraînement : réalisez les exercices proposés.",
+  "Tâche finale : réalisez votre production et présentez-la.",
+  "Bilan : chaque équipe partage ce qu'elle retient de la séance."
+ ],
+ "icons":["p04-5","p02-1","p02-6","p01-5","p02-2","p03-6","p02-3"],
+ "modes":["group","class","individual","group","individual","group","class"],
+ "thresholds":[100,100,80,100,80,100,100],
+ "rewards":[5,5,10,10,10,20,10],
+ "pos":[[9,70],[25,36],[44,19],[44,71],[62,46],[79,22],[90,67]],
+ "next":[[1],[2,3],[4],[4],[5],[6],[]],
+ "items":[
+  {"name":"Indice magique","icon":"p02-6","price":15,"effect":"Le professeur révèle un indice."},
+  {"name":"Temps bonus","icon":"p04-2","price":20,"effect":"+1 minute au chronomètre."},
+  {"name":"Seconde chance","icon":"p04-4","price":25,"effect":"L'équipe peut corriger une réponse."},
+  {"name":"Potion du savoir","icon":"p02-4","price":15,"effect":"Droit au dictionnaire ou au cahier pendant 2 minutes."},
+  {"name":"Cadeau surprise","icon":"p03-5","price":30,"effect":"Le professeur choisit une petite surprise."},
+  {"name":"Passe-droit","icon":"p04-5","price":40,"effect":"L'équipe choisit l'ordre de passage."}
+ ],
+ "univers":[
+  {"title":"Le secret du donjon","steps":[
+   ["La porte oubliée","Une porte couverte de lierre bloque l'entrée du donjon. Seuls ceux qui se souviennent des leçons passées peuvent l'ouvrir."],
+   ["La salle des parchemins","Des parchemins anciens tapissent les murs. L'un d'eux contient la clé de l'énigme."],
+   ["L'escalier du nord","Un escalier si étroit qu'on ne peut y avancer que deux par deux."],
+   ["La galerie des échos","Une galerie où les voix se répondent : il faut s'entraider pour avancer."],
+   ["La forge des héros","Le forgeron vous confie ses outils : entraînez-vous avant l'épreuve."],
+   ["Le dragon gardien","Le dragon ne laisse passer que ceux qui prouvent leur valeur."],
+   ["Le trésor du donjon","La salle au trésor s'ouvre enfin ! Mais un vrai héros sait ce qu'il a appris."]]},
+  {"title":"Le trésor de l'île perdue","steps":[
+   ["Le port de départ","Le capitaine rassemble l'équipage sur le quai. Avant de lever l'ancre, prouvez que vous connaissez le métier."],
+   ["La carte au trésor","Une vieille carte tachée d'encre est déroulée sur le pont. Elle cache bien des secrets."],
+   ["La crique des binômes","Deux par deux, les matelots explorent une crique étroite."],
+   ["Le pont des tempêtes","La tempête gronde : tout l'équipage doit unir ses forces."],
+   ["L'entraînement à l'abordage","Le quartier-maître fait répéter les manœuvres avant le grand jour."],
+   ["Le kraken","Un kraken surgit des flots ! Seul un équipage soudé peut le repousser."],
+   ["Le coffre du capitaine","Le coffre est enfin ouvert. Chaque pirate raconte ce qu'il a gagné dans l'aventure."]]},
+  {"title":"Mission Andromède","steps":[
+   ["Le pas de tir","Compte à rebours lancé ! Vérifiez vos systèmes avant le décollage."],
+   ["Le signal mystérieux","Un message inconnu arrive d'une planète lointaine. Il faut le décoder."],
+   ["Le module d'exploration","Deux astronautes partent en reconnaissance à bord d'un petit module."],
+   ["La station orbitale","Toute l'équipe se réunit à bord de la station pour analyser les données."],
+   ["Le simulateur","Avant l'atterrissage, l'équipage s'entraîne sur le simulateur."],
+   ["La pluie d'astéroïdes","Alerte ! Une pluie d'astéroïdes menace la mission. Montrez ce que vous savez faire."],
+   ["Mission accomplie","La planète Andromède est atteinte. L'équipage fait son rapport de mission."]]},
+  {"title":"Le mystère du manoir","steps":[
+   ["Le portail grinçant","Le manoir se dresse sous la lune. Pour entrer, rassemblez vos souvenirs."],
+   ["La lettre anonyme","Une lettre glissée sous la porte contient un premier indice."],
+   ["La bibliothèque secrète","Deux détectives fouillent les rayonnages poussiéreux."],
+   ["Le salon aux portraits","Les enquêteurs se réunissent pour confronter leurs hypothèses."],
+   ["Le laboratoire","Analyse des empreintes : les détectives affûtent leurs méthodes."],
+   ["La confrontation","Le coupable est démasqué… si votre enquête tient la route !"],
+   ["L'affaire est close","Le mystère est résolu. Chaque détective rédige son rapport."]]},
+  {"title":"L'arbre de cristal","steps":[
+   ["La clairière enchantée","Les lucioles vous guident vers la forêt. Réveillez la magie que vous avez déjà apprise."],
+   ["Le grimoire ancien","Un grimoire s'ouvre tout seul : ses pages murmurent une formule."],
+   ["Le sentier des lucioles","Deux apprentis suivent un sentier lumineux."],
+   ["Le cercle des druides","Les apprentis se réunissent en cercle pour unir leurs pouvoirs."],
+   ["L'école des sortilèges","Le vieux mage fait répéter les incantations."],
+   ["Le gardien de pierre","Un golem garde l'Arbre de cristal. Seule une magie maîtrisée l'apaisera."],
+   ["L'arbre de cristal","L'arbre s'illumine. Chaque apprenti dit ce qu'il a appris."]]},
+  {"title":"La cité des pharaons","steps":[
+   ["Le camp de base","Au pied de la pyramide, l'expédition prépare son matériel."],
+   ["Les hiéroglyphes","Des inscriptions mystérieuses couvrent l'entrée du temple."],
+   ["Le couloir étroit","Deux archéologues s'engagent dans un couloir à peine éclairé."],
+   ["La grande salle","Toute l'expédition se retrouve pour déchiffrer les fresques."],
+   ["L'atelier des scribes","Les scribes vous apprennent leur art avant l'épreuve."],
+   ["L'énigme du Sphinx","Le Sphinx barre la route et pose son énigme."],
+   ["La chambre du pharaon","Le trésor est découvert ! L'expédition fait l'inventaire de ses trouvailles."]]},
+  {"title":"Les ruines d'Atlantide","steps":[
+   ["La plongée","Masques ajustés ! Avant de plonger, vérifiez ce que vous savez déjà."],
+   ["La bouteille à la mer","Un message dans une bouteille indique la route d'Atlantide."],
+   ["Le récif de corail","Deux plongeurs explorent le récif côte à côte."],
+   ["La grotte aux méduses","L'équipe avance groupée pour traverser la grotte."],
+   ["Le jardin des tortues","Les tortues vous montrent comment nager dans les courants."],
+   ["Le léviathan","Une créature géante garde les ruines. Prouvez votre courage."],
+   ["Les ruines d'Atlantide","La cité engloutie révèle ses perles. Chaque plongeur partage sa découverte."]]},
+  {"title":"Le portail du temps","steps":[
+   ["L'atelier de l'horloger","Les engrenages se mettent à tourner. Remontez le temps jusqu'à la dernière séance."],
+   ["La lettre du futur","Une lettre datée de l'an 3000 vous confie une mission."],
+   ["Le couloir des secondes","Deux voyageurs traversent un couloir où le temps ralentit."],
+   ["La salle des siècles","Les voyageurs se retrouvent pour reconstituer la chronologie."],
+   ["L'entraînement temporel","Chaque saut dans le temps demande de la précision : entraînez-vous."],
+   ["Le paradoxe","Un paradoxe menace l'équilibre du temps. Résolvez-le !"],
+   ["Le portail du temps","Le portail s'ouvre. Chaque voyageur raconte ce qu'il ramène."]]}
+ ]
+}
+</script>
+<script>
+(function () {
+'use strict';
+
+/* =========================================================
+   CLASS QUEST — by BROT2YOU
+   ES5 uniquement · données dans le navigateur (localStorage)
+   ========================================================= */
+
+var U = JSON.parse(document.getElementById('data-univers').textContent);
+var TPL = JSON.parse(document.getElementById('data-modeles').textContent);
+var KEY = 'classquest-v3';
+var OLDKEY = 'classquest-v2';
+var CHANNEL = 'classquest-v3-live';
+
+var ICONS = ['p01-1','p01-2','p01-3','p01-4','p01-5','p01-6','p02-1','p02-2','p02-3','p02-4','p02-5','p02-6',
+             'p03-1','p03-2','p03-3','p03-4','p03-5','p03-6','p04-1','p04-2','p04-3','p04-4','p04-5','p04-6'];
+var CRESTS = ['🐉','🦅','🦁','🐺','🦊','🦉','🐻','🦋','🐯','🐬','🐸','🦄','🐢','🐙','🦈','🐝','🦜','🐧','🦖','🐼'];
+var COLORS = ['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#ff6fb5','#8e6e53','#5d6d7e','#00bcd4','#c0392b'];
+var RANKS = ['Apprenti','Explorateur','Aventurier','Champion','Héros','Légende'];
+var MODES = { individual: 'Individuelle', group: 'Par équipe', 'class': 'Collective', free: 'Libre' };
+var MODE_HELP = {
+  individual: 'Chaque élève présent est validé.',
+  group: 'Chaque équipe est validée.',
+  'class': 'Toute la classe valide ensemble.',
+  free: 'Pas de validation : passage libre.'
+};
+var EVENTS = [
+  ['Clé obtenue !', 'p04-5'], ['Coffre découvert !', 'p02-3'], ['Pouvoir bonus !', 'p03-5'],
+  ['Indice révélé !', 'p02-6'], ['Objectif atteint !', 'p03-6'], ['Bravo à tous !', 'p03-1'],
+  ['Silence, on se concentre', 'p02-4'], ['Travail d’équipe !', 'p01-5']
+];
+var DEMO = ['Alex','Inès','Noah','Léa','Sam','Jade','Lucas','Chloé','Hugo','Emma','Nina','Tom',
+            'Lina','Yanis','Zoé','Adam','Mia','Enzo','Lou','Rayan','Manon','Théo','Sarah','Nathan'];
+
+/* ---------------- Outils ---------------- */
+function $(id) { return document.getElementById(id); }
+function uid() { return Math.random().toString(36).slice(2, 10); }
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function find(arr, id) { for (var i = 0; i < arr.length; i++) { if (arr[i].id === id) { return arr[i]; } } return null; }
+function has(arr, x) { return arr.indexOf(x) !== -1; }
+function num(v, a, b, d) { var n = Number(v); if (isNaN(n)) { n = d; } return Math.max(a, Math.min(b, Math.round(n))); }
+function each(arr, fn) { for (var i = 0; i < arr.length; i++) { fn(arr[i], i); } }
+function map(arr, fn) { var o = []; for (var i = 0; i < arr.length; i++) { o.push(fn(arr[i], i)); } return o.join(''); }
+function closest(el, sel) {
+  while (el && el.nodeType === 1) {
+    if (el.matches ? el.matches(sel) : el.msMatchesSelector(sel)) { return el; }
+    el = el.parentNode;
+  }
+  return null;
+}
+function shuffleArr(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function isBadge(ic) { return /^p0[1-4]-[1-6]$/.test(ic || ''); }
+function ico(ic, cls) {
+  if (isBadge(ic)) { return '<img class="' + (cls || 'ic') + '" src="assets/badges/' + ic + '.webp" alt="" draggable="false">'; }
+  return '<span class="emo">' + esc(ic || '✨') + '</span>';
+}
+function medal(ic) {
+  if (isBadge(ic)) { return '<img src="assets/badges/' + ic + '.webp" alt="" draggable="false">'; }
+  return '<div class="medal-emo"><span>' + esc(ic || '✨') + '</span></div>';
+}
+function crest(t, cls, act) {
+  var tag = act ? 'button' : 'span';
+  return '<' + tag + ' class="crest ' + (cls || '') + '" style="--c:' + esc(t.color) + '"' + (act ? ' data-act="' + act + '" data-id="' + t.id + '" title="Changer le blason"' : '') + '><span>' + esc(t.crest) + '</span></' + tag + '>';
+}
+function uhex(u) { return 'assets/univers/u' + u + '.webp'; }
+function portal(u) { return 'assets/portails/u' + u + '.webp'; }
+function safeImg(u) { return typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u); }
+function safeLink(u) { return typeof u === 'string' && /^https?:\/\/[^\s"'<>]+$/i.test(u); }
+function today() { var d = new Date(); return d.toLocaleDateString('fr-FR'); }
+function plural(n, s, p) { return n + ' ' + (n > 1 ? (p || s + 's') : s); }
+function rankOf(xp) { var l = 1 + Math.floor((xp || 0) / 50); return { level: l, name: RANKS[Math.min(l - 1, RANKS.length - 1)], pct: ((xp || 0) % 50) * 2 }; }
+
+/* ---------------- Fabrication des données ---------------- */
+function makeTeams(names, nTeams, random) {
+  var list = names.slice(); if (random) { shuffleArr(list); }
+  nTeams = Math.max(1, Math.min(nTeams, 20));
+  var teams = [];
+  for (var i = 0; i < nTeams; i++) {
+    teams.push({ id: uid(), name: 'Équipe ' + (i + 1), crest: CRESTS[i % CRESTS.length], color: COLORS[i % COLORS.length], students: [] });
+  }
+  for (var j = 0; j < list.length; j++) { teams[j % nTeams].students.push({ id: uid(), name: list[j], absent: false }); }
+  return teams;
+}
+function makeClass(name, names, nTeams, random) { return { id: uid(), name: name, teams: makeTeams(names, nTeams, random) }; }
+
+function fromTemplate(u) {
+  var T = TPL.univers[u], ids = [], steps = [];
+  for (var i = 0; i < T.steps.length; i++) { ids.push(uid()); }
+  for (var k = 0; k < T.steps.length; k++) {
+    var nx = [];
+    for (var n = 0; n < TPL.next[k].length; n++) { nx.push(ids[TPL.next[k][n]]); }
+    steps.push({
+      id: ids[k], title: T.steps[k][0], story: T.steps[k][1], task: TPL.tasks[k], icon: TPL.icons[k],
+      resource: '', mode: TPL.modes[k], threshold: TPL.thresholds[k], reward: TPL.rewards[k], xp: 10,
+      x: TPL.pos[k][0], y: TPL.pos[k][1], next: nx
+    });
+  }
+  var items = [];
+  each(TPL.items, function (it) { items.push({ id: uid(), name: it.name, icon: it.icon, price: it.price, effect: it.effect }); });
+  return { id: uid(), title: T.title, universe: u, background: '', steps: steps, items: items };
+}
+function blankAdventure(u) {
+  var s = { id: uid(), title: 'Départ', story: 'L’aventure commence ici.', task: '', icon: 'p04-5', resource: '', mode: 'class', threshold: 100, reward: 5, xp: 10, x: 12, y: 60, next: [] };
+  var a = fromTemplate(u);
+  a.title = 'Nouvelle aventure'; a.steps = [s];
+  return a;
+}
+function newRun(a) {
+  return { step: a.steps[0].id, visited: [], checks: {}, wallet: {}, event: null,
+           timer: { end: 0, remaining: 0, total: 0 }, finished: false, history: [], appel: false };
+}
+function blankState() {
+  var c = makeClass('Ma classe (exemple)', DEMO, 6, false);
+  var advs = [];
+  for (var i = 0; i < U.length; i++) { advs.push(fromTemplate(i)); }
+  return { v: 3, classes: [c], adventures: advs, cid: c.id, aid: advs[0].id, runs: {}, settings: { sound: true, hideFuture: true } };
+}
+
+/* ---------------- Normalisation (import, migration) ---------------- */
+function normStep(s, i) {
+  s = s || {};
+  return {
+    id: /^[a-z0-9]{4,20}$/.test(s.id || '') ? s.id : uid(),
+    title: String(s.title || s.name || ('Étape ' + (i + 1))).slice(0, 80),
+    story: String(s.story || ''), task: String(s.task || ''),
+    icon: String(s.icon || 'p04-5').slice(0, 16), resource: safeLink(s.resource) ? s.resource : '',
+    mode: MODES[s.mode] ? s.mode : 'individual', threshold: num(s.threshold, 0, 100, 100),
+    reward: num(s.reward, 0, 999, 10), xp: num(s.xp, 0, 999, 10),
+    x: num(s.x, 4, 96, 50), y: num(s.y, 6, 94, 50), next: Array.isArray(s.next) ? s.next.slice() : []
+  };
+}
+function normAdventure(a) {
+  a = a || {};
+  var steps = [], seen = {}, remap = {};
+  each(Array.isArray(a.steps) ? a.steps : [], function (s, i) {
+    var n = normStep(s, i);
+    if (seen[n.id]) { var old = n.id; n.id = uid(); remap[old] = n.id; }
+    seen[n.id] = true; steps.push(n);
+  });
+  if (!steps.length) { steps.push(normStep({ title: 'Départ' }, 0)); }
+  each(steps, function (s) {
+    var nx = [];
+    each(s.next, function (id) { if (seen[id] && id !== s.id && !has(nx, id)) { nx.push(id); } });
+    s.next = nx;
+  });
+  var items = [];
+  each(Array.isArray(a.items) ? a.items : [], function (it) {
+    items.push({ id: uid(), name: String(it.name || 'Objet').slice(0, 60), icon: String(it.icon || 'p03-5').slice(0, 16), price: num(it.price, 0, 9999, 10), effect: String(it.effect || '') });
+  });
+  var u = num(a.universe != null ? a.universe : a.theme, 0, U.length - 1, 0);
+  return { id: uid(), title: String(a.title || a.name || 'Aventure').slice(0, 80), universe: u, background: safeImg(a.background) ? a.background : '', steps: steps, items: items };
+}
+function normClass(c) {
+  c = c || {};
+  var teams = [];
+  each(Array.isArray(c.teams) ? c.teams : (Array.isArray(c.groups) ? c.groups : []), function (t, i) {
+    var st = [];
+    each(Array.isArray(t.students) ? t.students : [], function (s) { st.push({ id: uid(), name: String(s.name || 'Élève').slice(0, 60), absent: !!s.absent }); });
+    teams.push({ id: uid(), name: String(t.name || ('Équipe ' + (i + 1))).slice(0, 40), crest: String(t.crest || t.icon || CRESTS[i % CRESTS.length]).slice(0, 8), color: /^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : COLORS[i % COLORS.length], students: st });
+  });
+  if (!teams.length) { teams = makeTeams([], 4, false); }
+  return { id: uid(), name: String(c.name || 'Classe').slice(0, 60), teams: teams };
+}
+function validState(s) {
+  return s && Array.isArray(s.classes) && s.classes.length && Array.isArray(s.adventures) && s.adventures.length;
+}
+function load() {
+  var s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
+  if (validState(s) && s.v === 3) {
+    if (!s.runs) { s.runs = {}; }
+    if (!s.settings) { s.settings = { sound: true, hideFuture: true }; }
+    return s;
+  }
+  var old = null;
+  try { old = JSON.parse(localStorage.getItem(OLDKEY)); } catch (e2) { old = null; }
+  if (old && Array.isArray(old.classes) && Array.isArray(old.adventures) && old.adventures.length) {
+    var st = blankState();
+    var cl = []; each(old.classes, function (c) { cl.push(normClass(c)); });
+    var ad = []; each(old.adventures, function (a) { ad.push(normAdventure(a)); });
+    st.classes = cl.concat(st.classes); st.adventures = ad.concat(st.adventures);
+    st.cid = st.classes[0].id; st.aid = st.adventures[0].id;
+    ui.migrated = true;
+    return st;
+  }
+  return blankState();
+}
+
+/* ---------------- État ---------------- */
+var params = (function () { var o = {}; location.search.replace(/[?&]([^=&]+)=?([^&]*)/g, function (m, k, v) { o[k] = v; }); return o; })();
+var projected = !!params.projection;
+var ui = { view: 'home', editStep: '', libFilter: -1, migrated: false, modalFn: null, confirmFn: null, lastEvent: Date.now(), projAlive: 0, wizard: null, soundOk: !projected, shopEdit: false };
+var state = load();
+var channel = null;
+try { channel = new BroadcastChannel(CHANNEL); } catch (e) { channel = null; }
+
+function C() { return find(state.classes, state.cid) || state.classes[0]; }
+function A() { return find(state.adventures, state.aid) || state.adventures[0]; }
+function runKey() { return C().id + ':' + A().id; }
+function R() {
+  var k = runKey();
+  if (!state.runs[k]) { state.runs[k] = newRun(A()); }
+  var r = state.runs[k];
+  if (!find(A().steps, r.step)) { r.step = A().steps[0].id; }
+  return r;
+}
+function S() { return find(A().steps, R().step) || A().steps[0]; }
+function W(r, tid) { if (!r.wallet[tid]) { r.wallet[tid] = { gold: 0, xp: 0, items: {} }; } return r.wallet[tid]; }
+function present(t) { var o = []; each(t.students, function (s) { if (!s.absent) { o.push(s); } }); return o; }
+function activeTeams() { var o = []; each(C().teams, function (t) { if (present(t).length) { o.push(t); } }); return o; }
+function chk(r, sid) { if (!r.checks[sid]) { r.checks[sid] = {}; } return r.checks[sid]; }
+function teamCount(r, s, t) {
+  var ch = chk(r, s.id), p = present(t), n = 0;
+  each(p, function (st) { if (ch[st.id]) { n++; } });
+  return { n: n, total: p.length };
+}
+function teamDone(r, s, t) {
+  var ch = chk(r, s.id);
+  if (s.mode === 'free') { return true; }
+  if (s.mode === 'class') { return !!ch['class']; }
+  if (s.mode === 'group') { return !!ch[t.id]; }
+  var c = teamCount(r, s, t); return c.total > 0 && c.n === c.total;
+}
+function progress(r, s) {
+  var ch = chk(r, s.id), n = 0, total = 0;
+  if (s.mode === 'free') { return { n: 1, total: 1, p: 100 }; }
+  if (s.mode === 'class') { return { n: ch['class'] ? 1 : 0, total: 1, p: ch['class'] ? 100 : 0 }; }
+  each(activeTeams(), function (t) {
+    if (s.mode === 'group') { total++; if (ch[t.id]) { n++; } }
+    else { var c = teamCount(r, s, t); n += c.n; total += c.total; }
+  });
+  return { n: n, total: total, p: total ? Math.round(n / total * 100) : 100 };
+}
+function canGo(r, s) { return !r.finished && (s.mode === 'free' || progress(r, s).p >= s.threshold); }
+
+/* ---------------- Sauvegarde & synchro ---------------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Mémoire du navigateur pleine : exportez une sauvegarde et retirez des décors.', 'p04-6'); }
+  if (channel && !projected) { try { channel.postMessage({ type: 'state', state: state }); } catch (e2) { /* rien */ } }
+}
+function update() { save(); render(); }
+if (channel) {
+  channel.onmessage = function (e) {
+    var d = e.data || {};
+    if (projected && d.type === 'state') { state = d.state; render(); }
+    if (!projected && d.type === 'ping') { ui.projAlive = Date.now(); }
+    if (!projected && d.type === 'hello') { ui.projAlive = Date.now(); save(); }
+  };
+}
+window.addEventListener('storage', function (e) {
+  if (projected && !channel && e.key === KEY && e.newValue) { try { state = JSON.parse(e.newValue); render(); } catch (x) { /* rien */ } }
+});
+
+/* ---------------- Sons (Web Audio, aucun fichier) ---------------- */
+var AC = null;
+function audio() {
+  if (!AC) { var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) { return null; } AC = new Ctx(); }
+  if (AC.state === 'suspended') { AC.resume(); }
+  return AC;
+}
+function soundHere() { return projected || ui.view === 'projo' || (Date.now() - ui.projAlive > 6000); }
+function tone(c, f, t, d, type, vol) {
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'triangle'; o.frequency.setValueAtTime(f, c.currentTime + t);
+  g.gain.setValueAtTime(0.0001, c.currentTime + t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.18, c.currentTime + t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t + d);
+  o.connect(g); g.connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + d + 0.05);
+}
+function sfx(kind) {
+  if (!state.settings.sound || !soundHere() || !ui.soundOk) { return; }
+  var c = audio(); if (!c) { return; }
+  var seq = {
+    unlock: [[523, 0, .18], [659, .12, .18], [784, .24, .18], [1047, .36, .5]],
+    win: [[523, 0, .2], [659, .15, .2], [784, .3, .2], [1047, .45, .3], [784, .7, .15], [1047, .85, .8]],
+    coin: [[988, 0, .08, 'square', .08], [1319, .07, .25, 'square', .08]],
+    event: [[880, 0, .3, 'sine'], [1175, .1, .4, 'sine'], [1568, .2, .6, 'sine', .1]],
+    buy: [[660, 0, .1, 'square', .07], [880, .08, .1, 'square', .07], [1320, .16, .3, 'square', .07]],
+    tick: [[1400, 0, .05, 'square', .05]],
+    time: [[196, 0, 1.2, 'sine', .3], [147, 0, 1.6, 'sine', .25], [392, .05, .8, 'triangle', .08]],
+    undo: [[600, 0, .12], [400, .1, .25]]
+  }[kind];
+  if (!seq) { return; }
+  each(seq, function (n) { tone(c, n[0], n[1], n[2], n[3], n[4]); });
+}
+
+/* ---------------- Événements, toasts, overlay ---------------- */
+function toast(text, icon) {
+  var t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = (icon ? ico(icon) : '') + '<span>' + esc(text) + '</span>';
+  $('toasts').appendChild(t);
+  setTimeout(function () { if (t.parentNode) { t.parentNode.removeChild(t); } }, 3300);
+}
+function fire(text, icon, kind, sub) {
+  var r = R();
+  r.event = { text: text, sub: sub || '', icon: icon || 'p03-1', kind: kind || 'event', t: Date.now() };
+  if (ui.view !== 'projo') { ui.lastEvent = r.event.t; toast(text + (sub ? ' — ' + sub : ''), icon); }
+  sfx(kind === 'unlock' ? 'unlock' : kind === 'win' ? 'win' : kind === 'time' ? 'time' : 'event');
+}
+function showOverlay(ev) {
+  var o = $('ovl'); if (!o) { return; }
+  var conf = '';
+  if (ev.kind === 'unlock' || ev.kind === 'win') {
+    var cols = ['#ffd76a','#ff6fb5','#4fb6ff','#7ee0a6','#ffffff','#f39c12'];
+    for (var i = 0; i < 60; i++) {
+      conf += '<i class="conf" style="left:' + Math.round(Math.random() * 100) + '%;background:' + cols[i % cols.length] + ';animation-duration:' + (2.2 + Math.random() * 2.2).toFixed(2) + 's;animation-delay:' + (Math.random() * .8).toFixed(2) + 's"></i>';
+    }
+  }
+  o.innerHTML = '<div class="rays"></div>' + conf +
+    (isBadge(ev.icon) ? '<img class="ovl-ic" src="assets/badges/' + ev.icon + '.webp" alt="">' : '<div class="ovl-emo">' + esc(ev.icon) + '</div>') +
+    '<div class="ovl-text gold-text">' + esc(ev.text) + '</div>' + (ev.sub ? '<div class="ovl-sub">' + esc(ev.sub) + '</div>' : '');
+  o.className = 'ovl show';
+  clearTimeout(ui.ovlTimer);
+  ui.ovlTimer = setTimeout(function () { o.className = 'ovl'; }, ev.kind === 'win' ? 6500 : 4300);
+}
+function checkOverlay() {
+  var ev = R().event;
+  if (ev && ev.t > ui.lastEvent) {
+    ui.lastEvent = ev.t;
+    if (Date.now() - ev.t < 15000) {
+      if (ev.kind === 'coin') { toast(ev.text + (ev.sub ? ' — ' + ev.sub : ''), ev.icon); if (projected) { sfx('coin'); } return; }
+      showOverlay(ev);
+      if (projected) { sfx(ev.kind === 'unlock' ? 'unlock' : ev.kind === 'win' ? 'win' : ev.kind === 'time' ? 'time' : ev.kind === 'coin' ? 'coin' : 'event'); }
+    }
+  }
+}
+
+/* ---------------- Modales ---------------- */
+function openModal(fn, cls) { ui.modalFn = fn; ui.modalCls = cls || ''; drawModal(); }
+function drawModal() {
+  var m = $('modal');
+  if (!ui.modalFn) { m.className = ''; m.innerHTML = ''; return; }
+  var scroll = m.querySelector('.modal-box') ? m.querySelector('.modal-box').scrollTop : 0;
+  m.innerHTML = '<div class="modal-back" data-act="closeModal"></div><div class="modal-box frame ' + ui.modalCls + '"><button class="modal-x" data-act="closeModal" aria-label="Fermer">×</button>' + ui.modalFn() + '</div>';
+  m.className = 'open';
+  m.querySelector('.modal-box').scrollTop = scroll;
+}
+function closeModal() { ui.modalFn = null; ui.confirmFn = null; ui.wizard = null; drawModal(); }
+function ask(title, text, ok, fn, danger, icon) {
+  ui.confirmFn = fn;
+  openModal(function () {
+    return '<h2 class="h-sub">' + ico(icon || (danger ? 'p04-6' : 'p04-1')) + ' <span class="gold-text">' + esc(title) + '</span></h2>' +
+      '<p>' + esc(text) + '</p><div class="row mt"><button class="btn ' + (danger ? 'btn-red' : 'btn-gold') + '" data-act="confirmOk">' + esc(ok) + '</button><button class="btn" data-act="closeModal">Annuler</button></div>';
+  });
+}
+
+/* ---------------- Carte ---------------- */
+function mapGrad(u) {
+  var x = U[u] || U[0];
+  return 'radial-gradient(ellipse at 50% 45%,rgba(255,245,220,0) 45%,' + x.c3 + 'bb 100%),radial-gradient(circle at 18% 22%,' + x.c2 + '55,rgba(0,0,0,0) 40%),radial-gradient(circle at 82% 78%,' + x.c1 + '66,rgba(0,0,0,0) 45%),linear-gradient(135deg,#f3e2b8,#e6cc92 50%,#d9b977)';
+}
+var DECO = '<svg class="map-deco" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">' +
+  '<g opacity=".13" stroke="#5a3d18" stroke-width=".15" fill="none">' +
+  '<path d="M0 30 Q40 22 80 32 T160 26"/><path d="M0 62 Q50 70 90 58 T160 66"/><path d="M40 0 Q34 45 46 90"/><path d="M118 0 Q126 45 112 90"/></g>' +
+  '<g transform="translate(146 78)" opacity=".35" fill="#5a3d18"><circle r="7" fill="none" stroke="#5a3d18" stroke-width=".35"/>' +
+  '<path d="M0 -9 L1.3 0 L0 9 L-1.3 0Z"/><path d="M-9 0 L0 1.3 L9 0 L0 -1.3Z" opacity=".6"/>' +
+  '<text y="-10" font-size="3" text-anchor="middle" font-family="Georgia">N</text></g></svg>';
+
+function trailPath(a, b, k) {
+  var x1 = a.x * 1.6, y1 = a.y * 0.9, x2 = b.x * 1.6, y2 = b.y * 0.9;
+  var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
+  var off = (k % 2 ? -1 : 1) * Math.min(10, len * 0.18);
+  return 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + (mx - dy / len * off).toFixed(1) + ' ' + (my + dx / len * off).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+}
+function trailsSVG(a, r, mode) {
+  var out = '', k = 0;
+  each(a.steps, function (s) {
+    each(s.next, function (id) {
+      var t = find(a.steps, id); if (!t) { return; }
+      var cls = 'trail', d = trailPath(s, t, k++);
+      if (mode !== 'edit' && r) {
+        var reached = has(r.visited, t.id) || r.step === t.id;
+        if (has(r.visited, s.id) && reached) { cls += ' done'; out += '<path class="trail-glow" d="' + d + '"/>'; }
+        else if (s.id === r.step && !r.finished) { cls += ' open'; }
+      }
+      out += '<path class="' + cls + '" d="' + d + '"/>';
+    });
+  });
+  return out;
+}
+function mapHTML(a, r, mode) {
+  var bg = safeImg(a.background) ? 'background-image:url(' + a.background + ')' : 'background-image:url(assets/cartes/u' + a.universe + '.webp),' + mapGrad(a.universe);
+  var nextIds = (r && !r.finished) ? (find(a.steps, r.step) || a.steps[0]).next : [];
+  var html = '<div class="map" data-map="' + mode + '" style="' + bg + '">';
+  if (!safeImg(a.background)) { html += '<img class="map-art" src="' + portal(a.universe) + '" alt="">' + DECO; }
+  html += '<svg class="trails" viewBox="0 0 160 90" preserveAspectRatio="none">' + trailsSVG(a, r, mode) + '</svg>';
+  each(a.steps, function (s, i) {
+    var st = 'st-edit', label = s.title, extra = '', attr = '';
+    if (mode === 'edit') {
+      attr = ' data-drag="' + s.id + '"';
+      st = 'edit' + (s.id === ui.editStep ? ' sel' : '');
+      if (i === 0) { extra += '<span class="start-flag" title="Départ">🚩</span>'; }
+    } else {
+      if (has(r.visited, s.id)) { st = 'st-visited'; extra = '<img class="badge-ok" src="assets/badges/p04-1.webp" alt="">'; }
+      else if (r.finished) { st = 'st-locked'; }
+      if (!r.finished && s.id === r.step) { st = 'st-current'; extra = '<span class="here">' + (mode === 'proj' ? 'Vous êtes ici' : 'En cours') + '</span>'; }
+      else if (!r.finished && !has(r.visited, s.id)) {
+        if (has(nextIds, s.id)) { st = 'st-next'; }
+        else { st = 'st-locked'; extra = '<span class="lock">🔒</span>'; if (mode === 'proj' && state.settings.hideFuture) { label = '???'; } }
+      }
+      if (mode === 'play') { st += ' clickable'; attr = ' data-act="peekStep" data-id="' + s.id + '"'; }
+    }
+    html += '<div class="node ' + st + '" style="left:' + s.x + '%;top:' + s.y + '%"' + attr + '><div class="medal">' + medal(s.icon) + '</div><div class="plaque">' + esc(label) + '</div>' + extra + '</div>';
+  });
+  if (mode === 'edit') { html += '<div class="map-help">Glissez les médaillons pour les déplacer · cliquez pour modifier</div>'; }
+  return html + '</div>';
+}
+
+/* ---------------- Barre du haut ---------------- */
+var TABS = [['home','Accueil','p01-1'],['play','Séance','p02-2'],['adventures','Aventures','p01-2'],['classes','Classes','p01-5'],['treasure','Trésors','p02-3'],['settings','Paramètres','p01-6']];
+function topbar() {
+  var cur = ui.view === 'editor' ? 'adventures' : ui.view;
+  return '<header class="topbar"><img class="tb-logo" src="assets/l2-embleme.webp" alt="Class Quest" data-act="go" data-id="home" title="Accueil">' +
+    '<nav class="tabs">' + map(TABS, function (t) {
+      return '<button class="tab' + (cur === t[0] ? ' on' : '') + '" data-act="go" data-id="' + t[0] + '"><img src="assets/badges/' + t[2] + '.webp" alt="">' + t[1] + '</button>';
+    }) + '</nav>' +
+    '<div class="tb-ctx"><span>Classe : <b>' + esc(C().name) + '</b></span><span>Aventure : <b>' + esc(A().title) + '</b></span></div>' +
+    '<div class="tb-actions"><button class="btn btn-sm" data-act="projWindow" title="Ouvrir la projection dans une 2e fenêtre (vidéoprojecteur)">' + ico('p02-6') + '<span class="lbl">Projeter</span></button>' +
+    '<button class="btn btn-sm btn-gold" data-act="projHere" title="Projeter en plein écran sur cet écran">⛶<span class="lbl"> Plein écran</span></button></div></header>';
+}
+
+/* ---------------- Vue : Accueil (maquette L6) ---------------- */
+var HEX_X = [34.63, 40.43, 46.29, 52.27, 58.25, 64.11, 70.03, 75.90];
+function vHome() {
+  var r = state.runs[runKey()], resume = '';
+  if (r && (r.visited.length || r.history.length)) {
+    resume = '<div class="resume"><button class="btn btn-gold" data-act="go" data-id="play">▶ Reprendre la séance</button><small>' + esc(A().title) + ' · ' + esc(C().name) + ' · étape ' + (r.visited.length + 1) + '/' + A().steps.length + '</small></div>';
+  }
+  var hexes = map(HEX_X, function (x, i) {
+    return '<button class="hs hs-hex" style="left:' + x + '%;top:38.26%;width:5.5%;height:11.05%" data-act="universe" data-id="' + i + '" aria-label="' + esc(U[i].name) + '"><span class="tip">' + esc(U[i].name) + '</span></button>';
+  });
+  return '<div class="title-screen"><div class="stage">' +
+    '<img class="stage-img" src="assets/l6-accueil.webp" alt="Class Quest — écran d’accueil" draggable="false">' + resume +
+    '<div class="stage-foot"><button class="btn btn-sm" data-act="help">❔ Comment ça marche</button></div>' +
+    '<button class="hs hs-main" style="left:40.97%;top:51.54%;width:37.38%;height:11.69%" data-act="wizard" aria-label="Commencer l’aventure"></button>' +
+    '<button class="hs" style="left:41.57%;top:64.82%;width:11.66%;height:15.41%" data-act="go" data-id="adventures" aria-label="Mes aventures"></button>' +
+    '<button class="hs" style="left:54.43%;top:64.82%;width:11.66%;height:15.41%" data-act="go" data-id="classes" aria-label="Mes classes"></button>' +
+    '<button class="hs" style="left:67.28%;top:64.82%;width:11.66%;height:15.41%" data-act="go" data-id="settings" aria-label="Paramètres"></button>' +
+    hexes +
+    '<button class="hs hs-soft" style="left:28.5%;top:70%;width:14%;height:28%;border-radius:50%" data-act="help" aria-label="Le hibou : comment ça marche ?"><span class="tip">Comment ça marche ?</span></button>' +
+    '<button class="hs hs-soft" style="left:86%;top:57%;width:13%;height:27%;border-radius:30px" data-act="go" data-id="treasure" aria-label="Trésors des équipes"><span class="tip">Trésors des équipes</span></button>' +
+    '<button class="hs hs-soft" style="left:45.5%;top:83%;width:26%;height:13%;border-radius:30px" data-act="go" data-id="adventures" aria-label="Carte des aventures"><span class="tip">Mes aventures</span></button>' +
+    '</div>' +
+    '<div class="home-mobile">' +
+      (resume ? '<button class="btn btn-gold btn-big" data-act="go" data-id="play">▶ Reprendre la séance</button>' : '') +
+      '<button class="btn btn-gold btn-big" data-act="wizard">▶ Commencer l’aventure</button>' +
+      '<div class="row"><button class="btn" style="flex:1" data-act="go" data-id="adventures">' + ico('p01-2') + 'Mes aventures</button><button class="btn" style="flex:1" data-act="go" data-id="classes">' + ico('p01-5') + 'Mes classes</button><button class="btn" style="flex:1" data-act="go" data-id="settings">' + ico('p01-6') + 'Paramètres</button></div>' +
+    '</div><div class="signature">Class Quest · by BROT2YOU · gratuit, sans compte, données conservées dans ce navigateur</div></div>';
+}
+
+/* ---------------- Modale : Commencer l'aventure ---------------- */
+function advCard(a, opts) {
+  opts = opts || {};
+  var r = state.runs[C().id + ':' + a.id], done = r ? (r.finished ? a.steps.length : r.visited.length) : 0;
+  var x = U[a.universe];
+  var acts = opts.pick ? '' : '<div class="row"><button class="btn btn-gold btn-sm" data-act="playAdv" data-id="' + a.id + '">' + ico('p04-3') + 'Jouer</button>' +
+    '<button class="btn btn-sm" data-act="editAdv" data-id="' + a.id + '">' + ico('p02-1') + 'Modifier</button>' +
+    '<button class="btn btn-sm btn-icon" data-act="dupAdv" data-id="' + a.id + '" title="Dupliquer">⧉</button>' +
+    '<button class="btn btn-sm btn-icon" data-act="exportAdv" data-id="' + a.id + '" title="Exporter le scénario">⇩</button>' +
+    '<button class="btn btn-sm btn-icon btn-red" data-act="delAdv" data-id="' + a.id + '" title="Supprimer">✕</button></div>';
+  return '<div class="frame adv-card' + (opts.sel ? ' sel' : '') + '"' + (opts.pick ? ' data-act="wizAdv" data-id="' + a.id + '" style="cursor:pointer"' : '') + '>' +
+    '<div class="adv-art" style="background-image:url(' + (safeImg(a.background) ? a.background : portal(a.universe)) + ')"><img class="uhex" src="' + uhex(a.universe) + '" alt=""><span class="uname">' + esc(x.name) + '</span></div>' +
+    '<div class="adv-body"><h3>' + esc(a.title) + '</h3><div class="muted small">' + plural(a.steps.length, 'étape') + ' · monnaie : ' + esc(x.coin + ' ' + x.cur) + '</div>' +
+    '<div class="bar"><i style="width:' + Math.round(done / a.steps.length * 100) + '%"></i></div><div class="small muted">' + (r && r.finished ? '🏆 Terminée avec ' + esc(C().name) : done ? done + '/' + a.steps.length + ' étapes avec ' + esc(C().name) : 'Pas encore commencée avec ' + esc(C().name)) + '</div>' + acts + '</div></div>';
+}
+function wizardHTML() {
+  var w = ui.wizard, cards = '';
+  each(state.adventures, function (a) { if (w.u < 0 || a.universe === w.u) { cards += advCard(a, { pick: true, sel: a.id === state.aid }); } });
+  return '<h2 class="h-title"><span class="gold-text">Commencer l’aventure</span></h2>' +
+    '<h3 class="h-sub">1. Quelle classe part à l’aventure ?</h3><div class="chips">' +
+    map(state.classes, function (c) { var n = 0; each(c.teams, function (t) { n += t.students.length; }); return '<button class="chip' + (c.id === state.cid ? ' on' : '') + '" data-act="wizClass" data-id="' + c.id + '">' + ico('p01-5') + esc(c.name) + ' · ' + n + ' élèves</button>'; }) +
+    '<button class="chip" data-act="newClass">＋ Nouvelle classe</button></div>' +
+    '<h3 class="h-sub" style="margin-top:20px">2. Quelle aventure ?</h3>' + uniFilter(w.u, 'wizUni') +
+    '<div class="grid cards" style="margin-top:12px">' + (cards || '<p class="muted">Aucune aventure dans cet univers.</p>') + '</div>' +
+    '<div class="row mt" style="justify-content:flex-end"><button class="btn btn-gold btn-big" data-act="launch">' + ico('p04-3') + 'Lancer la séance</button></div>';
+}
+function uniFilter(cur, act) {
+  return '<div class="uni-pick"><button class="' + (cur < 0 ? 'on' : '') + '" data-act="' + act + '" data-id="-1" title="Tous les univers" style="width:auto;font-weight:900;color:#ffe3a0;font-size:14px;padding:0 8px">Tous</button>' +
+    map(U, function (x, i) { return '<button class="' + (cur === i ? 'on' : '') + '" data-act="' + act + '" data-id="' + i + '" title="' + esc(x.name) + '"><img src="' + uhex(i) + '" alt="' + esc(x.name) + '"></button>'; }) + '</div>';
+}
+function universeHTML(i) {
+  var x = U[i], list = '';
+  each(state.adventures, function (a) { if (a.universe === i) { list += advCard(a); } });
+  return '<div class="row" style="gap:16px;align-items:center"><img src="' + uhex(i) + '" style="width:90px" alt=""><div style="flex:1"><h2 class="h-title" style="margin:0"><span class="gold-text">' + esc(x.name) + '</span></h2><div class="muted">' + esc(x.fr) + ' · monnaie : ' + esc(x.coin + ' ' + x.cur) + '</div></div></div>' +
+    '<p style="font-size:17px">' + esc(x.pitch) + '</p>' +
+    '<div class="grid cards">' + (list || '<p class="muted">Aucune aventure dans cet univers pour l’instant.</p>') + '</div>' +
+    '<div class="row mt"><button class="btn btn-gold" data-act="newFromUni" data-id="' + i + '">' + ico('p01-2') + 'Créer une aventure ' + esc(x.name) + '</button></div>';
+}
+
+/* ---------------- Vue : Séance (régie) ---------------- */
+function vPlay() {
+  var a = A(), r = R(), s = S(), x = U[a.universe], p = progress(r, s);
+  var head = '<div class="page-head"><img src="' + uhex(a.universe) + '" style="width:58px" alt=""><div><div class="small muted" style="letter-spacing:.14em;text-transform:uppercase;font-weight:900">' + esc(x.name) + ' · ' + esc(C().name) + '</div><h1 class="h-title"><span class="gold-text">' + esc(a.title) + '</span></h1></div><span class="sp"></span>' +
+    '<button class="btn" data-act="wizard">' + ico('p01-2') + 'Changer</button>' +
+    (r.history.length ? '<button class="btn" data-act="undo" title="Annuler le dernier passage">' + ico('p04-4') + 'Annuler</button>' : '') +
+    '<button class="btn btn-red" data-act="resetRun">' + ico('p04-6') + 'Recommencer</button></div>';
+
+  var left = '<div class="stack">' + mapHTML(a, r, 'play');
+  if (r.finished) {
+    left += '<div class="parch" style="text-align:center"><img src="assets/badges/p03-1.webp" style="width:110px" alt=""><h2 class="cinzel" style="color:#4a2e0b">Aventure accomplie !</h2>' + podiumHTML() +
+      '<div class="row mt" style="justify-content:center"><button class="btn btn-gold" data-act="printCerts">' + ico('p03-4') + 'Imprimer les diplômes</button><button class="btn" data-act="go" data-id="treasure">' + ico('p02-3') + 'Ouvrir les trésors</button></div></div>';
+  } else {
+    left += '<div class="parch mission">' + '<div class="m-ic">' + medal(s.icon) + '</div>' +
+      '<div><h2>' + esc(s.title) + '</h2>' + (s.story ? '<p class="story">' + esc(s.story) + '</p>' : '') + (s.task ? '<p class="task">' + esc(s.task) + '</p>' : '') +
+      (safeLink(s.resource) ? '<p><a class="btn btn-sm" href="' + esc(s.resource) + '" target="_blank" rel="noopener">' + ico('p02-4') + 'Ouvrir le document</a></p>' : '') +
+      '<div class="tags"><span class="tag">' + ico('p04-1') + 'Validation : ' + MODES[s.mode] + '</span>' + (s.mode !== 'free' ? '<span class="tag">' + ico('p03-6') + 'Objectif ' + s.threshold + ' %</span>' : '') +
+      '<span class="tag">' + esc(x.coin) + ' +' + s.reward + ' ' + esc(x.cur) + '</span><span class="tag">' + ico('p03-2') + '+' + s.xp + ' XP</span></div></div></div>';
+  }
+  left += '</div>';
+
+  var right = '<div class="stack">';
+  if (!r.finished) {
+    right += '<section class="frame"><h3 class="h-sub">' + ico('p04-1') + '<span class="gold-text">Validation</span><span style="flex:1"></span>' +
+      (s.mode === 'individual' ? '<button class="btn btn-sm' + (r.appel ? ' btn-gold' : '') + '" data-act="appel" title="Activez puis touchez un élève pour le marquer absent">📋 Appel</button>' : '') + '</h3>' +
+      '<div class="small muted">' + MODE_HELP[s.mode] + (r.appel ? ' <b style="color:#ffd76a">Mode appel : touchez un élève pour le marquer absent/présent.</b>' : '') + '</div>' +
+      '<div class="bar" style="margin-top:10px"><i style="width:' + p.p + '%"></i></div><div class="small" style="margin-top:4px;font-weight:800">' + p.n + ' / ' + p.total + ' · ' + p.p + ' %' + (s.mode !== 'free' ? ' (objectif ' + s.threshold + ' %)' : '') + '</div>' + validationHTML(r, s) +
+      '<div class="advance">' + advanceHTML(a, r, s) + '</div></section>';
+  }
+  right += timerHTML(r);
+  right += '<section class="frame"><h3 class="h-sub">' + ico('p03-5') + '<span class="gold-text">Événements à projeter</span></h3><div class="ev-grid">' +
+    map(EVENTS, function (e, i) { return '<button class="ev-btn" data-act="evt" data-id="' + i + '"><img src="assets/badges/' + e[1] + '.webp" alt="">' + esc(e[0]) + '</button>'; }) +
+    '</div><div class="row mt"><input id="evFree" placeholder="Message libre à projeter…" style="flex:1;min-width:160px"><button class="btn btn-gold" data-act="evtFree">Projeter</button></div></section>';
+  right += '<section class="frame"><h3 class="h-sub">' + ico('p01-4') + '<span class="gold-text">Équipes</span></h3><div class="wallets">' +
+    map(C().teams, function (t) {
+      var w = W(r, t.id), rk = rankOf(w.xp), done = !r.finished && teamDone(r, s, t) && present(t).length;
+      return '<div class="wallet">' + crest(t) + '<div class="nm"><b>' + esc(t.name) + '</b><small>' + rk.name + ' · niv. ' + rk.level + ' · ' + w.xp + ' XP</small></div>' +
+        (done ? '<img class="done-mark" src="assets/badges/p04-1.webp" alt="Validé">' : '') +
+        '<span class="coins">' + w.gold + ' ' + esc(x.coin) + '</span>' +
+        '<button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|-1">−1</button><button class="btn btn-sm btn-gold" data-act="gold" data-id="' + t.id + '|1">+1</button><button class="btn btn-sm btn-gold" data-act="gold" data-id="' + t.id + '|5">+5</button></div>';
+    }) + '</div><div class="row mt"><button class="btn btn-sm" data-act="go" data-id="treasure">' + ico('p02-3') + 'Boutique et inventaires</button></div></section>';
+  right += '</div>';
+  return topbar() + '<main class="page">' + head + '<div class="grid g2">' + left + right + '</div></main>';
+}
+function validationHTML(r, s) {
+  var ch = chk(r, s.id);
+  if (s.mode === 'free') { return ''; }
+  if (s.mode === 'class') {
+    return '<div class="row mt"><button class="btn btn-big ' + (ch['class'] ? 'ok' : 'btn-gold') + '" style="flex:1" data-act="toggle" data-id="class">' + ico('p04-1') + (ch['class'] ? 'Classe validée ✓' : 'Valider toute la classe') + '</button></div>';
+  }
+  if (s.mode === 'group') {
+    return '<div class="val-groups">' + map(C().teams, function (t) {
+      var on = !!ch[t.id], off = !present(t).length;
+      return '<button class="val-group' + (on ? ' ok' : '') + '"' + (off ? ' disabled style="opacity:.4"' : '') + ' data-act="toggle" data-id="' + t.id + '">' + crest(t) + '<span>' + esc(t.name) + (on ? ' ✓' : '') + '</span></button>';
+    }) + '</div>';
+  }
+  return map(C().teams, function (t) {
+    var c = teamCount(r, s, t), done = c.total && c.n === c.total;
+    return '<div class="val-team' + (done ? ' done' : '') + '"><div class="team-head">' + crest(t) + '<b>' + esc(t.name) + '</b><span class="small" style="font-weight:900">' + c.n + '/' + c.total + '</span>' +
+      '<button class="btn btn-sm' + (done ? ' ok' : '') + '" data-act="teamAll" data-id="' + t.id + '">' + (done ? 'Tous ✓' : 'Toute l’équipe') + '</button></div><div class="students">' +
+      map(t.students, function (st) {
+        return '<button class="stu' + (st.absent ? ' abs' : ch[st.id] ? ' ok' : '') + '" data-act="stuTap" data-id="' + st.id + '">' + esc(st.name) + ' </button>';
+      }) + '</div></div>';
+  });
+}
+function advanceHTML(a, r, s) {
+  var ok = canGo(r, s), out = '';
+  if (!s.next.length) {
+    out += '<div class="row"><button class="btn btn-gold btn-big" data-act="advance" data-id=""' + (ok ? '' : ' disabled') + '>' + ico('p03-1') + 'Terminer l’aventure</button><button class="btn btn-sm" data-act="force" data-id="" title="Valider sans atteindre l’objectif">Forcer</button></div>';
+  } else {
+    if (s.next.length > 1) { out += '<div class="small" style="font-weight:800;color:#ffe3a0">Carrefour ! La classe choisit sa route :</div>'; }
+    each(s.next, function (id) {
+      var t = find(a.steps, id); if (!t) { return; }
+      out += '<div class="row"><button class="btn btn-gold btn-big" data-act="advance" data-id="' + id + '"' + (ok ? '' : ' disabled') + '>' + ico('p04-5') + 'Vers « ' + esc(t.title) + ' »</button><button class="btn btn-sm" data-act="force" data-id="' + id + '" title="Valider sans atteindre l’objectif">Forcer</button></div>';
+    });
+  }
+  if (!ok) { out += '<div class="small muted">Le passage s’ouvrira quand l’objectif sera atteint.</div>'; }
+  return out;
+}
+function timerLeft(r) { var tm = r.timer || {}; if (tm.end) { return Math.max(0, Math.ceil((tm.end - Date.now()) / 1000)); } return tm.remaining || 0; }
+function fmt(n) { var m = Math.floor(n / 60), s = n % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+function ringHTML(r) {
+  var left = timerLeft(r), tot = r.timer.total || 1, frac = r.timer.total ? left / tot : 0;
+  return '<div class="ring js-ring' + (left && left <= 10 ? ' warn' : '') + '"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg js-arc" cx="50" cy="50" r="44" stroke-dasharray="' + (frac * 276.5).toFixed(1) + ' 999"/></svg><div class="num js-clock">' + fmt(left) + '</div></div>';
+}
+function timerHTML(r) {
+  var running = !!r.timer.end, paused = !running && r.timer.remaining > 0;
+  return '<section class="frame"><h3 class="h-sub">' + ico('p04-2') + '<span class="gold-text">Sablier</span></h3><div class="timer">' + ringHTML(r) +
+    '<div class="stack" style="flex:1;min-width:200px"><div class="row">' + map([1, 2, 3, 5, 10], function (m) { return '<button class="btn btn-sm" data-act="timer" data-id="' + m * 60 + '">' + m + ' min</button>'; }) + '</div>' +
+    '<div class="row"><input id="tmin" type="number" min="1" max="120" value="15" style="width:76px"><button class="btn btn-sm" data-act="timerCustom">Lancer</button>' +
+    (running ? '<button class="btn btn-sm" data-act="timerPause">⏸ Pause</button>' : paused ? '<button class="btn btn-sm btn-gold" data-act="timerResume">▶ Reprendre</button>' : '') +
+    (running || paused ? '<button class="btn btn-sm" data-act="timerAdd">+1 min</button><button class="btn btn-sm btn-red" data-act="timerStop">■</button>' : '') + '</div></div></div></section>';
+}
+function rankedTeams() {
+  var r = R(), list = C().teams.slice();
+  list.sort(function (p, q) { var a = W(r, p.id), b = W(r, q.id); return (b.gold + b.xp / 1000) - (a.gold + a.xp / 1000); });
+  return list;
+}
+function podiumHTML() {
+  var t = rankedTeams(), r = R(), x = U[A().universe], order = [1, 0, 2], out = '';
+  each(order, function (k) {
+    if (!t[k]) { return; }
+    out += '<div class="pod p' + (k + 1) + '">' + crest(t[k], 'big') + '<b>' + esc(t[k].name) + '</b><span>' + W(r, t[k].id).gold + ' ' + esc(x.coin) + '</span><div class="step">' + (k + 1) + '</div></div>';
+  });
+  return '<div class="podium">' + out + '</div>';
+}
+
+/* ---------------- Vue : Projection ---------------- */
+function vProj() {
+  var a = A(), r = R(), s = S(), x = U[a.universe], p = progress(r, s);
+  var showTimer = r.timer.end || r.timer.remaining;
+  var html = '<div class="proj"><div class="proj-bg" style="background-image:url(' + (safeImg(a.background) ? a.background : portal(a.universe)) + ')"></div>' +
+    '<header class="proj-head"><img class="uhex" src="' + uhex(a.universe) + '" alt=""><div class="t"><h1 class="gold-text">' + esc(a.title) + '</h1><div>' + esc(x.name) + ' · ' + esc(C().name) + '</div></div>' +
+    (showTimer ? ringHTML(r) : '') + '<img class="emb" src="assets/l2-embleme.webp" alt="Class Quest"></header>';
+  if (r.finished) {
+    html += '<div class="final"><img src="assets/badges/p03-1.webp" style="height:18vh" alt=""><h2 class="gold-text">Aventure accomplie !</h2>' + podiumHTML() + '</div>';
+  } else {
+    html += '<div class="proj-main"><div class="proj-map">' + mapHTML(a, r, 'proj') + '</div>' +
+      '<aside class="parch proj-mission"><div class="pm-head"><div class="pm-ic">' + medal(s.icon) + '</div><h2>' + esc(s.title) + '</h2></div>' +
+      (s.story ? '<p class="story">' + esc(s.story) + '</p>' : '') + (s.task ? '<p class="task">' + esc(s.task) + '</p>' : '') +
+      (s.mode !== 'free' ? '<div class="pbar"><div class="bar"><i style="width:' + p.p + '%"></i></div><small>' + (s.mode === 'class' ? (p.p ? 'Classe validée !' : 'Validation collective') : p.n + ' / ' + p.total + (s.mode === 'group' ? ' équipes' : ' aventuriers') + ' · objectif ' + s.threshold + ' %') + '</small></div>' : '') +
+      '</aside></div>';
+  }
+  html += '<footer class="proj-teams">' + map(C().teams, function (t) {
+    if (!present(t).length) { return ''; }
+    var w = W(r, t.id), rk = rankOf(w.xp), done = !r.finished && s.mode !== 'free' && teamDone(r, s, t), cnt = '';
+    if (!r.finished && s.mode === 'individual') { var c = teamCount(r, s, t); cnt = '<span class="cnt' + (c.n === c.total ? ' full' : '') + '">' + c.n + '/' + c.total + '</span>'; }
+    return '<div class="pteam' + (done ? ' done' : '') + '">' + crest(t) + '<div><b>' + esc(t.name) + '</b><small>' + rk.name + ' · niv. ' + rk.level + '</small></div><span class="coins">' + w.gold + ' ' + esc(x.coin) + '</span>' + cnt + '</div>';
+  }) + '</footer>';
+  html += '<div class="proj-tools">' + (projected ? '' : '<button class="btn btn-sm" data-act="exitProj">✕ Quitter la projection</button>') + '<button class="btn btn-sm" data-act="fullscreen">⛶ Plein écran</button></div>';
+  if (projected && !ui.soundOk && state.settings.sound) { html += '<button class="btn btn-gold btn-big sound-gate" data-act="soundOn">🔊 Activer le son de la projection</button>'; }
+  html += '</div>';
+  return html;
+}
+
+/* ---------------- Vue : Aventures ---------------- */
+function vAdventures() {
+  var cards = '';
+  each(state.adventures, function (a) { if (ui.libFilter < 0 || a.universe === ui.libFilter) { cards += advCard(a); } });
+  return topbar() + '<main class="page"><div class="page-head"><img src="assets/badges/p01-2.webp" style="width:64px" alt=""><h1 class="h-title"><span class="gold-text">Mes aventures</span></h1><span class="sp"></span>' +
+    '<button class="btn btn-gold" data-act="newAdv">' + ico('p01-2') + 'Nouvelle aventure</button>' +
+    '<label class="btn file-btn">' + ico('p02-4') + 'Importer un scénario<input type="file" accept=".json,application/json" data-file="importAdv"></label></div>' +
+    uniFilter(ui.libFilter, 'libUni') + '<div class="grid cards" style="margin-top:16px">' + (cards || '<p class="muted">Aucune aventure dans cet univers.</p>') + '</div></main>';
+}
+function newAdvHTML() {
+  return '<h2 class="h-title"><span class="gold-text">Nouvelle aventure</span></h2><p>Choisissez un univers. Vous partez d’un modèle en 7 étapes (avec un carrefour), entièrement modifiable, ou d’une carte vierge.</p>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">' + map(U, function (x, i) {
+      return '<div class="frame" style="padding:12px;text-align:center"><img src="' + uhex(i) + '" style="width:70px" alt=""><div class="cinzel" style="font-weight:900;color:#fff3c4;margin:6px 0">' + esc(x.name) + '</div>' +
+        '<div class="row" style="justify-content:center"><button class="btn btn-sm btn-gold" data-act="newFromUni" data-id="' + i + '">Modèle</button><button class="btn btn-sm" data-act="newBlank" data-id="' + i + '">Vierge</button></div></div>';
+    }) + '</div>';
+}
+
+/* ---------------- Vue : Atelier (éditeur) ---------------- */
+function vEditor() {
+  var a = A(), s = find(a.steps, ui.editStep) || a.steps[0];
+  ui.editStep = s.id;
+  var others = '';
+  each(a.steps, function (t) {
+    if (t.id === s.id) { return; }
+    others += '<label class="check"><input type="checkbox" data-bind="link" data-id="' + t.id + '"' + (has(s.next, t.id) ? ' checked' : '') + '> ' + esc(t.title) + '</label>';
+  });
+  var form = '<section class="frame"><h3 class="h-sub">' + ico(s.icon) + '<span class="gold-text">Étape sélectionnée</span></h3>' +
+    '<label class="field"><span>Titre de l’étape</span><input data-bind="step.title" value="' + esc(s.title) + '" maxlength="80"></label>' +
+    '<div class="field"><span>Médaillon</span><button class="btn" data-act="pickIcon">' + ico(s.icon) + 'Choisir le médaillon</button></div>' +
+    '<label class="field"><span>Récit (projeté en italique)</span><textarea data-bind="step.story">' + esc(s.story) + '</textarea></label>' +
+    '<label class="field"><span>Consigne pour les élèves</span><textarea data-bind="step.task">' + esc(s.task) + '</textarea></label>' +
+    '<label class="field"><span>Document pédagogique (lien https://…)</span><input data-bind="step.resource" value="' + esc(s.resource) + '" placeholder="https://"></label>' +
+    '<div class="row"><label class="field" style="flex:1;min-width:160px"><span>Validation</span><select data-bind="step.mode">' + map(['individual', 'group', 'class', 'free'], function (m) { return '<option value="' + m + '"' + (s.mode === m ? ' selected' : '') + '>' + MODES[m] + '</option>'; }) + '</select></label>' +
+    '<label class="field"><span>Objectif (%)</span><input type="number" min="0" max="100" data-bind="step.threshold" value="' + s.threshold + '"></label></div>' +
+    '<div class="row"><label class="field"><span>' + esc(U[a.universe].coin + ' ' + U[a.universe].cur) + '</span><input type="number" min="0" max="999" data-bind="step.reward" value="' + s.reward + '"></label>' +
+    '<label class="field"><span>XP gagnés</span><input type="number" min="0" max="999" data-bind="step.xp" value="' + s.xp + '"></label></div>' +
+    '<div class="small muted">Les récompenses vont aux équipes qui ont validé l’étape au moment du passage.</div>' +
+    '<div class="field"><span>Routes vers… (plusieurs = carrefour)</span>' + (others || '<div class="muted small">Ajoutez d’autres étapes pour créer des routes.</div>') + '</div>' +
+    '<div class="row mt">' + (a.steps[0].id !== s.id ? '<button class="btn btn-sm" data-act="setStart">🚩 Étape de départ</button>' : '<span class="tag">🚩 Étape de départ</span>') +
+    '<button class="btn btn-sm btn-red" data-act="delStep">✕ Supprimer l’étape</button></div></section>';
+  return topbar() + '<main class="page"><div class="page-head"><button class="btn" data-act="go" data-id="adventures">← Aventures</button><img src="assets/badges/p02-1.webp" style="width:58px" alt=""><h1 class="h-title"><span class="gold-text">Atelier d’aventure</span></h1><span class="sp"></span>' +
+    '<button class="btn btn-gold" data-act="playAdv" data-id="' + a.id + '">' + ico('p04-3') + 'Jouer</button><button class="btn" data-act="exportAdv" data-id="' + a.id + '">⇩ Exporter</button></div>' +
+    '<section class="frame" style="margin-bottom:18px"><div class="row" style="align-items:flex-end"><label class="field" style="flex:1;min-width:240px;margin:0"><span>Titre de l’aventure</span><input data-bind="adv.title" value="' + esc(a.title) + '" maxlength="80"></label>' +
+    '<div class="field" style="margin:0"><span>Univers</span><div class="uni-pick">' + map(U, function (x, i) { return '<button class="' + (a.universe === i ? 'on' : '') + '" data-act="setUni" data-id="' + i + '" title="' + esc(x.name) + '"><img src="' + uhex(i) + '" alt="' + esc(x.name) + '"></button>'; }) + '</div></div></div></section>' +
+    '<div class="grid g2"><div class="stack">' + mapHTML(a, null, 'edit') +
+    '<div class="row"><button class="btn btn-gold" data-act="addStep">＋ Ajouter une étape</button><label class="btn file-btn">' + ico('p01-2') + 'Décor de carte (image)<input type="file" accept="image/png,image/jpeg,image/webp" data-file="mapBg"></label>' +
+    (a.background ? '<button class="btn btn-red btn-sm" data-act="rmBg">Retirer le décor</button>' : '') + '</div>' +
+    '<div class="small muted">Astuce : importez votre propre illustration de carte (format paysage 16:9, 1,5 Mo max). Sans décor, la carte prend les couleurs de l’univers.</div></div>' + form + '</div></main>';
+}
+function iconPickerHTML() {
+  var s = find(A().steps, ui.editStep);
+  return '<h2 class="h-sub"><span class="gold-text">Choisir le médaillon</span></h2><div class="icon-grid">' +
+    map(ICONS, function (ic) { return '<button class="' + (s && s.icon === ic ? 'on' : '') + '" data-act="setIcon" data-id="' + ic + '"><img src="assets/badges/' + ic + '.webp" alt=""></button>'; }) +
+    '</div><div class="row mt"><input id="emoIcon" placeholder="ou un émoji : 🐉" maxlength="4" style="width:140px"><button class="btn" data-act="setEmoji">Utiliser l’émoji</button></div>';
+}
+
+/* ---------------- Vue : Classes ---------------- */
+function vClasses() {
+  var c = C(), n = 0, abs = 0;
+  each(c.teams, function (t) { n += t.students.length; each(t.students, function (s) { if (s.absent) { abs++; } }); });
+  return topbar() + '<main class="page"><div class="page-head"><img src="assets/badges/p01-5.webp" style="width:64px" alt=""><h1 class="h-title"><span class="gold-text">Mes classes</span></h1><span class="sp"></span><button class="btn btn-gold" data-act="newClass">＋ Nouvelle classe</button></div>' +
+    '<div class="chips" style="margin-bottom:16px">' + map(state.classes, function (k) { return '<button class="chip' + (k.id === c.id ? ' on' : '') + '" data-act="selClass" data-id="' + k.id + '">' + esc(k.name) + '</button>'; }) + '</div>' +
+    '<section class="frame" style="margin-bottom:18px"><div class="row" style="align-items:flex-end"><label class="field" style="flex:1;min-width:220px;margin:0"><span>Nom de la classe</span><input data-bind="class.name" value="' + esc(c.name) + '" maxlength="60"></label>' +
+    '<div class="small" style="font-weight:800">' + plural(n, 'élève') + ' · ' + plural(c.teams.length, 'équipe') + (abs ? ' · ' + plural(abs, 'absent') : '') + '</div></div>' +
+    '<div class="row mt"><button class="btn btn-sm" data-act="addStudents">' + ico('p02-1') + 'Ajouter une liste d’élèves</button><button class="btn btn-sm" data-act="addTeam">＋ Équipe</button>' +
+    '<button class="btn btn-sm" data-act="shuffle">' + ico('p04-6') + 'Mélanger les équipes</button>' + (abs ? '<button class="btn btn-sm" data-act="allPresent">Tous présents</button>' : '') +
+    '<button class="btn btn-sm btn-red" data-act="delClass">✕ Supprimer la classe</button></div><div class="small muted" style="margin-top:8px">Touchez un élève pour le renommer, le marquer absent ou le changer d’équipe. Utilisez des prénoms ou des pseudonymes.</div></section>' +
+    '<div class="grid cards">' + map(c.teams, function (t) {
+      return '<section class="frame team" style="--c:' + esc(t.color) + '"><div class="team-head">' + crest(t, 'big', 'crestPick') + '<input data-bind="team.name" data-id="' + t.id + '" value="' + esc(t.name) + '" maxlength="40"><button class="btn btn-sm btn-icon btn-red" data-act="delTeam" data-id="' + t.id + '" title="Supprimer l’équipe">✕</button></div>' +
+        '<div class="students">' + map(t.students, function (s) { return '<button class="stu' + (s.absent ? ' abs' : '') + '" data-act="stuEdit" data-id="' + s.id + '">' + esc(s.name) + '</button>'; }) +
+        '<button class="stu" style="border-style:dashed;color:#ffe3a0" data-act="addStudent" data-id="' + t.id + '">＋</button></div></section>';
+    }) + '</div></main>';
+}
+function newClassHTML() {
+  return '<h2 class="h-title"><span class="gold-text">Nouvelle classe</span></h2>' +
+    '<label class="field"><span>Nom de la classe</span><input id="ncName" placeholder="ex. 4e B" maxlength="60"></label>' +
+    '<label class="field"><span>Élèves (un par ligne, ou séparés par des virgules) — copiez-collez depuis Pronote ou un tableur</span><textarea id="ncList" style="min-height:150px" placeholder="Alex&#10;Inès&#10;Noah"></textarea></label>' +
+    '<div class="row"><label class="field"><span>Sans liste : nb d’élèves</span><input id="ncN" type="number" min="1" max="60" value="28"></label><label class="field"><span>Nb d’équipes</span><input id="ncT" type="number" min="1" max="20" value="6"></label>' +
+    '<label class="field" style="flex:1;min-width:180px"><span>Répartition</span><select id="ncDist"><option value="order">Dans l’ordre de la liste</option><option value="random">Au hasard</option></select></label></div>' +
+    '<div class="row mt"><button class="btn btn-gold" data-act="createClass">' + ico('p04-1') + 'Créer la classe</button></div>';
+}
+function addStudentsHTML() {
+  return '<h2 class="h-sub"><span class="gold-text">Ajouter des élèves</span></h2><label class="field"><span>Un prénom par ligne. Ils seront répartis dans les équipes les moins nombreuses.</span><textarea id="asList" style="min-height:160px"></textarea></label><div class="row"><button class="btn btn-gold" data-act="addStudentsGo">Ajouter</button></div>';
+}
+function findStudent(id) {
+  var out = null;
+  each(C().teams, function (t) { each(t.students, function (s) { if (s.id === id) { out = { s: s, t: t }; } }); });
+  return out;
+}
+function studentHTML(id) {
+  var f = findStudent(id); if (!f) { return '<p>Élève introuvable.</p>'; }
+  return '<h2 class="h-sub"><span class="gold-text">' + esc(f.s.name) + '</span></h2>' +
+    '<label class="field"><span>Prénom ou pseudonyme</span><input data-bind="student.name" data-id="' + f.s.id + '" value="' + esc(f.s.name) + '" maxlength="60"></label>' +
+    '<div class="row mt"><button class="btn ' + (f.s.absent ? 'btn-gold' : '') + '" data-act="stuAbsent" data-id="' + f.s.id + '">' + (f.s.absent ? 'Marquer présent' : 'Marquer absent') + '</button><button class="btn btn-red" data-act="stuDel" data-id="' + f.s.id + '">✕ Retirer de la classe</button></div>' +
+    '<h3 class="h-sub" style="margin-top:18px">Changer d’équipe</h3><div class="row">' +
+    map(C().teams, function (t) { return '<button class="chip' + (t.id === f.t.id ? ' on' : '') + '" data-act="stuMove" data-id="' + f.s.id + '|' + t.id + '"><span class="crest" style="--c:' + esc(t.color) + ';width:26px;height:28px;padding:2px"><span style="font-size:14px">' + esc(t.crest) + '</span></span>' + esc(t.name) + '</button>'; }) + '</div>';
+}
+function crestHTML(tid) {
+  var t = find(C().teams, tid); if (!t) { return ''; }
+  return '<h2 class="h-sub"><span class="gold-text">Blason de « ' + esc(t.name) + ' »</span></h2><div class="row" style="justify-content:center;margin:8px 0 14px">' + crest(t, 'big') + '</div>' +
+    '<div class="field"><span>Emblème</span><div class="icon-grid">' + map(CRESTS, function (e) { return '<button class="' + (t.crest === e ? 'on' : '') + '" data-act="setCrest" data-id="' + tid + '|' + e + '">' + e + '</button>'; }) + '</div></div>' +
+    '<div class="field"><span>Couleur</span><div class="row">' + map(COLORS, function (c) { return '<button class="crest" style="--c:' + c + ';width:40px;height:44px' + (t.color === c ? ';transform:scale(1.2)' : '') + '" data-act="setColor" data-id="' + tid + '|' + c + '"><span></span></button>'; }) + '</div></div>';
+}
+
+/* ---------------- Vue : Trésors ---------------- */
+function vTreasure() {
+  var a = A(), r = R(), x = U[a.universe];
+  var teams = map(rankedTeams(), function (t, i) {
+    var w = W(r, t.id), rk = rankOf(w.xp), inv = '';
+    each(a.items, function (it) {
+      var q = w.items[it.id] || 0;
+      if (q) { inv += '<span class="inv-item">' + ico(it.icon) + esc(it.name) + ' ×' + q + '<button class="btn btn-sm btn-gold" data-act="useItem" data-id="' + t.id + '|' + it.id + '">Utiliser</button></span>'; }
+    });
+    return '<section class="frame team" style="--c:' + esc(t.color) + '"><div class="team-head">' + crest(t, 'big') + '<div style="flex:1;min-width:0"><div class="small" style="font-weight:900;color:#ffe3a0">#' + (i + 1) + '</div><b style="font-size:18px">' + esc(t.name) + '</b></div><span class="coins" style="font-size:26px">' + w.gold + ' ' + esc(x.coin) + '</span></div>' +
+      '<div class="lvl">' + ico('p03-2') + rk.name + ' · niv. ' + rk.level + '<div class="bar"><i style="width:' + rk.pct + '%"></i></div>' + w.xp + ' XP</div>' +
+      '<div class="inv">' + (inv || '<span class="small muted">Sac à dos vide.</span>') + '</div>' +
+      '<div class="row mt"><button class="btn btn-sm btn-gold" data-act="shop" data-id="' + t.id + '">' + ico('p02-3') + 'Boutique</button><button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|5">+5 ' + esc(x.coin) + '</button><button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|-5">−5</button><button class="btn btn-sm" data-act="xp" data-id="' + t.id + '|10">+10 XP</button></div></section>';
+  });
+  var shopEdit = '<section class="frame" style="margin-top:18px"><h3 class="h-sub">' + ico('p02-3') + '<span class="gold-text">Boutique de « ' + esc(a.title) + ' »</span><span style="flex:1"></span><button class="btn btn-sm" data-act="shopEdit">' + (ui.shopEdit ? 'Terminer' : 'Modifier la boutique') + '</button></h3>' +
+    map(a.items, function (it) {
+      if (ui.shopEdit) {
+        return '<div class="shop-item"><button class="btn btn-ghost" data-act="itemIcon" data-id="' + it.id + '" title="Changer l’icône">' + ico(it.icon) + '</button><div><input data-bind="item.name" data-id="' + it.id + '" value="' + esc(it.name) + '"><input data-bind="item.effect" data-id="' + it.id + '" value="' + esc(it.effect) + '" style="margin-top:6px" placeholder="Effet"></div><div class="row"><input type="number" min="0" data-bind="item.price" data-id="' + it.id + '" value="' + it.price + '"><button class="btn btn-sm btn-red" data-act="delItem" data-id="' + it.id + '">✕</button></div></div>';
+      }
+      return '<div class="shop-item">' + (isBadge(it.icon) ? '<img src="assets/badges/' + it.icon + '.webp" alt="">' : '<div class="emo-big">' + esc(it.icon) + '</div>') + '<div><b>' + esc(it.name) + '</b><div class="small muted">' + esc(it.effect) + '</div></div><span class="coins">' + it.price + ' ' + esc(x.coin) + '</span></div>';
+    }) + (ui.shopEdit ? '<div class="row mt"><button class="btn btn-gold btn-sm" data-act="addItem">＋ Objet</button></div>' : '') + '</section>';
+  return topbar() + '<main class="page"><div class="page-head"><img src="assets/badges/p02-3.webp" style="width:64px" alt=""><div><h1 class="h-title"><span class="gold-text">Trésors des équipes</span></h1><div class="muted small">' + esc(C().name) + ' · ' + esc(a.title) + ' · monnaie : ' + esc(x.coin + ' ' + x.cur) + '</div></div><span class="sp"></span>' +
+    '<button class="btn" data-act="goldAll" data-id="5">+5 ' + esc(x.coin) + ' à toutes</button><button class="btn" data-act="goldAll" data-id="10">+10 à toutes</button><button class="btn btn-gold" data-act="printCerts">' + ico('p03-4') + 'Diplômes</button></div>' +
+    '<section class="frame" style="margin-bottom:18px"><h3 class="h-sub">' + ico('p03-3') + '<span class="gold-text">Classement</span></h3>' + podiumHTML() + '</section>' +
+    '<div class="grid cards">' + teams + '</div>' + shopEdit + '</main>';
+}
+function shopHTML(tid) {
+  var a = A(), r = R(), t = find(C().teams, tid), x = U[a.universe]; if (!t) { return ''; }
+  var w = W(r, tid);
+  return '<div class="row" style="gap:14px">' + crest(t, 'big') + '<div><h2 class="h-sub" style="margin:0"><span class="gold-text">Boutique — ' + esc(t.name) + '</span></h2><span class="coins">' + w.gold + ' ' + esc(x.coin + ' ' + x.cur) + '</span></div></div>' +
+    map(a.items, function (it) {
+      return '<div class="shop-item">' + (isBadge(it.icon) ? '<img src="assets/badges/' + it.icon + '.webp" alt="">' : '<div class="emo-big">' + esc(it.icon) + '</div>') + '<div><b>' + esc(it.name) + '</b> <span class="small">(×' + (w.items[it.id] || 0) + ')</span><div class="small muted">' + esc(it.effect) + '</div></div>' +
+        '<div class="row"><button class="btn btn-gold btn-sm" data-act="buy" data-id="' + tid + '|' + it.id + '"' + (w.gold < it.price ? ' disabled' : '') + '>Acheter ' + it.price + ' ' + esc(x.coin) + '</button><button class="btn btn-sm" data-act="give" data-id="' + tid + '|' + it.id + '">Offrir</button></div></div>';
+    });
+}
+function itemIconHTML(id) {
+  return '<h2 class="h-sub"><span class="gold-text">Icône de l’objet</span></h2><div class="icon-grid">' + map(ICONS, function (ic) { return '<button data-act="setItemIcon" data-id="' + id + '|' + ic + '"><img src="assets/badges/' + ic + '.webp" alt=""></button>'; }) + '</div>';
+}
+
+/* ---------------- Vue : Paramètres ---------------- */
+function vSettings() {
+  var st = state.settings;
+  return topbar() + '<main class="page"><div class="page-head"><img src="assets/badges/p01-6.webp" style="width:64px" alt=""><h1 class="h-title"><span class="gold-text">Paramètres</span></h1></div><div class="grid g2"><div class="stack">' +
+    '<section class="frame"><h3 class="h-sub">🔊 <span class="gold-text">Ambiance</span></h3><label class="check"><input type="checkbox" data-bind="set.sound"' + (st.sound ? ' checked' : '') + '> Effets sonores (passages, pièces, sablier)</label>' +
+    '<label class="check"><input type="checkbox" data-bind="set.hideFuture"' + (st.hideFuture ? ' checked' : '') + '> En projection, cacher le nom des étapes encore verrouillées (« ??? »)</label></section>' +
+    '<section class="frame"><h3 class="h-sub">' + ico('p02-4') + '<span class="gold-text">Sauvegarde</span></h3><p class="small">Tout est conservé dans ce navigateur, sur cet appareil. Exportez régulièrement une sauvegarde pour changer d’ordinateur ou ne rien perdre.</p>' +
+    '<div class="row"><button class="btn btn-gold" data-act="exportAll">⇩ Exporter tout</button><label class="btn file-btn">⇧ Importer une sauvegarde<input type="file" accept=".json,application/json" data-file="importAll"></label></div></section>' +
+    '<section class="frame"><h3 class="h-sub">' + ico('p04-6') + '<span class="gold-text">Zone sensible</span></h3><div class="row"><button class="btn btn-sm" data-act="resetRuns">Effacer toutes les progressions</button><button class="btn btn-sm btn-red" data-act="resetAll">Tout réinitialiser</button></div></section>' +
+    '</div><div class="stack"><section class="frame" style="text-align:center"><img src="assets/l5-chibi.webp" style="width:min(320px,100%);border-radius:14px;border:3px solid #e6b450" alt="Le maître du jeu"><h3 class="h-sub" style="margin-top:12px"><span class="gold-text">Class Quest · by BROT2YOU</span></h3><p class="small">Une appli gratuite, sans compte et sans publicité pour transformer les séances en aventures. Les données restent dans votre navigateur.</p><button class="btn" data-act="help">❔ Comment ça marche</button></section></div></div></main>';
+}
+function helpHTML() {
+  var steps = [
+    ['p01-5', 'Créez votre classe', 'Collez la liste des élèves : les équipes se forment toutes seules. Chaque équipe reçoit un blason.'],
+    ['p01-2', 'Choisissez une aventure', '8 univers et 8 aventures prêtes à jouer. Modifiez les étapes, le récit et les consignes dans l’atelier, ou créez votre propre carte.'],
+    ['p02-6', 'Lancez la séance et projetez', '« Projeter » ouvre une 2e fenêtre à glisser sur le vidéoprojecteur ; « Plein écran » projette sur l’écran actuel.'],
+    ['p04-1', 'Validez, débloquez, récompensez', 'Validez élèves, équipes ou classe. Quand l’objectif est atteint, le passage s’ouvre et les équipes qui ont validé gagnent leur butin.'],
+    ['p02-3', 'Dépensez les trésors', 'Les équipes achètent des pouvoirs (temps bonus, indice, seconde chance…) que vous déclenchez en un clic. En fin d’aventure : podium et diplômes à imprimer.']
+  ];
+  return '<h2 class="h-title"><span class="gold-text">Comment ça marche ?</span></h2><div class="help-steps">' + map(steps, function (s, i) {
+    return '<div class="help-step"><img src="assets/badges/' + s[0] + '.webp" alt=""><div><b class="cinzel" style="color:#fff3c4;font-size:18px">' + (i + 1) + '. ' + s[1] + '</b><div>' + s[2] + '</div></div></div>';
+  }) + '</div><div class="row mt"><button class="btn btn-gold" data-act="wizard">▶ Commencer l’aventure</button></div>';
+}
+
+/* ---------------- Rendu ---------------- */
+function render() {
+  document.body.className = 'v-' + (projected ? 'projo' : ui.view);
+  var html;
+  if (projected || ui.view === 'projo') { html = vProj(); }
+  else if (ui.view === 'home') { html = vHome(); }
+  else if (ui.view === 'play') { html = vPlay(); }
+  else if (ui.view === 'adventures') { html = vAdventures(); }
+  else if (ui.view === 'editor') { html = vEditor(); }
+  else if (ui.view === 'classes') { html = vClasses(); }
+  else if (ui.view === 'treasure') { html = vTreasure(); }
+  else { html = vSettings(); }
+  $('app').innerHTML = html;
+  if (projected || ui.view === 'projo') { checkOverlay(); } else { $('ovl').className = 'ovl'; }
+  if (ui.modalFn && !projected) { drawModal(); }
+  tick();
+}
+function go(v) { ui.view = v; window.scrollTo(0, 0); render(); }
+
+/* ---------------- Sablier ---------------- */
+var lastBeep = -1;
+function tick() {
+  var r = R(), left = timerLeft(r);
+  var clocks = document.querySelectorAll('.js-clock'), arcs = document.querySelectorAll('.js-arc'), rings = document.querySelectorAll('.js-ring');
+  var frac = r.timer.total ? left / r.timer.total : 0;
+  each(clocks, function (c) { c.textContent = fmt(left); });
+  each(arcs, function (c) { c.setAttribute('stroke-dasharray', (frac * 276.5).toFixed(1) + ' 999'); });
+  each(rings, function (c) { c.className = 'ring js-ring' + (left && left <= 10 ? ' warn' : ''); });
+  if (r.timer.end && left <= 5 && left > 0 && left !== lastBeep) { lastBeep = left; sfx('tick'); }
+  if (!projected && r.timer.end && left <= 0) {
+    r.timer = { end: 0, remaining: 0, total: 0 };
+    fire('Temps écoulé !', 'p04-2', 'time');
+    update();
+  }
+}
+setInterval(tick, 250);
+
+/* ---------------- Actions ---------------- */
+function pair(id) { return String(id || '').split('|'); }
+var ACT = {
+  go: function (id) { closeModal(); go(id); },
+  closeModal: closeModal,
+  confirmOk: function () { var f = ui.confirmFn; closeModal(); if (f) { f(); } },
+  help: function () { openModal(helpHTML); },
+  universe: function (id) { openModal(function () { return universeHTML(Number(id)); }, 'wide'); },
+  wizard: function () { ui.wizard = { u: -1 }; openModal(wizardHTML, 'wide'); },
+  wizClass: function (id) { state.cid = id; update(); },
+  wizUni: function (id) { ui.wizard.u = Number(id); drawModal(); },
+  wizAdv: function (id) { state.aid = id; update(); },
+  launch: function () { closeModal(); R(); save(); go('play'); },
+  libUni: function (id) { ui.libFilter = Number(id); render(); },
+
+  /* séance */
+  peekStep: function (id) {
+    var s = find(A().steps, id); if (!s) { return; }
+    openModal(function () { return '<h2 class="h-sub">' + ico(s.icon) + ' <span class="gold-text">' + esc(s.title) + '</span></h2><p class="story" style="color:#f3dfae">' + esc(s.story) + '</p><p class="task">' + esc(s.task) + '</p><div class="row mt"><button class="btn" data-act="editStepFromPlay" data-id="' + s.id + '">' + ico('p02-1') + 'Modifier dans l’atelier</button></div>'; });
+  },
+  editStepFromPlay: function (id) { ui.editStep = id; closeModal(); go('editor'); },
+  appel: function () { var r = R(); r.appel = !r.appel; update(); },
+  toggle: function (id) { var r = R(), ch = chk(r, S().id); ch[id] = !ch[id]; if (ch[id]) { sfx('coin'); } update(); },
+  stuTap: function (id) {
+    var r = R(), f = findStudent(id); if (!f) { return; }
+    if (r.appel) { f.s.absent = !f.s.absent; update(); return; }
+    if (f.s.absent) { toast(f.s.name + ' est marqué absent (activez « Appel » pour changer).', 'p04-2'); return; }
+    var ch = chk(r, S().id); ch[id] = !ch[id]; if (ch[id]) { sfx('coin'); } update();
+  },
+  teamAll: function (id) {
+    var r = R(), s = S(), t = find(C().teams, id), ch = chk(r, s.id), c = teamCount(r, s, t), val = c.n !== c.total;
+    each(present(t), function (st) { ch[st.id] = val; });
+    if (val) { sfx('coin'); } update();
+  },
+  advance: function (id) { doAdvance(id, false); },
+  force: function (id) { ask('Forcer le passage ?', 'L’étape sera validée même si l’objectif n’est pas atteint. Seules les équipes qui ont validé recevront la récompense.', 'Forcer', function () { doAdvance(id, true); }); },
+  undo: function () {
+    var r = R(), h = r.history.pop(); if (!h) { return; }
+    each(C().teams, function (t) { var g = h.gains[t.id]; if (g) { var w = W(r, t.id); w.gold = Math.max(0, w.gold - g[0]); w.xp = Math.max(0, w.xp - g[1]); } });
+    r.step = h.from; r.finished = false;
+    var i = r.visited.lastIndexOf(h.from); if (i !== -1) { r.visited.splice(i, 1); }
+    r.event = null; sfx('undo'); toast('Retour à « ' + S().title + ' » (récompenses annulées).', 'p04-4'); update();
+  },
+  resetRun: function () { ask('Recommencer l’aventure ?', 'La progression et les trésors de cette classe dans cette aventure seront effacés.', 'Recommencer', function () { delete state.runs[runKey()]; update(); }, true); },
+  evt: function (id) { var e = EVENTS[Number(id)]; fire(e[0], e[1], 'event'); update(); },
+  evtFree: function () { var v = ($('evFree') || {}).value; if (v && v.replace(/\s/g, '')) { fire(v.slice(0, 120), 'p02-1', 'event'); update(); } },
+  timer: function (id) { R().timer = { end: Date.now() + Number(id) * 1000, remaining: 0, total: Number(id) }; lastBeep = -1; update(); },
+  timerCustom: function () { var m = num(($('tmin') || {}).value, 1, 120, 15); ACT.timer(m * 60); },
+  timerPause: function () { var r = R(); r.timer.remaining = timerLeft(r); r.timer.end = 0; update(); },
+  timerResume: function () { var r = R(); r.timer.end = Date.now() + r.timer.remaining * 1000; r.timer.remaining = 0; update(); },
+  timerAdd: function () { var r = R(); if (r.timer.end) { r.timer.end += 60000; } else { r.timer.remaining += 60; } r.timer.total += 60; update(); },
+  timerStop: function () { R().timer = { end: 0, remaining: 0, total: 0 }; update(); },
+  gold: function (id) {
+    var p = pair(id), r = R(), w = W(r, p[0]), n = Number(p[1]);
+    w.gold = Math.max(0, w.gold + n);
+    if (n > 0) { sfx('coin'); var t = find(C().teams, p[0]); r.event = { text: '+' + n + ' ' + U[A().universe].cur, sub: t ? t.name : '', icon: 'p02-3', kind: 'coin', t: Date.now() }; ui.lastEvent = r.event.t; }
+    update();
+  },
+  goldAll: function (id) { var r = R(), n = Number(id); each(C().teams, function (t) { W(r, t.id).gold += n; }); fire('+' + n + ' ' + U[A().universe].cur + ' pour toutes les équipes !', 'p02-3', 'coin'); update(); },
+  xp: function (id) { var p = pair(id), w = W(R(), p[0]), before = rankOf(w.xp).level; w.xp += Number(p[1]); if (rankOf(w.xp).level > before) { var t = find(C().teams, p[0]); fire('Niveau ' + rankOf(w.xp).level + ' !', 'p03-2', 'event', t.name + ' devient ' + rankOf(w.xp).name); } update(); },
+
+  /* trésors */
+  shop: function (id) { openModal(function () { return shopHTML(id); }); },
+  buy: function (id) {
+    var p = pair(id), r = R(), w = W(r, p[0]), it = find(A().items, p[1]), t = find(C().teams, p[0]);
+    if (!it || w.gold < it.price) { return; }
+    w.gold -= it.price; w.items[it.id] = (w.items[it.id] || 0) + 1; sfx('buy');
+    fire(t.name + ' achète : ' + it.name, it.icon, 'event'); update();
+  },
+  give: function (id) { var p = pair(id), w = W(R(), p[0]), it = find(A().items, p[1]), t = find(C().teams, p[0]); w.items[it.id] = (w.items[it.id] || 0) + 1; fire(t.name + ' reçoit : ' + it.name, it.icon, 'event'); update(); },
+  useItem: function (id) {
+    var p = pair(id), r = R(), w = W(r, p[0]), it = find(A().items, p[1]), t = find(C().teams, p[0]);
+    if (!it || !w.items[it.id]) { return; }
+    w.items[it.id]--;
+    if (/temps|minute|sablier/i.test(it.name + ' ' + it.effect) && (r.timer.end || r.timer.remaining)) { ACT.timerAdd(); }
+    fire(t.name + ' utilise : ' + it.name, it.icon, 'event', it.effect); update();
+  },
+  shopEdit: function () { ui.shopEdit = !ui.shopEdit; render(); },
+  addItem: function () { A().items.push({ id: uid(), name: 'Nouveau pouvoir', icon: 'p03-5', price: 10, effect: '' }); update(); },
+  delItem: function (id) { var a = A(); a.items = a.items.filter(function (i) { return i.id !== id; }); update(); },
+  itemIcon: function (id) { openModal(function () { return itemIconHTML(id); }); },
+  setItemIcon: function (id) { var p = pair(id), it = find(A().items, p[0]); if (it) { it.icon = p[1]; } closeModal(); update(); },
+  printCerts: printCerts,
+
+  /* aventures */
+  playAdv: function (id) { state.aid = id; closeModal(); R(); save(); go('play'); },
+  editAdv: function (id) { state.aid = id; ui.editStep = ''; closeModal(); go('editor'); },
+  dupAdv: function (id) { var a = clone(find(state.adventures, id)); a = normAdventure(a); a.title += ' (copie)'; state.adventures.push(a); toast('Aventure dupliquée.', 'p01-2'); update(); },
+  exportAdv: function (id) { var a = find(state.adventures, id); download({ type: 'classquest-scenario', v: 3, adventure: a }, 'scenario-' + slug(a.title) + '.json'); },
+  delAdv: function (id) {
+    if (state.adventures.length < 2) { toast('Gardez au moins une aventure.', 'p04-2'); return; }
+    var a = find(state.adventures, id);
+    ask('Supprimer « ' + a.title + ' » ?', 'L’aventure et ses progressions seront définitivement effacées de ce navigateur. Pensez à l’exporter avant.', 'Supprimer', function () {
+      state.adventures = state.adventures.filter(function (x) { return x.id !== id; });
+      for (var k in state.runs) { if (state.runs.hasOwnProperty(k) && k.split(':')[1] === id) { delete state.runs[k]; } }
+      if (state.aid === id) { state.aid = state.adventures[0].id; }
+      update();
+    }, true);
+  },
+  newAdv: function () { openModal(newAdvHTML, 'wide'); },
+  newFromUni: function (id) { var a = fromTemplate(Number(id)); state.adventures.push(a); state.aid = a.id; ui.editStep = ''; closeModal(); save(); go('editor'); },
+  newBlank: function (id) { var a = blankAdventure(Number(id)); state.adventures.push(a); state.aid = a.id; ui.editStep = ''; closeModal(); save(); go('editor'); },
+  setUni: function (id) { A().universe = Number(id); update(); },
+  addStep: function () {
+    var a = A(), s = normStep({ title: 'Nouvelle étape', icon: 'p02-1', mode: 'group', threshold: 100, reward: 10, xp: 10, x: 50, y: 50 }, a.steps.length);
+    var sel = find(a.steps, ui.editStep), best = -1;
+    for (var gx = 10; gx <= 90; gx += 8) {
+      for (var gy = 16; gy <= 84; gy += 12) {
+        var dmin = 999;
+        each(a.steps, function (o) { var dx = (o.x - gx) * 1.6, dy = (o.y - gy) * 0.9; dmin = Math.min(dmin, Math.sqrt(dx * dx + dy * dy)); });
+        if (sel) { var ddx = (sel.x - gx) * 1.6, ddy = (sel.y - gy) * 0.9; dmin -= Math.sqrt(ddx * ddx + ddy * ddy) * 0.15; }
+        if (dmin > best) { best = dmin; s.x = gx; s.y = gy; }
+      }
+    }
+    if (sel && !sel.next.length) { sel.next.push(s.id); }
+    a.steps.push(s); ui.editStep = s.id; update();
+  },
+  delStep: function () {
+    var a = A(); if (a.steps.length < 2) { toast('Une aventure garde au moins une étape.', 'p04-2'); return; }
+    ask('Supprimer cette étape ?', 'Les routes qui y mènent seront retirées.', 'Supprimer', function () {
+      var id = ui.editStep;
+      a.steps = a.steps.filter(function (s) { return s.id !== id; });
+      each(a.steps, function (s) { s.next = s.next.filter(function (x) { return x !== id; }); });
+      for (var k in state.runs) { if (state.runs.hasOwnProperty(k) && state.runs[k].step === id) { state.runs[k].step = a.steps[0].id; } }
+      ui.editStep = a.steps[0].id; update();
+    }, true);
+  },
+  setStart: function () { var a = A(), s = find(a.steps, ui.editStep); a.steps = [s].concat(a.steps.filter(function (x) { return x.id !== s.id; })); update(); },
+  pickIcon: function () { openModal(iconPickerHTML); },
+  setIcon: function (id) { var s = find(A().steps, ui.editStep); if (s) { s.icon = id; } closeModal(); update(); },
+  setEmoji: function () { var v = (($('emoIcon') || {}).value || '').replace(/\s/g, ''); if (!v) { return; } var s = find(A().steps, ui.editStep); if (s) { s.icon = v.slice(0, 4); } closeModal(); update(); },
+  rmBg: function () { A().background = ''; update(); },
+
+  /* classes */
+  selClass: function (id) { state.cid = id; update(); },
+  newClass: function () { openModal(newClassHTML); },
+  createClass: function () {
+    var name = ($('ncName').value || '').replace(/^\s+|\s+$/g, '') || ('Classe ' + (state.classes.length + 1));
+    var names = parseNames($('ncList').value), nT = num($('ncT').value, 1, 20, 6);
+    if (!names.length) { var n = num($('ncN').value, 1, 60, 28); for (var i = 1; i <= n; i++) { names.push('Élève ' + i); } }
+    var c = makeClass(name, names, Math.min(nT, names.length), $('ncDist').value === 'random');
+    state.classes.push(c); state.cid = c.id;
+    if (ui.wizard && ui.modalFn === newClassHTML) { ui.wizard = { u: -1 }; openModal(wizardHTML, 'wide'); save(); render(); return; }
+    closeModal(); save(); go('classes'); toast('Classe « ' + name + ' » créée.', 'p01-5');
+  },
+  addStudents: function () { openModal(addStudentsHTML); },
+  addStudentsGo: function () {
+    var names = parseNames($('asList').value), c = C();
+    each(names, function (n) {
+      var t = c.teams.slice().sort(function (p, q) { return p.students.length - q.students.length; })[0];
+      t.students.push({ id: uid(), name: n, absent: false });
+    });
+    closeModal(); update(); toast(plural(names.length, 'élève ajouté', 'élèves ajoutés') + '.', 'p01-5');
+  },
+  addStudent: function (id) { var t = find(C().teams, id), s = { id: uid(), name: 'Nouvel élève', absent: false }; t.students.push(s); save(); render(); ACT.stuEdit(s.id); },
+  stuEdit: function (id) { openModal(function () { return studentHTML(id); }); },
+  stuAbsent: function (id) { var f = findStudent(id); f.s.absent = !f.s.absent; update(); },
+  stuDel: function (id) { var f = findStudent(id); f.t.students = f.t.students.filter(function (s) { return s.id !== id; }); closeModal(); update(); },
+  stuMove: function (id) { var p = pair(id), f = findStudent(p[0]), t = find(C().teams, p[1]); if (f.t === t) { return; } f.t.students = f.t.students.filter(function (s) { return s.id !== f.s.id; }); t.students.push(f.s); closeModal(); update(); },
+  addTeam: function () { var c = C(), i = c.teams.length; c.teams.push({ id: uid(), name: 'Équipe ' + (i + 1), crest: CRESTS[i % CRESTS.length], color: COLORS[i % COLORS.length], students: [] }); update(); },
+  delTeam: function (id) {
+    var c = C(); if (c.teams.length < 2) { toast('Gardez au moins une équipe.', 'p04-2'); return; }
+    var t = find(c.teams, id);
+    ask('Supprimer « ' + t.name + ' » ?', t.students.length ? 'Ses ' + plural(t.students.length, 'élève') + ' seront répartis dans les autres équipes.' : 'Cette équipe est vide.', 'Supprimer', function () {
+      c.teams = c.teams.filter(function (x) { return x.id !== id; });
+      each(t.students, function (s, i) { c.teams[i % c.teams.length].students.push(s); });
+      update();
+    }, true);
+  },
+  shuffle: function () {
+    ask('Mélanger les équipes ?', 'Tous les élèves seront redistribués au hasard. Les noms et blasons des équipes sont conservés.', 'Mélanger', function () {
+      var c = C(), all = [];
+      each(c.teams, function (t) { all = all.concat(t.students); t.students = []; });
+      shuffleArr(all); each(all, function (s, i) { c.teams[i % c.teams.length].students.push(s); });
+      update();
+    }, false, 'p04-6');
+  },
+  allPresent: function () { each(C().teams, function (t) { each(t.students, function (s) { s.absent = false; }); }); update(); },
+  delClass: function () {
+    if (state.classes.length < 2) { toast('Gardez au moins une classe.', 'p04-2'); return; }
+    var c = C();
+    ask('Supprimer « ' + c.name + ' » ?', 'La classe, ses équipes et ses progressions seront effacées de ce navigateur.', 'Supprimer', function () {
+      state.classes = state.classes.filter(function (x) { return x.id !== c.id; });
+      for (var k in state.runs) { if (state.runs.hasOwnProperty(k) && k.split(':')[0] === c.id) { delete state.runs[k]; } }
+      state.cid = state.classes[0].id; update();
+    }, true);
+  },
+  crestPick: function (id) { openModal(function () { return crestHTML(id); }); },
+  setCrest: function (id) { var p = pair(id); find(C().teams, p[0]).crest = p[1]; update(); },
+  setColor: function (id) { var p = pair(id); find(C().teams, p[0]).color = p[1]; update(); },
+
+  /* projection */
+  projWindow: function () {
+    var w = window.open(location.pathname + '?projection=1', 'cqProjection');
+    if (!w) { toast('Fenêtre bloquée : autorisez les fenêtres contextuelles, ou utilisez « Plein écran ».', 'p04-2'); return; }
+    save(); toast('Projection ouverte : glissez la fenêtre sur le vidéoprojecteur, puis appuyez sur F11.', 'p02-6');
+  },
+  projHere: function () { ui.prevView = ui.view === 'projo' ? 'play' : ui.view; ui.lastEvent = Date.now(); ui.view = 'projo'; closeModal(); render(); ACT.fullscreen(); },
+  exitProj: function () { if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen(); } go(ui.prevView || 'play'); },
+  fullscreen: function () { var d = document.documentElement; try { if (!document.fullscreenElement && d.requestFullscreen) { d.requestFullscreen(); } } catch (e) { /* rien */ } },
+  soundOn: function () { ui.soundOk = true; audio(); sfx('coin'); render(); },
+
+  /* paramètres */
+  exportAll: function () { download(state, 'class-quest-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json'); },
+  resetRuns: function () { ask('Effacer toutes les progressions ?', 'Les classes et les aventures sont conservées, mais toutes les séances, trésors et XP repartent à zéro.', 'Effacer', function () { state.runs = {}; update(); }, true); },
+  resetAll: function () { ask('Tout réinitialiser ?', 'Classes, aventures et progressions seront remplacées par les exemples de départ. Exportez d’abord une sauvegarde si besoin.', 'Tout réinitialiser', function () { state = blankState(); update(); go('home'); }, true); }
+};
+function doAdvance(nextId, force) {
+  var a = A(), r = R(), s = S();
+  if (r.finished || (!force && !canGo(r, s))) { return; }
+  var gains = {};
+  each(activeTeams(), function (t) {
+    if (teamDone(r, s, t)) { var w = W(r, t.id); w.gold += s.reward; w.xp += s.xp; gains[t.id] = [s.reward, s.xp]; }
+  });
+  r.history.push({ from: s.id, to: nextId || '', gains: gains });
+  if (!has(r.visited, s.id)) { r.visited.push(s.id); }
+  var nb = 0; for (var k in gains) { if (gains.hasOwnProperty(k)) { nb++; } }
+  var sub = nb ? plural(nb, 'équipe récompensée', 'équipes récompensées') + ' : +' + s.reward + ' ' + U[a.universe].cur : '';
+  if (nextId) { r.step = nextId; fire('Passage débloqué !', 'p04-5', 'unlock', '→ ' + S().title + (sub ? ' · ' + sub : '')); }
+  else { r.finished = true; fire('Aventure accomplie !', 'p03-1', 'win', sub); }
+  r.timer = { end: 0, remaining: 0, total: 0 };
+  update();
+}
+function parseNames(txt) {
+  var out = [];
+  each(String(txt || '').split(/[\n,;\t]+/), function (n) { n = n.replace(/^\s+|\s+$/g, ''); if (n) { out.push(n.slice(0, 60)); } });
+  return out;
+}
+function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'aventure'; }
+function download(data, name) {
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) { a.parentNode.removeChild(a); } }, 1500);
+  toast('Fichier « ' + name + ' » téléchargé.', 'p02-4');
+}
+function printCerts() {
+  var a = A(), r = R(), x = U[a.universe], list = rankedTeams();
+  $('print').innerHTML = map(list, function (t, i) {
+    var w = W(r, t.id), rk = rankOf(w.xp), names = [];
+    each(t.students, function (s) { names.push(esc(s.name)); });
+    return '<div class="cert"><img class="e" src="assets/l2-embleme.webp" alt=""><h1>Diplôme d’aventurier</h1><p>décerné à l’équipe</p><div class="tn">' + esc(t.crest) + ' ' + esc(t.name) + '</div>' +
+      '<p class="members">' + names.join(' · ') + '</p><p>pour avoir mené l’aventure <b>« ' + esc(a.title) + ' »</b> (' + esc(x.name) + ')</p>' +
+      '<p>' + (i + 1) + '<sup>e</sup> place · ' + w.gold + ' ' + esc(x.cur) + ' · rang <b>' + rk.name + '</b> (niveau ' + rk.level + ')</p><div class="dt">' + esc(C().name) + ' · ' + today() + '</div><div class="sig">Le maître du jeu</div></div>';
+  });
+  setTimeout(function () { window.print(); }, 300);
+}
+
+/* ---------------- Champs liés ---------------- */
+var BIND = {
+  'adv.title': function (v) { A().title = v.slice(0, 80) || 'Aventure'; },
+  'step.title': function (v) { find(A().steps, ui.editStep).title = v.slice(0, 80) || 'Étape'; },
+  'step.story': function (v) { find(A().steps, ui.editStep).story = v; },
+  'step.task': function (v) { find(A().steps, ui.editStep).task = v; },
+  'step.resource': function (v) {
+    v = v.replace(/^\s+|\s+$/g, '');
+    if (v && !safeLink(v)) { toast('Le lien doit commencer par https://', 'p04-2'); return false; }
+    find(A().steps, ui.editStep).resource = v;
+  },
+  'step.mode': function (v) { if (MODES[v]) { find(A().steps, ui.editStep).mode = v; } },
+  'step.threshold': function (v) { find(A().steps, ui.editStep).threshold = num(v, 0, 100, 100); },
+  'step.reward': function (v) { find(A().steps, ui.editStep).reward = num(v, 0, 999, 10); },
+  'step.xp': function (v) { find(A().steps, ui.editStep).xp = num(v, 0, 999, 10); },
+  link: function (v, id, el) {
+    var s = find(A().steps, ui.editStep);
+    s.next = s.next.filter(function (x) { return x !== id; });
+    if (el.checked) { s.next.push(id); }
+  },
+  'class.name': function (v) { C().name = v.slice(0, 60) || 'Classe'; },
+  'team.name': function (v, id) { find(C().teams, id).name = v.slice(0, 40) || 'Équipe'; },
+  'student.name': function (v, id) { var f = findStudent(id); if (f) { f.s.name = v.slice(0, 60) || 'Élève'; } },
+  'item.name': function (v, id) { find(A().items, id).name = v.slice(0, 60) || 'Objet'; },
+  'item.effect': function (v, id) { find(A().items, id).effect = v; },
+  'item.price': function (v, id) { find(A().items, id).price = num(v, 0, 9999, 10); },
+  'set.sound': function (v, id, el) { state.settings.sound = el.checked; if (el.checked) { audio(); sfx('coin'); } },
+  'set.hideFuture': function (v, id, el) { state.settings.hideFuture = el.checked; }
+};
+var FILES = {
+  importAll: function (txt) {
+    var d = JSON.parse(txt);
+    if (!validState(d)) { throw new Error('format'); }
+    ask('Remplacer toutes les données ?', 'La sauvegarde importée remplacera les classes, aventures et progressions de ce navigateur.', 'Importer', function () {
+      if (d.v !== 3) {
+        var cl = [], ad = []; each(d.classes, function (c) { cl.push(normClass(c)); }); each(d.adventures, function (a) { ad.push(normAdventure(a)); });
+        d = { v: 3, classes: cl, adventures: ad, cid: cl[0].id, aid: ad[0].id, runs: {}, settings: { sound: true, hideFuture: true } };
+      }
+      if (!d.runs) { d.runs = {}; } if (!d.settings) { d.settings = { sound: true, hideFuture: true } ; }
+      state = d; update(); toast('Sauvegarde importée.', 'p04-1');
+    });
+  },
+  importAdv: function (txt) {
+    var d = JSON.parse(txt), src = d && d.type === 'classquest-scenario' ? d.adventure : d;
+    if (!src || !Array.isArray(src.steps) || !src.steps.length) { throw new Error('format'); }
+    var a = normAdventure(src); state.adventures.push(a); state.aid = a.id; update(); toast('Scénario « ' + a.title + ' » importé.', 'p01-2');
+  }
+};
+
+/* ---------------- Écouteurs ---------------- */
+document.addEventListener('click', function (e) {
+  if (!projected) { audio(); }
+  var el = closest(e.target, '[data-act]');
+  if (!el || el.disabled) { return; }
+  var fn = ACT[el.getAttribute('data-act')];
+  if (fn) { e.preventDefault(); fn(el.getAttribute('data-id'), el, e); }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target, b = el.getAttribute && el.getAttribute('data-bind');
+  if (b && BIND[b]) {
+    if (BIND[b](el.value, el.getAttribute('data-id'), el) === false) { return; }
+    save();
+    if (el.type === 'checkbox' || el.tagName === 'SELECT') { render(); }
+    else if (b === 'step.title') { var pl = document.querySelector('.node.sel .plaque'); if (pl) { pl.textContent = el.value; } }
+    else if (b === 'adv.title' || b === 'class.name') { var ctx = document.querySelector('.tb-ctx'); if (ctx) { ctx.innerHTML = '<span>Classe : <b>' + esc(C().name) + '</b></span><span>Aventure : <b>' + esc(A().title) + '</b></span>'; } }
+    return;
+  }
+  var f = el.getAttribute && el.getAttribute('data-file');
+  if (!f || !el.files || !el.files[0]) { return; }
+  var file = el.files[0], rd = new FileReader();
+  if (f === 'mapBg') {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { toast('Image PNG, JPEG ou WebP uniquement.', 'p04-2'); return; }
+    if (file.size > 1500000) { toast('Image trop lourde (1,5 Mo maximum). Pensez au format WebP.', 'p04-2'); return; }
+    rd.onload = function () { if (safeImg(rd.result)) { A().background = rd.result; update(); toast('Décor de carte importé.', 'p01-2'); } };
+    rd.readAsDataURL(file);
+  } else {
+    rd.onload = function () { try { FILES[f](rd.result); } catch (x) { toast('Fichier incompatible avec Class Quest.', 'p04-2'); } };
+    rd.readAsText(file);
+  }
+  el.value = '';
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && ui.modalFn) { closeModal(); }
+  if ((projected || ui.view === 'projo') && (e.key === 'f' || e.key === 'F')) { ACT.fullscreen(); }
+  if (ui.view === 'projo' && e.key === 'Escape' && !document.fullscreenElement) { ACT.exitProj(); }
+});
+
+/* Glisser-déposer des étapes (atelier) */
+var drag = null;
+document.addEventListener('pointerdown', function (e) {
+  var n = closest(e.target, '[data-drag]'); if (!n) { return; }
+  var m = closest(n, '.map'); e.preventDefault();
+  drag = { el: n, id: n.getAttribute('data-drag'), rect: m.getBoundingClientRect(), sx: e.clientX, sy: e.clientY, moved: false, svg: m.querySelector('svg.trails') };
+});
+document.addEventListener('pointermove', function (e) {
+  if (!drag) { return; }
+  if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 5) { return; }
+  drag.moved = true;
+  var s = find(A().steps, drag.id); if (!s) { return; }
+  s.x = num((e.clientX - drag.rect.left) / drag.rect.width * 100, 4, 96, 50);
+  s.y = num((e.clientY - drag.rect.top) / drag.rect.height * 100, 6, 94, 50);
+  drag.el.style.left = s.x + '%'; drag.el.style.top = s.y + '%';
+  drag.svg.innerHTML = trailsSVG(A(), null, 'edit');
+});
+document.addEventListener('pointerup', function () {
+  if (!drag) { return; }
+  var d = drag; drag = null;
+  if (!d.moved) { ui.editStep = d.id; }
+  update();
+});
+
+/* ---------------- Démarrage ---------------- */
+if (projected) {
+  document.title = 'Class Quest — Projection';
+  if (channel) { channel.postMessage({ type: 'hello' }); setInterval(function () { channel.postMessage({ type: 'ping' }); }, 2000); }
+}
+render();
+if (!projected) {
+  save();
+  if (ui.migrated) { toast('Vos classes et aventures de la version précédente ont été récupérées.', 'p04-1'); }
+}
+})();
+</script>
+</body>
+</html>
