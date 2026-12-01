@@ -17,7 +17,7 @@ html,body{margin:0;min-height:100%}
 body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:#f7efd9;background:#0b1430;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 body:before{content:'';position:fixed;left:0;top:0;right:0;bottom:0;background:#0b1430 url(assets/fond.webp) center/cover no-repeat;z-index:-1}
 img{max-width:100%}
-img.ic{width:28px;height:30px;vertical-align:middle;flex:none}
+img.ic{width:28px;height:30px;vertical-align:middle;flex:none;object-fit:contain}
 .lvl img.ic{width:26px;height:28px}
 button{font-family:inherit}
 a{color:#ffd774}
@@ -126,7 +126,8 @@ input[type=number]{width:96px}
 .map-art{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:.22;mix-blend-mode:multiply;filter:blur(1.5px) saturate(1.2);pointer-events:none}
 .map-deco{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .map svg.trails{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.trail{fill:none;stroke:#5a3d18;stroke-width:.55;stroke-dasharray:1.7 1.3;stroke-linecap:round;opacity:.85}
+.trail-sh{fill:none;stroke:rgba(25,12,0,.6);stroke-width:1.25;stroke-linecap:round}
+.trail{fill:none;stroke:#fff3d0;stroke-width:.6;stroke-dasharray:1.7 1.3;stroke-linecap:round;opacity:.95}
 .trail-glow{fill:none;stroke:#ffd76a;stroke-width:2.2;opacity:.28;stroke-linecap:round}
 .trail.done{stroke:#ffcf4d;stroke-dasharray:none;stroke-width:.9;opacity:1}
 .trail.open{stroke:#fff6d5;stroke-width:.75;opacity:1;animation:dash 1.1s linear infinite}
@@ -185,6 +186,11 @@ input[type=number]{width:96px}
 .crest.big{width:70px;height:76px;padding:4px}
 .crest.big>span{font-size:36px}
 button.crest{border:0;cursor:pointer}
+.crest.crest-i{background:none;clip-path:none;padding:0}
+.crest.crest-i img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.crest.mini{width:26px;height:28px;padding:2px}.crest.mini>span{font-size:14px}
+.icon-grid button img{object-fit:contain}
+img.coin{width:1.1em;height:1.1em;object-fit:contain;vertical-align:-.18em;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 
 /* ---------- Équipes (classes) ---------- */
 .team{border-top:6px solid var(--c,#e6b450)}
@@ -228,7 +234,7 @@ button.crest{border:0;cursor:pointer}
 .ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .ev-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;border:2px solid #4c6bb5;background:#0b1738;color:#ffe9b0;font-weight:800;font-size:13px;cursor:pointer;text-align:center}
 .ev-btn:hover{border-color:#ffd76a;transform:translateY(-2px)}
-.ev-btn img{width:52px;height:56px}
+.ev-btn img{width:52px;height:56px;object-fit:contain}
 .wallets{display:flex;flex-direction:column;gap:8px}
 .wallet{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(5,12,35,.45);border:2px solid rgba(230,180,80,.3)}
 .wallet .nm{flex:1;min-width:0}
@@ -264,11 +270,14 @@ button.crest{border:0;cursor:pointer}
 .icon-grid button img{width:100%;display:block}
 .icon-grid button.on,.icon-grid button:hover{border-color:#ffd76a;background:rgba(255,215,106,.15)}
 .help-steps{display:grid;gap:10px}
+.owl-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.owl-head img{width:86px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));animation:bob 2.4s ease-in-out infinite}
+.owl-head h2{margin:0}
 .help-step{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
 .help-step img{width:64px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
 .toast{display:flex;align-items:center;gap:10px;background:linear-gradient(#1d3a82,#0f2052);border:2px solid #e6b450;border-radius:12px;padding:8px 14px 8px 8px;color:#fff3c4;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:toast 3.2s forwards;max-width:380px}
-.toast img{width:44px;height:48px}
+.toast img{width:44px;height:48px;object-fit:contain}
 @keyframes toast{0%{transform:translateX(120%)}10%,85%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
 
 /* ---------- Projection ---------- */
@@ -309,7 +318,7 @@ button.crest{border:0;cursor:pointer}
 .ovl{position:fixed;left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;background:radial-gradient(circle,rgba(10,20,50,.55) 0%,rgba(3,8,22,.9) 70%);overflow:hidden;text-align:center;padding:4vw}
 .ovl.show{display:flex;animation:fade .35s}
 .ovl .rays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(255,215,110,.16) 0deg 9deg,rgba(255,215,110,0) 9deg 18deg);animation:spin 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
-.ovl .ovl-ic{position:relative;width:34vmin;max-width:340px;animation:popbig .7s cubic-bezier(.2,1.6,.4,1)}
+.ovl .ovl-ic{position:relative;width:34vmin;max-width:340px;max-height:42vh;object-fit:contain;animation:popbig .7s cubic-bezier(.2,1.6,.4,1)}
 .ovl .ovl-emo{position:relative;font-size:26vmin;line-height:1;animation:popbig .7s cubic-bezier(.2,1.6,.4,1)}
 .ovl .ovl-text{position:relative;font-size:clamp(28px,5.2vw,96px);margin-top:2vh;animation:rise .6s .15s both}
 .ovl .ovl-sub{position:relative;font-size:clamp(16px,2.2vw,40px);font-weight:900;color:#fff3c4;margin-top:1vh;animation:rise .6s .3s both}
@@ -333,18 +342,22 @@ button.crest{border:0;cursor:pointer}
 /* ---------- Diplômes (impression) ---------- */
 #print{display:none}
 @media print{
-  @page{size:A4 landscape;margin:10mm}
+  @page{size:A4 landscape;margin:0}
+  html,body{margin:0;background:#fff}
   body:before{display:none}
   body>*:not(#print){display:none!important}
-  #print{display:block;color:#3b2a14}
-  .cert{page-break-after:always;break-after:page;height:185mm;border:6px double #a77a37;border-radius:10px;padding:12mm;text-align:center;font-family:Georgia,serif;background:#fffaf0;position:relative}
-  .cert img.e{width:42mm}
-  .cert h1{font-family:'Cinzel',Georgia,serif;font-size:34pt;margin:4mm 0;color:#7a4f15}
-  .cert .tn{font-family:'Cinzel',Georgia,serif;font-size:26pt;margin:2mm 0}
-  .cert p{font-size:14pt;margin:2mm 0}
-  .cert .members{font-size:12pt;color:#5a3d18}
-  .cert .sig{position:absolute;right:16mm;bottom:12mm;font-style:italic}
-  .cert .dt{position:absolute;left:16mm;bottom:12mm}
+  #print{display:block}
+  .cert{position:relative;width:297mm;height:209mm;overflow:hidden;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#3b2a14;font-family:Georgia,serif}
+  .cert img.bg{position:absolute;left:0;top:0;width:100%;height:100%}
+  .cert-in{position:absolute;left:19%;right:19%;top:25%;bottom:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .cert h1{font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:30pt;margin:0 0 2mm;color:#7a4f15}
+  .cert p{font-size:13pt;margin:1.5mm 0}
+  .cert .tn{display:flex;align-items:center;gap:4mm;font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:24pt;margin:2mm 0;color:#4a2e0b}
+  .cert .tn img{height:20mm}
+  .cert .members{font-size:11pt;color:#5a3d18}
+  .cert .dt,.cert .sig{position:absolute;bottom:16.5%;font-size:12pt;font-style:italic;color:#5a3d18;text-align:center}
+  .cert .dt{left:23%}
+  .cert .sig{right:29%}
 }
 
 /* ---------- Réactif ---------- */
@@ -400,12 +413,13 @@ button.crest{border:0;cursor:pointer}
   {"name":"Indice magique","icon":"p02-6","price":15,"effect":"Le professeur révèle un indice."},
   {"name":"Temps bonus","icon":"p04-2","price":20,"effect":"+1 minute au chronomètre."},
   {"name":"Seconde chance","icon":"p04-4","price":25,"effect":"L'équipe peut corriger une réponse."},
-  {"name":"Potion du savoir","icon":"p02-4","price":15,"effect":"Droit au dictionnaire ou au cahier pendant 2 minutes."},
+  {"name":"Potion du savoir","icon":"x-potion","price":15,"effect":"Droit au dictionnaire ou au cahier pendant 2 minutes."},
   {"name":"Cadeau surprise","icon":"p03-5","price":30,"effect":"Le professeur choisit une petite surprise."},
-  {"name":"Passe-droit","icon":"p04-5","price":40,"effect":"L'équipe choisit l'ordre de passage."}
+  {"name":"Bouclier","icon":"x-bouclier","price":25,"effect":"Protège l'équipe d'une pénalité."},
+  {"name":"Passe-droit","icon":"x-cle","price":40,"effect":"L'équipe choisit l'ordre de passage."}
  ],
  "univers":[
-  {"title":"Le secret du donjon","steps":[
+  {"title":"Le secret du donjon","pos":[[8,62],[31,30],[53,21],[40,62],[60,80],[84,22],[90,57]],"steps":[
    ["La porte oubliée","Une porte couverte de lierre bloque l'entrée du donjon. Seuls ceux qui se souviennent des leçons passées peuvent l'ouvrir."],
    ["La salle des parchemins","Des parchemins anciens tapissent les murs. L'un d'eux contient la clé de l'énigme."],
    ["L'escalier du nord","Un escalier si étroit qu'on ne peut y avancer que deux par deux."],
@@ -413,7 +427,7 @@ button.crest{border:0;cursor:pointer}
    ["La forge des héros","Le forgeron vous confie ses outils : entraînez-vous avant l'épreuve."],
    ["Le dragon gardien","Le dragon ne laisse passer que ceux qui prouvent leur valeur."],
    ["Le trésor du donjon","La salle au trésor s'ouvre enfin ! Mais un vrai héros sait ce qu'il a appris."]]},
-  {"title":"Le trésor de l'île perdue","steps":[
+  {"title":"Le trésor de l'île perdue","pos":[[9,66],[21,45],[31,34],[35,84],[50,30],[71,65],[88,70]],"steps":[
    ["Le port de départ","Le capitaine rassemble l'équipage sur le quai. Avant de lever l'ancre, prouvez que vous connaissez le métier."],
    ["La carte au trésor","Une vieille carte tachée d'encre est déroulée sur le pont. Elle cache bien des secrets."],
    ["La crique des binômes","Deux par deux, les matelots explorent une crique étroite."],
@@ -421,7 +435,7 @@ button.crest{border:0;cursor:pointer}
    ["L'entraînement à l'abordage","Le quartier-maître fait répéter les manœuvres avant le grand jour."],
    ["Le kraken","Un kraken surgit des flots ! Seul un équipage soudé peut le repousser."],
    ["Le coffre du capitaine","Le coffre est enfin ouvert. Chaque pirate raconte ce qu'il a gagné dans l'aventure."]]},
-  {"title":"Mission Andromède","steps":[
+  {"title":"Mission Andromède","pos":[[14,52],[40,46],[30,23],[25,74],[57,82],[77,57],[85,29]],"steps":[
    ["Le pas de tir","Compte à rebours lancé ! Vérifiez vos systèmes avant le décollage."],
    ["Le signal mystérieux","Un message inconnu arrive d'une planète lointaine. Il faut le décoder."],
    ["Le module d'exploration","Deux astronautes partent en reconnaissance à bord d'un petit module."],
@@ -429,7 +443,7 @@ button.crest{border:0;cursor:pointer}
    ["Le simulateur","Avant l'atterrissage, l'équipage s'entraîne sur le simulateur."],
    ["La pluie d'astéroïdes","Alerte ! Une pluie d'astéroïdes menace la mission. Montrez ce que vous savez faire."],
    ["Mission accomplie","La planète Andromède est atteinte. L'équipage fait son rapport de mission."]]},
-  {"title":"Le mystère du manoir","steps":[
+  {"title":"Le mystère du manoir","pos":[[46,84],[25,78],[13,57],[34,40],[55,46],[67,20],[89,52]],"steps":[
    ["Le portail grinçant","Le manoir se dresse sous la lune. Pour entrer, rassemblez vos souvenirs."],
    ["La lettre anonyme","Une lettre glissée sous la porte contient un premier indice."],
    ["La bibliothèque secrète","Deux détectives fouillent les rayonnages poussiéreux."],
@@ -437,7 +451,7 @@ button.crest{border:0;cursor:pointer}
    ["Le laboratoire","Analyse des empreintes : les détectives affûtent leurs méthodes."],
    ["La confrontation","Le coupable est démasqué… si votre enquête tient la route !"],
    ["L'affaire est close","Le mystère est résolu. Chaque détective rédige son rapport."]]},
-  {"title":"L'arbre de cristal","steps":[
+  {"title":"L'arbre de cristal","pos":[[13,72],[23,48],[30,21],[43,78],[79,52],[79,27],[53,50]],"steps":[
    ["La clairière enchantée","Les lucioles vous guident vers la forêt. Réveillez la magie que vous avez déjà apprise."],
    ["Le grimoire ancien","Un grimoire s'ouvre tout seul : ses pages murmurent une formule."],
    ["Le sentier des lucioles","Deux apprentis suivent un sentier lumineux."],
@@ -445,7 +459,7 @@ button.crest{border:0;cursor:pointer}
    ["L'école des sortilèges","Le vieux mage fait répéter les incantations."],
    ["Le gardien de pierre","Un golem garde l'Arbre de cristal. Seule une magie maîtrisée l'apaisera."],
    ["L'arbre de cristal","L'arbre s'illumine. Chaque apprenti dit ce qu'il a appris."]]},
-  {"title":"La cité des pharaons","steps":[
+  {"title":"La cité des pharaons","pos":[[9,84],[16,59],[40,48],[30,80],[59,60],[24,14],[57,32]],"steps":[
    ["Le camp de base","Au pied de la pyramide, l'expédition prépare son matériel."],
    ["Les hiéroglyphes","Des inscriptions mystérieuses couvrent l'entrée du temple."],
    ["Le couloir étroit","Deux archéologues s'engagent dans un couloir à peine éclairé."],
@@ -453,7 +467,7 @@ button.crest{border:0;cursor:pointer}
    ["L'atelier des scribes","Les scribes vous apprennent leur art avant l'épreuve."],
    ["L'énigme du Sphinx","Le Sphinx barre la route et pose son énigme."],
    ["La chambre du pharaon","Le trésor est découvert ! L'expédition fait l'inventaire de ses trouvailles."]]},
-  {"title":"Les ruines d'Atlantide","steps":[
+  {"title":"Les ruines d'Atlantide","pos":[[14,32],[32,52],[33,84],[48,72],[70,40],[85,56],[79,22]],"steps":[
    ["La plongée","Masques ajustés ! Avant de plonger, vérifiez ce que vous savez déjà."],
    ["La bouteille à la mer","Un message dans une bouteille indique la route d'Atlantide."],
    ["Le récif de corail","Deux plongeurs explorent le récif côte à côte."],
@@ -461,7 +475,7 @@ button.crest{border:0;cursor:pointer}
    ["Le jardin des tortues","Les tortues vous montrent comment nager dans les courants."],
    ["Le léviathan","Une créature géante garde les ruines. Prouvez votre courage."],
    ["Les ruines d'Atlantide","La cité engloutie révèle ses perles. Chaque plongeur partage sa découverte."]]},
-  {"title":"Le portail du temps","steps":[
+  {"title":"Le portail du temps","pos":[[19,52],[21,30],[44,13],[33,76],[64,83],[87,74],[51,50]],"steps":[
    ["L'atelier de l'horloger","Les engrenages se mettent à tourner. Remontez le temps jusqu'à la dernière séance."],
    ["La lettre du futur","Une lettre datée de l'an 3000 vous confie une mission."],
    ["Le couloir des secondes","Deux voyageurs traversent un couloir où le temps ralentit."],
@@ -483,13 +497,18 @@ button.crest{border:0;cursor:pointer}
 
 var U = JSON.parse(document.getElementById('data-univers').textContent);
 var TPL = JSON.parse(document.getElementById('data-modeles').textContent);
+for (var ui0 = 0; ui0 < U.length; ui0++) { U[ui0].idx = ui0; }
+function coin(x) { return '<img class="coin" src="assets/monnaies/u' + x.idx + '.webp" alt="' + esc(x.cur) + '">'; }
 var KEY = 'classquest-v3';
 var OLDKEY = 'classquest-v2';
 var CHANNEL = 'classquest-v3-live';
 
 var ICONS = ['p01-1','p01-2','p01-3','p01-4','p01-5','p01-6','p02-1','p02-2','p02-3','p02-4','p02-5','p02-6',
-             'p03-1','p03-2','p03-3','p03-4','p03-5','p03-6','p04-1','p04-2','p04-3','p04-4','p04-5','p04-6'];
-var CRESTS = ['🐉','🦅','🦁','🐺','🦊','🦉','🐻','🦋','🐯','🐬','🐸','🦄','🐢','🐙','🦈','🐝','🦜','🐧','🦖','🐼'];
+             'p03-1','p03-2','p03-3','p03-4','p03-5','p03-6','p04-1','p04-2','p04-3','p04-4','p04-5','p04-6',
+             'x-cle','x-eclair','x-de','x-bouclier','x-potion','x-chut'];
+var CRESTS = ['dragon','aigle','lion','loup','renard','hibou','ours','papillon','tigre','dauphin','licorne','tortue','pieuvre','requin','abeille','perroquet','panda','dino'];
+var CREST_COLORS = ['#c0392b','#2e6fd8','#8e44ad','#34495e','#27ae60','#7d3cbd','#a04020','#b04fd0','#1f3a7a','#1e88e5','#c06bd8','#16a085','#8e44ad','#1565c0','#f39c12','#43a047','#2e7d32','#e65100'];
+var EMO2CREST = { '🐉': 'dragon', '🦅': 'aigle', '🦁': 'lion', '🐺': 'loup', '🦊': 'renard', '🦉': 'hibou', '🐻': 'ours', '🦋': 'papillon', '🐯': 'tigre', '🐬': 'dauphin', '🦄': 'licorne', '🐢': 'tortue', '🐙': 'pieuvre', '🦈': 'requin', '🐝': 'abeille', '🦜': 'perroquet', '🐼': 'panda', '🦖': 'dino', '🛡️': 'hibou' };
 var COLORS = ['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#ff6fb5','#8e6e53','#5d6d7e','#00bcd4','#c0392b'];
 var RANKS = ['Apprenti','Explorateur','Aventurier','Champion','Héros','Légende'];
 var MODES = { individual: 'Individuelle', group: 'Par équipe', 'class': 'Collective', free: 'Libre' };
@@ -500,9 +519,9 @@ var MODE_HELP = {
   free: 'Pas de validation : passage libre.'
 };
 var EVENTS = [
-  ['Clé obtenue !', 'p04-5'], ['Coffre découvert !', 'p02-3'], ['Pouvoir bonus !', 'p03-5'],
-  ['Indice révélé !', 'p02-6'], ['Objectif atteint !', 'p03-6'], ['Bravo à tous !', 'p03-1'],
-  ['Silence, on se concentre', 'p02-4'], ['Travail d’équipe !', 'p01-5']
+  ['Clé obtenue !', 'x-cle'], ['Coffre découvert !', 'p02-3'], ['Pouvoir bonus !', 'p03-5'],
+  ['Indice révélé !', 'owl-indice'], ['Objectif atteint !', 'p03-6'], ['Bravo à tous !', 'owl-bravo'],
+  ['Silence, on se concentre', 'owl-chut'], ['Travail d’équipe !', 'p01-5'], ['Défi lancé !', 'x-eclair'], ['Bouclier activé !', 'x-bouclier']
 ];
 var DEMO = ['Alex','Inès','Noah','Léa','Sam','Jade','Lucas','Chloé','Hugo','Emma','Nina','Tom',
             'Lina','Yanis','Zoé','Adam','Mia','Enzo','Lou','Rayan','Manon','Théo','Sarah','Nathan'];
@@ -529,18 +548,21 @@ function closest(el, sel) {
   return null;
 }
 function shuffleArr(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function isBadge(ic) { return /^p0[1-4]-[1-6]$/.test(ic || ''); }
+function isBadge(ic) { return /^(p0[1-4]-[1-6]|owl-[a-z]+|x-[a-z]+)$/.test(ic || ''); }
+function src(ic) { return ic.indexOf('owl-') === 0 ? 'assets/hibou/' + ic.slice(4) + '.webp' : 'assets/badges/' + ic + '.webp'; }
 function ico(ic, cls) {
-  if (isBadge(ic)) { return '<img class="' + (cls || 'ic') + '" src="assets/badges/' + ic + '.webp" alt="" draggable="false">'; }
+  if (isBadge(ic)) { return '<img class="' + (cls || 'ic') + '" src="' + src(ic) + '" alt="" draggable="false">'; }
   return '<span class="emo">' + esc(ic || '✨') + '</span>';
 }
 function medal(ic) {
-  if (isBadge(ic)) { return '<img src="assets/badges/' + ic + '.webp" alt="" draggable="false">'; }
+  if (isBadge(ic)) { return '<img src="' + src(ic) + '" alt="" draggable="false">'; }
   return '<div class="medal-emo"><span>' + esc(ic || '✨') + '</span></div>';
 }
 function crest(t, cls, act) {
   var tag = act ? 'button' : 'span';
-  return '<' + tag + ' class="crest ' + (cls || '') + '" style="--c:' + esc(t.color) + '"' + (act ? ' data-act="' + act + '" data-id="' + t.id + '" title="Changer le blason"' : '') + '><span>' + esc(t.crest) + '</span></' + tag + '>';
+  var img = has(CRESTS, t.crest);
+  return '<' + tag + ' class="crest ' + (img ? 'crest-i ' : '') + (cls || '') + '" style="--c:' + esc(t.color) + '"' + (act ? ' data-act="' + act + '" data-id="' + t.id + '" title="Changer le blason"' : '') + '>' +
+    (img ? '<img src="assets/blasons/' + t.crest + '.webp" alt="">' : '<span>' + esc(t.crest) + '</span>') + '</' + tag + '>';
 }
 function uhex(u) { return 'assets/univers/u' + u + '.webp'; }
 function portal(u) { return 'assets/portails/u' + u + '.webp'; }
@@ -556,7 +578,7 @@ function makeTeams(names, nTeams, random) {
   nTeams = Math.max(1, Math.min(nTeams, 20));
   var teams = [];
   for (var i = 0; i < nTeams; i++) {
-    teams.push({ id: uid(), name: 'Équipe ' + (i + 1), crest: CRESTS[i % CRESTS.length], color: COLORS[i % COLORS.length], students: [] });
+    teams.push({ id: uid(), name: 'Équipe ' + (i + 1), crest: CRESTS[i % CRESTS.length], color: CREST_COLORS[i % CREST_COLORS.length], students: [] });
   }
   for (var j = 0; j < list.length; j++) { teams[j % nTeams].students.push({ id: uid(), name: list[j], absent: false }); }
   return teams;
@@ -572,7 +594,7 @@ function fromTemplate(u) {
     steps.push({
       id: ids[k], title: T.steps[k][0], story: T.steps[k][1], task: TPL.tasks[k], icon: TPL.icons[k],
       resource: '', mode: TPL.modes[k], threshold: TPL.thresholds[k], reward: TPL.rewards[k], xp: 10,
-      x: TPL.pos[k][0], y: TPL.pos[k][1], next: nx
+      x: (T.pos || TPL.pos)[k][0], y: (T.pos || TPL.pos)[k][1], next: nx
     });
   }
   var items = [];
@@ -636,7 +658,7 @@ function normClass(c) {
   each(Array.isArray(c.teams) ? c.teams : (Array.isArray(c.groups) ? c.groups : []), function (t, i) {
     var st = [];
     each(Array.isArray(t.students) ? t.students : [], function (s) { st.push({ id: uid(), name: String(s.name || 'Élève').slice(0, 60), absent: !!s.absent }); });
-    teams.push({ id: uid(), name: String(t.name || ('Équipe ' + (i + 1))).slice(0, 40), crest: String(t.crest || t.icon || CRESTS[i % CRESTS.length]).slice(0, 8), color: /^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : COLORS[i % COLORS.length], students: st });
+    teams.push({ id: uid(), name: String(t.name || ('Équipe ' + (i + 1))).slice(0, 40), crest: EMO2CREST[t.crest || t.icon] || String(t.crest || t.icon || CRESTS[i % CRESTS.length]).slice(0, 12), color: /^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : CREST_COLORS[i % CREST_COLORS.length], students: st });
   });
   if (!teams.length) { teams = makeTeams([], 4, false); }
   return { id: uid(), name: String(c.name || 'Classe').slice(0, 60), teams: teams };
@@ -650,6 +672,14 @@ function load() {
   if (validState(s) && s.v === 3) {
     if (!s.runs) { s.runs = {}; }
     if (!s.settings) { s.settings = { sound: true, hideFuture: true }; }
+    each(s.classes, function (c) { each(c.teams, function (t) { if (EMO2CREST[t.crest]) { t.crest = EMO2CREST[t.crest]; } }); });
+    each(s.adventures, function (a) {
+      var T = TPL.univers[a.universe];
+      if (!T || !T.pos || a.steps.length !== TPL.pos.length) { return; }
+      var same = true;
+      each(a.steps, function (st, i) { if (st.x !== TPL.pos[i][0] || st.y !== TPL.pos[i][1]) { same = false; } });
+      if (same) { each(a.steps, function (st, i) { st.x = T.pos[i][0]; st.y = T.pos[i][1]; }); }
+    });
     return s;
   }
   var old = null;
@@ -789,7 +819,7 @@ function showOverlay(ev) {
     }
   }
   o.innerHTML = '<div class="rays"></div>' + conf +
-    (isBadge(ev.icon) ? '<img class="ovl-ic" src="assets/badges/' + ev.icon + '.webp" alt="">' : '<div class="ovl-emo">' + esc(ev.icon) + '</div>') +
+    (isBadge(ev.icon) ? '<img class="ovl-ic" src="' + src(ev.icon) + '" alt="">' : '<div class="ovl-emo">' + esc(ev.icon) + '</div>') +
     '<div class="ovl-text gold-text">' + esc(ev.text) + '</div>' + (ev.sub ? '<div class="ovl-sub">' + esc(ev.sub) + '</div>' : '');
   o.className = 'ovl show';
   clearTimeout(ui.ovlTimer);
@@ -831,13 +861,6 @@ function mapGrad(u) {
   var x = U[u] || U[0];
   return 'radial-gradient(ellipse at 50% 45%,rgba(255,245,220,0) 45%,' + x.c3 + 'bb 100%),radial-gradient(circle at 18% 22%,' + x.c2 + '55,rgba(0,0,0,0) 40%),radial-gradient(circle at 82% 78%,' + x.c1 + '66,rgba(0,0,0,0) 45%),linear-gradient(135deg,#f3e2b8,#e6cc92 50%,#d9b977)';
 }
-var DECO = '<svg class="map-deco" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">' +
-  '<g opacity=".13" stroke="#5a3d18" stroke-width=".15" fill="none">' +
-  '<path d="M0 30 Q40 22 80 32 T160 26"/><path d="M0 62 Q50 70 90 58 T160 66"/><path d="M40 0 Q34 45 46 90"/><path d="M118 0 Q126 45 112 90"/></g>' +
-  '<g transform="translate(146 78)" opacity=".35" fill="#5a3d18"><circle r="7" fill="none" stroke="#5a3d18" stroke-width=".35"/>' +
-  '<path d="M0 -9 L1.3 0 L0 9 L-1.3 0Z"/><path d="M-9 0 L0 1.3 L9 0 L0 -1.3Z" opacity=".6"/>' +
-  '<text y="-10" font-size="3" text-anchor="middle" font-family="Georgia">N</text></g></svg>';
-
 function trailPath(a, b, k) {
   var x1 = a.x * 1.6, y1 = a.y * 0.9, x2 = b.x * 1.6, y2 = b.y * 0.9;
   var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -855,7 +878,7 @@ function trailsSVG(a, r, mode) {
         if (has(r.visited, s.id) && reached) { cls += ' done'; out += '<path class="trail-glow" d="' + d + '"/>'; }
         else if (s.id === r.step && !r.finished) { cls += ' open'; }
       }
-      out += '<path class="' + cls + '" d="' + d + '"/>';
+      out += '<path class="trail-sh" d="' + d + '"/><path class="' + cls + '" d="' + d + '"/>';
     });
   });
   return out;
@@ -864,7 +887,6 @@ function mapHTML(a, r, mode) {
   var bg = safeImg(a.background) ? 'background-image:url(' + a.background + ')' : 'background-image:url(assets/cartes/u' + a.universe + '.webp),' + mapGrad(a.universe);
   var nextIds = (r && !r.finished) ? (find(a.steps, r.step) || a.steps[0]).next : [];
   var html = '<div class="map" data-map="' + mode + '" style="' + bg + '">';
-  if (!safeImg(a.background)) { html += '<img class="map-art" src="' + portal(a.universe) + '" alt="">' + DECO; }
   html += '<svg class="trails" viewBox="0 0 160 90" preserveAspectRatio="none">' + trailsSVG(a, r, mode) + '</svg>';
   each(a.steps, function (s, i) {
     var st = 'st-edit', label = s.title, extra = '', attr = '';
@@ -942,13 +964,13 @@ function advCard(a, opts) {
     '<button class="btn btn-sm btn-icon btn-red" data-act="delAdv" data-id="' + a.id + '" title="Supprimer">✕</button></div>';
   return '<div class="frame adv-card' + (opts.sel ? ' sel' : '') + '"' + (opts.pick ? ' data-act="wizAdv" data-id="' + a.id + '" style="cursor:pointer"' : '') + '>' +
     '<div class="adv-art" style="background-image:url(' + (safeImg(a.background) ? a.background : portal(a.universe)) + ')"><img class="uhex" src="' + uhex(a.universe) + '" alt=""><span class="uname">' + esc(x.name) + '</span></div>' +
-    '<div class="adv-body"><h3>' + esc(a.title) + '</h3><div class="muted small">' + plural(a.steps.length, 'étape') + ' · monnaie : ' + esc(x.coin + ' ' + x.cur) + '</div>' +
+    '<div class="adv-body"><h3>' + esc(a.title) + '</h3><div class="muted small">' + plural(a.steps.length, 'étape') + ' · monnaie : ' + coin(x) + ' ' + esc(x.cur) + '</div>' +
     '<div class="bar"><i style="width:' + Math.round(done / a.steps.length * 100) + '%"></i></div><div class="small muted">' + (r && r.finished ? '🏆 Terminée avec ' + esc(C().name) : done ? done + '/' + a.steps.length + ' étapes avec ' + esc(C().name) : 'Pas encore commencée avec ' + esc(C().name)) + '</div>' + acts + '</div></div>';
 }
 function wizardHTML() {
   var w = ui.wizard, cards = '';
   each(state.adventures, function (a) { if (w.u < 0 || a.universe === w.u) { cards += advCard(a, { pick: true, sel: a.id === state.aid }); } });
-  return '<h2 class="h-title"><span class="gold-text">Commencer l’aventure</span></h2>' +
+  return '<div class="owl-head"><img src="assets/hibou/indice.webp" alt=""><h2 class="h-title"><span class="gold-text">Commencer l’aventure</span></h2></div>' +
     '<h3 class="h-sub">1. Quelle classe part à l’aventure ?</h3><div class="chips">' +
     map(state.classes, function (c) { var n = 0; each(c.teams, function (t) { n += t.students.length; }); return '<button class="chip' + (c.id === state.cid ? ' on' : '') + '" data-act="wizClass" data-id="' + c.id + '">' + ico('p01-5') + esc(c.name) + ' · ' + n + ' élèves</button>'; }) +
     '<button class="chip" data-act="newClass">＋ Nouvelle classe</button></div>' +
@@ -963,7 +985,7 @@ function uniFilter(cur, act) {
 function universeHTML(i) {
   var x = U[i], list = '';
   each(state.adventures, function (a) { if (a.universe === i) { list += advCard(a); } });
-  return '<div class="row" style="gap:16px;align-items:center"><img src="' + uhex(i) + '" style="width:90px" alt=""><div style="flex:1"><h2 class="h-title" style="margin:0"><span class="gold-text">' + esc(x.name) + '</span></h2><div class="muted">' + esc(x.fr) + ' · monnaie : ' + esc(x.coin + ' ' + x.cur) + '</div></div></div>' +
+  return '<div class="row" style="gap:16px;align-items:center"><img src="' + uhex(i) + '" style="width:90px" alt=""><div style="flex:1"><h2 class="h-title" style="margin:0"><span class="gold-text">' + esc(x.name) + '</span></h2><div class="muted">' + esc(x.fr) + ' · monnaie : ' + coin(x) + ' ' + esc(x.cur) + '</div></div></div>' +
     '<p style="font-size:17px">' + esc(x.pitch) + '</p>' +
     '<div class="grid cards">' + (list || '<p class="muted">Aucune aventure dans cet univers pour l’instant.</p>') + '</div>' +
     '<div class="row mt"><button class="btn btn-gold" data-act="newFromUni" data-id="' + i + '">' + ico('p01-2') + 'Créer une aventure ' + esc(x.name) + '</button></div>';
@@ -979,14 +1001,14 @@ function vPlay() {
 
   var left = '<div class="stack">' + mapHTML(a, r, 'play');
   if (r.finished) {
-    left += '<div class="parch" style="text-align:center"><img src="assets/badges/p03-1.webp" style="width:110px" alt=""><h2 class="cinzel" style="color:#4a2e0b">Aventure accomplie !</h2>' + podiumHTML() +
+    left += '<div class="parch" style="text-align:center"><img src="assets/badges/p03-1.webp" style="width:110px" alt=""><img src="assets/hibou/bravo.webp" style="width:110px" alt=""><h2 class="cinzel" style="color:#4a2e0b">Aventure accomplie !</h2>' + podiumHTML() +
       '<div class="row mt" style="justify-content:center"><button class="btn btn-gold" data-act="printCerts">' + ico('p03-4') + 'Imprimer les diplômes</button><button class="btn" data-act="go" data-id="treasure">' + ico('p02-3') + 'Ouvrir les trésors</button></div></div>';
   } else {
     left += '<div class="parch mission">' + '<div class="m-ic">' + medal(s.icon) + '</div>' +
       '<div><h2>' + esc(s.title) + '</h2>' + (s.story ? '<p class="story">' + esc(s.story) + '</p>' : '') + (s.task ? '<p class="task">' + esc(s.task) + '</p>' : '') +
       (safeLink(s.resource) ? '<p><a class="btn btn-sm" href="' + esc(s.resource) + '" target="_blank" rel="noopener">' + ico('p02-4') + 'Ouvrir le document</a></p>' : '') +
       '<div class="tags"><span class="tag">' + ico('p04-1') + 'Validation : ' + MODES[s.mode] + '</span>' + (s.mode !== 'free' ? '<span class="tag">' + ico('p03-6') + 'Objectif ' + s.threshold + ' %</span>' : '') +
-      '<span class="tag">' + esc(x.coin) + ' +' + s.reward + ' ' + esc(x.cur) + '</span><span class="tag">' + ico('p03-2') + '+' + s.xp + ' XP</span></div></div></div>';
+      '<span class="tag">' + coin(x) + ' +' + s.reward + ' ' + esc(x.cur) + '</span><span class="tag">' + ico('p03-2') + '+' + s.xp + ' XP</span></div></div></div>';
   }
   left += '</div>';
 
@@ -1000,14 +1022,15 @@ function vPlay() {
   }
   right += timerHTML(r);
   right += '<section class="frame"><h3 class="h-sub">' + ico('p03-5') + '<span class="gold-text">Événements à projeter</span></h3><div class="ev-grid">' +
-    map(EVENTS, function (e, i) { return '<button class="ev-btn" data-act="evt" data-id="' + i + '"><img src="assets/badges/' + e[1] + '.webp" alt="">' + esc(e[0]) + '</button>'; }) +
+    map(EVENTS, function (e, i) { return '<button class="ev-btn" data-act="evt" data-id="' + i + '"><img src="' + src(e[1]) + '" alt="">' + esc(e[0]) + '</button>'; }) +
+    '<button class="ev-btn" data-act="draw"><img src="assets/badges/x-de.webp" alt="">Tirer une équipe au sort</button>' +
     '</div><div class="row mt"><input id="evFree" placeholder="Message libre à projeter…" style="flex:1;min-width:160px"><button class="btn btn-gold" data-act="evtFree">Projeter</button></div></section>';
   right += '<section class="frame"><h3 class="h-sub">' + ico('p01-4') + '<span class="gold-text">Équipes</span></h3><div class="wallets">' +
     map(C().teams, function (t) {
       var w = W(r, t.id), rk = rankOf(w.xp), done = !r.finished && teamDone(r, s, t) && present(t).length;
       return '<div class="wallet">' + crest(t) + '<div class="nm"><b>' + esc(t.name) + '</b><small>' + rk.name + ' · niv. ' + rk.level + ' · ' + w.xp + ' XP</small></div>' +
         (done ? '<img class="done-mark" src="assets/badges/p04-1.webp" alt="Validé">' : '') +
-        '<span class="coins">' + w.gold + ' ' + esc(x.coin) + '</span>' +
+        '<span class="coins">' + w.gold + ' ' + coin(x) + '</span>' +
         '<button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|-1">−1</button><button class="btn btn-sm btn-gold" data-act="gold" data-id="' + t.id + '|1">+1</button><button class="btn btn-sm btn-gold" data-act="gold" data-id="' + t.id + '|5">+5</button></div>';
     }) + '</div><div class="row mt"><button class="btn btn-sm" data-act="go" data-id="treasure">' + ico('p02-3') + 'Boutique et inventaires</button></div></section>';
   right += '</div>';
@@ -1071,7 +1094,7 @@ function podiumHTML() {
   var t = rankedTeams(), r = R(), x = U[A().universe], order = [1, 0, 2], out = '';
   each(order, function (k) {
     if (!t[k]) { return; }
-    out += '<div class="pod p' + (k + 1) + '">' + crest(t[k], 'big') + '<b>' + esc(t[k].name) + '</b><span>' + W(r, t[k].id).gold + ' ' + esc(x.coin) + '</span><div class="step">' + (k + 1) + '</div></div>';
+    out += '<div class="pod p' + (k + 1) + '">' + crest(t[k], 'big') + '<b>' + esc(t[k].name) + '</b><span>' + W(r, t[k].id).gold + ' ' + coin(x) + '</span><div class="step">' + (k + 1) + '</div></div>';
   });
   return '<div class="podium">' + out + '</div>';
 }
@@ -1084,7 +1107,7 @@ function vProj() {
     '<header class="proj-head"><img class="uhex" src="' + uhex(a.universe) + '" alt=""><div class="t"><h1 class="gold-text">' + esc(a.title) + '</h1><div>' + esc(x.name) + ' · ' + esc(C().name) + '</div></div>' +
     (showTimer ? ringHTML(r) : '') + '<img class="emb" src="assets/l2-embleme.webp" alt="Class Quest"></header>';
   if (r.finished) {
-    html += '<div class="final"><img src="assets/badges/p03-1.webp" style="height:18vh" alt=""><h2 class="gold-text">Aventure accomplie !</h2>' + podiumHTML() + '</div>';
+    html += '<div class="final"><div><img src="assets/hibou/bravo.webp" style="height:18vh" alt=""><img src="assets/badges/p03-1.webp" style="height:18vh" alt=""></div><h2 class="gold-text">Aventure accomplie !</h2>' + podiumHTML() + '</div>';
   } else {
     html += '<div class="proj-main"><div class="proj-map">' + mapHTML(a, r, 'proj') + '</div>' +
       '<aside class="parch proj-mission"><div class="pm-head"><div class="pm-ic">' + medal(s.icon) + '</div><h2>' + esc(s.title) + '</h2></div>' +
@@ -1096,7 +1119,7 @@ function vProj() {
     if (!present(t).length) { return ''; }
     var w = W(r, t.id), rk = rankOf(w.xp), done = !r.finished && s.mode !== 'free' && teamDone(r, s, t), cnt = '';
     if (!r.finished && s.mode === 'individual') { var c = teamCount(r, s, t); cnt = '<span class="cnt' + (c.n === c.total ? ' full' : '') + '">' + c.n + '/' + c.total + '</span>'; }
-    return '<div class="pteam' + (done ? ' done' : '') + '">' + crest(t) + '<div><b>' + esc(t.name) + '</b><small>' + rk.name + ' · niv. ' + rk.level + '</small></div><span class="coins">' + w.gold + ' ' + esc(x.coin) + '</span>' + cnt + '</div>';
+    return '<div class="pteam' + (done ? ' done' : '') + '">' + crest(t) + '<div><b>' + esc(t.name) + '</b><small>' + rk.name + ' · niv. ' + rk.level + '</small></div><span class="coins">' + w.gold + ' ' + coin(x) + '</span>' + cnt + '</div>';
   }) + '</footer>';
   html += '<div class="proj-tools">' + (projected ? '' : '<button class="btn btn-sm" data-act="exitProj">✕ Quitter la projection</button>') + '<button class="btn btn-sm" data-act="fullscreen">⛶ Plein écran</button></div>';
   if (projected && !ui.soundOk && state.settings.sound) { html += '<button class="btn btn-gold btn-big sound-gate" data-act="soundOn">🔊 Activer le son de la projection</button>'; }
@@ -1138,7 +1161,7 @@ function vEditor() {
     '<label class="field"><span>Document pédagogique (lien https://…)</span><input data-bind="step.resource" value="' + esc(s.resource) + '" placeholder="https://"></label>' +
     '<div class="row"><label class="field" style="flex:1;min-width:160px"><span>Validation</span><select data-bind="step.mode">' + map(['individual', 'group', 'class', 'free'], function (m) { return '<option value="' + m + '"' + (s.mode === m ? ' selected' : '') + '>' + MODES[m] + '</option>'; }) + '</select></label>' +
     '<label class="field"><span>Objectif (%)</span><input type="number" min="0" max="100" data-bind="step.threshold" value="' + s.threshold + '"></label></div>' +
-    '<div class="row"><label class="field"><span>' + esc(U[a.universe].coin + ' ' + U[a.universe].cur) + '</span><input type="number" min="0" max="999" data-bind="step.reward" value="' + s.reward + '"></label>' +
+    '<div class="row"><label class="field"><span>' + coin(U[a.universe]) + ' ' + esc(U[a.universe].cur) + '</span><input type="number" min="0" max="999" data-bind="step.reward" value="' + s.reward + '"></label>' +
     '<label class="field"><span>XP gagnés</span><input type="number" min="0" max="999" data-bind="step.xp" value="' + s.xp + '"></label></div>' +
     '<div class="small muted">Les récompenses vont aux équipes qui ont validé l’étape au moment du passage.</div>' +
     '<div class="field"><span>Routes vers… (plusieurs = carrefour)</span>' + (others || '<div class="muted small">Ajoutez d’autres étapes pour créer des routes.</div>') + '</div>' +
@@ -1151,12 +1174,12 @@ function vEditor() {
     '<div class="grid g2"><div class="stack">' + mapHTML(a, null, 'edit') +
     '<div class="row"><button class="btn btn-gold" data-act="addStep">＋ Ajouter une étape</button><label class="btn file-btn">' + ico('p01-2') + 'Décor de carte (image)<input type="file" accept="image/png,image/jpeg,image/webp" data-file="mapBg"></label>' +
     (a.background ? '<button class="btn btn-red btn-sm" data-act="rmBg">Retirer le décor</button>' : '') + '</div>' +
-    '<div class="small muted">Astuce : importez votre propre illustration de carte (format paysage 16:9, 1,5 Mo max). Sans décor, la carte prend les couleurs de l’univers.</div></div>' + form + '</div></main>';
+    '<div class="small muted">Astuce : importez votre propre illustration de carte (format paysage 16:9, 1,5 Mo max). Sans décor importé, c’est la carte illustrée de l’univers qui s’affiche.</div></div>' + form + '</div></main>';
 }
 function iconPickerHTML() {
   var s = find(A().steps, ui.editStep);
   return '<h2 class="h-sub"><span class="gold-text">Choisir le médaillon</span></h2><div class="icon-grid">' +
-    map(ICONS, function (ic) { return '<button class="' + (s && s.icon === ic ? 'on' : '') + '" data-act="setIcon" data-id="' + ic + '"><img src="assets/badges/' + ic + '.webp" alt=""></button>'; }) +
+    map(ICONS, function (ic) { return '<button class="' + (s && s.icon === ic ? 'on' : '') + '" data-act="setIcon" data-id="' + ic + '"><img src="' + src(ic) + '" alt=""></button>'; }) +
     '</div><div class="row mt"><input id="emoIcon" placeholder="ou un émoji : 🐉" maxlength="4" style="width:140px"><button class="btn" data-act="setEmoji">Utiliser l’émoji</button></div>';
 }
 
@@ -1199,13 +1222,13 @@ function studentHTML(id) {
     '<label class="field"><span>Prénom ou pseudonyme</span><input data-bind="student.name" data-id="' + f.s.id + '" value="' + esc(f.s.name) + '" maxlength="60"></label>' +
     '<div class="row mt"><button class="btn ' + (f.s.absent ? 'btn-gold' : '') + '" data-act="stuAbsent" data-id="' + f.s.id + '">' + (f.s.absent ? 'Marquer présent' : 'Marquer absent') + '</button><button class="btn btn-red" data-act="stuDel" data-id="' + f.s.id + '">✕ Retirer de la classe</button></div>' +
     '<h3 class="h-sub" style="margin-top:18px">Changer d’équipe</h3><div class="row">' +
-    map(C().teams, function (t) { return '<button class="chip' + (t.id === f.t.id ? ' on' : '') + '" data-act="stuMove" data-id="' + f.s.id + '|' + t.id + '"><span class="crest" style="--c:' + esc(t.color) + ';width:26px;height:28px;padding:2px"><span style="font-size:14px">' + esc(t.crest) + '</span></span>' + esc(t.name) + '</button>'; }) + '</div>';
+    map(C().teams, function (t) { return '<button class="chip' + (t.id === f.t.id ? ' on' : '') + '" data-act="stuMove" data-id="' + f.s.id + '|' + t.id + '">' + crest(t, 'mini') + esc(t.name) + '</button>'; }) + '</div>';
 }
 function crestHTML(tid) {
   var t = find(C().teams, tid); if (!t) { return ''; }
   return '<h2 class="h-sub"><span class="gold-text">Blason de « ' + esc(t.name) + ' »</span></h2><div class="row" style="justify-content:center;margin:8px 0 14px">' + crest(t, 'big') + '</div>' +
-    '<div class="field"><span>Emblème</span><div class="icon-grid">' + map(CRESTS, function (e) { return '<button class="' + (t.crest === e ? 'on' : '') + '" data-act="setCrest" data-id="' + tid + '|' + e + '">' + e + '</button>'; }) + '</div></div>' +
-    '<div class="field"><span>Couleur</span><div class="row">' + map(COLORS, function (c) { return '<button class="crest" style="--c:' + c + ';width:40px;height:44px' + (t.color === c ? ';transform:scale(1.2)' : '') + '" data-act="setColor" data-id="' + tid + '|' + c + '"><span></span></button>'; }) + '</div></div>';
+    '<div class="field"><span>Emblème</span><div class="icon-grid">' + map(CRESTS, function (e) { return '<button class="' + (t.crest === e ? 'on' : '') + '" data-act="setCrest" data-id="' + tid + '|' + e + '" title="' + e + '"><img src="assets/blasons/' + e + '.webp" alt="' + e + '"></button>'; }) + '</div></div>' +
+    '<div class="field"><span>Couleur de l’équipe (bordures)</span><div class="row">' + map(COLORS, function (c) { return '<button class="crest" style="--c:' + c + ';width:40px;height:44px' + (t.color === c ? ';transform:scale(1.2)' : '') + '" data-act="setColor" data-id="' + tid + '|' + c + '"><span></span></button>'; }) + '</div></div>';
 }
 
 /* ---------------- Vue : Trésors ---------------- */
@@ -1217,34 +1240,34 @@ function vTreasure() {
       var q = w.items[it.id] || 0;
       if (q) { inv += '<span class="inv-item">' + ico(it.icon) + esc(it.name) + ' ×' + q + '<button class="btn btn-sm btn-gold" data-act="useItem" data-id="' + t.id + '|' + it.id + '">Utiliser</button></span>'; }
     });
-    return '<section class="frame team" style="--c:' + esc(t.color) + '"><div class="team-head">' + crest(t, 'big') + '<div style="flex:1;min-width:0"><div class="small" style="font-weight:900;color:#ffe3a0">#' + (i + 1) + '</div><b style="font-size:18px">' + esc(t.name) + '</b></div><span class="coins" style="font-size:26px">' + w.gold + ' ' + esc(x.coin) + '</span></div>' +
+    return '<section class="frame team" style="--c:' + esc(t.color) + '"><div class="team-head">' + crest(t, 'big') + '<div style="flex:1;min-width:0"><div class="small" style="font-weight:900;color:#ffe3a0">#' + (i + 1) + '</div><b style="font-size:18px">' + esc(t.name) + '</b></div><span class="coins" style="font-size:26px">' + w.gold + ' ' + coin(x) + '</span></div>' +
       '<div class="lvl">' + ico('p03-2') + rk.name + ' · niv. ' + rk.level + '<div class="bar"><i style="width:' + rk.pct + '%"></i></div>' + w.xp + ' XP</div>' +
-      '<div class="inv">' + (inv || '<span class="small muted">Sac à dos vide.</span>') + '</div>' +
-      '<div class="row mt"><button class="btn btn-sm btn-gold" data-act="shop" data-id="' + t.id + '">' + ico('p02-3') + 'Boutique</button><button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|5">+5 ' + esc(x.coin) + '</button><button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|-5">−5</button><button class="btn btn-sm" data-act="xp" data-id="' + t.id + '|10">+10 XP</button></div></section>';
+      '<div class="inv">' + (inv || '<span class="small muted"><img src="assets/hibou/dodo.webp" style="width:34px;vertical-align:middle" alt=""> Sac à dos vide.</span>') + '</div>' +
+      '<div class="row mt"><button class="btn btn-sm btn-gold" data-act="shop" data-id="' + t.id + '">' + ico('p02-3') + 'Boutique</button><button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|5">+5 ' + coin(x) + '</button><button class="btn btn-sm" data-act="gold" data-id="' + t.id + '|-5">−5</button><button class="btn btn-sm" data-act="xp" data-id="' + t.id + '|10">+10 XP</button></div></section>';
   });
   var shopEdit = '<section class="frame" style="margin-top:18px"><h3 class="h-sub">' + ico('p02-3') + '<span class="gold-text">Boutique de « ' + esc(a.title) + ' »</span><span style="flex:1"></span><button class="btn btn-sm" data-act="shopEdit">' + (ui.shopEdit ? 'Terminer' : 'Modifier la boutique') + '</button></h3>' +
     map(a.items, function (it) {
       if (ui.shopEdit) {
         return '<div class="shop-item"><button class="btn btn-ghost" data-act="itemIcon" data-id="' + it.id + '" title="Changer l’icône">' + ico(it.icon) + '</button><div><input data-bind="item.name" data-id="' + it.id + '" value="' + esc(it.name) + '"><input data-bind="item.effect" data-id="' + it.id + '" value="' + esc(it.effect) + '" style="margin-top:6px" placeholder="Effet"></div><div class="row"><input type="number" min="0" data-bind="item.price" data-id="' + it.id + '" value="' + it.price + '"><button class="btn btn-sm btn-red" data-act="delItem" data-id="' + it.id + '">✕</button></div></div>';
       }
-      return '<div class="shop-item">' + (isBadge(it.icon) ? '<img src="assets/badges/' + it.icon + '.webp" alt="">' : '<div class="emo-big">' + esc(it.icon) + '</div>') + '<div><b>' + esc(it.name) + '</b><div class="small muted">' + esc(it.effect) + '</div></div><span class="coins">' + it.price + ' ' + esc(x.coin) + '</span></div>';
+      return '<div class="shop-item">' + (isBadge(it.icon) ? '<img src="' + src(it.icon) + '" alt="">' : '<div class="emo-big">' + esc(it.icon) + '</div>') + '<div><b>' + esc(it.name) + '</b><div class="small muted">' + esc(it.effect) + '</div></div><span class="coins">' + it.price + ' ' + coin(x) + '</span></div>';
     }) + (ui.shopEdit ? '<div class="row mt"><button class="btn btn-gold btn-sm" data-act="addItem">＋ Objet</button></div>' : '') + '</section>';
-  return topbar() + '<main class="page"><div class="page-head"><img src="assets/badges/p02-3.webp" style="width:64px" alt=""><div><h1 class="h-title"><span class="gold-text">Trésors des équipes</span></h1><div class="muted small">' + esc(C().name) + ' · ' + esc(a.title) + ' · monnaie : ' + esc(x.coin + ' ' + x.cur) + '</div></div><span class="sp"></span>' +
-    '<button class="btn" data-act="goldAll" data-id="5">+5 ' + esc(x.coin) + ' à toutes</button><button class="btn" data-act="goldAll" data-id="10">+10 à toutes</button><button class="btn btn-gold" data-act="printCerts">' + ico('p03-4') + 'Diplômes</button></div>' +
+  return topbar() + '<main class="page"><div class="page-head"><img src="assets/badges/p02-3.webp" style="width:64px" alt=""><div><h1 class="h-title"><span class="gold-text">Trésors des équipes</span></h1><div class="muted small">' + esc(C().name) + ' · ' + esc(a.title) + ' · monnaie : ' + coin(x) + ' ' + esc(x.cur) + '</div></div><span class="sp"></span>' +
+    '<button class="btn" data-act="goldAll" data-id="5">+5 ' + coin(x) + ' à toutes</button><button class="btn" data-act="goldAll" data-id="10">+10 à toutes</button><button class="btn btn-gold" data-act="printCerts">' + ico('p03-4') + 'Diplômes</button></div>' +
     '<section class="frame" style="margin-bottom:18px"><h3 class="h-sub">' + ico('p03-3') + '<span class="gold-text">Classement</span></h3>' + podiumHTML() + '</section>' +
     '<div class="grid cards">' + teams + '</div>' + shopEdit + '</main>';
 }
 function shopHTML(tid) {
   var a = A(), r = R(), t = find(C().teams, tid), x = U[a.universe]; if (!t) { return ''; }
   var w = W(r, tid);
-  return '<div class="row" style="gap:14px">' + crest(t, 'big') + '<div><h2 class="h-sub" style="margin:0"><span class="gold-text">Boutique — ' + esc(t.name) + '</span></h2><span class="coins">' + w.gold + ' ' + esc(x.coin + ' ' + x.cur) + '</span></div></div>' +
+  return '<div class="row" style="gap:14px">' + crest(t, 'big') + '<div><h2 class="h-sub" style="margin:0"><span class="gold-text">Boutique — ' + esc(t.name) + '</span></h2><span class="coins">' + w.gold + ' ' + coin(x) + ' ' + esc(x.cur) + '</span></div></div>' +
     map(a.items, function (it) {
-      return '<div class="shop-item">' + (isBadge(it.icon) ? '<img src="assets/badges/' + it.icon + '.webp" alt="">' : '<div class="emo-big">' + esc(it.icon) + '</div>') + '<div><b>' + esc(it.name) + '</b> <span class="small">(×' + (w.items[it.id] || 0) + ')</span><div class="small muted">' + esc(it.effect) + '</div></div>' +
-        '<div class="row"><button class="btn btn-gold btn-sm" data-act="buy" data-id="' + tid + '|' + it.id + '"' + (w.gold < it.price ? ' disabled' : '') + '>Acheter ' + it.price + ' ' + esc(x.coin) + '</button><button class="btn btn-sm" data-act="give" data-id="' + tid + '|' + it.id + '">Offrir</button></div></div>';
+      return '<div class="shop-item">' + (isBadge(it.icon) ? '<img src="' + src(it.icon) + '" alt="">' : '<div class="emo-big">' + esc(it.icon) + '</div>') + '<div><b>' + esc(it.name) + '</b> <span class="small">(×' + (w.items[it.id] || 0) + ')</span><div class="small muted">' + esc(it.effect) + '</div></div>' +
+        '<div class="row"><button class="btn btn-gold btn-sm" data-act="buy" data-id="' + tid + '|' + it.id + '"' + (w.gold < it.price ? ' disabled' : '') + '>Acheter ' + it.price + ' ' + coin(x) + '</button><button class="btn btn-sm" data-act="give" data-id="' + tid + '|' + it.id + '">Offrir</button></div></div>';
     });
 }
 function itemIconHTML(id) {
-  return '<h2 class="h-sub"><span class="gold-text">Icône de l’objet</span></h2><div class="icon-grid">' + map(ICONS, function (ic) { return '<button data-act="setItemIcon" data-id="' + id + '|' + ic + '"><img src="assets/badges/' + ic + '.webp" alt=""></button>'; }) + '</div>';
+  return '<h2 class="h-sub"><span class="gold-text">Icône de l’objet</span></h2><div class="icon-grid">' + map(ICONS, function (ic) { return '<button data-act="setItemIcon" data-id="' + id + '|' + ic + '"><img src="' + src(ic) + '" alt=""></button>'; }) + '</div>';
 }
 
 /* ---------------- Vue : Paramètres ---------------- */
@@ -1266,7 +1289,7 @@ function helpHTML() {
     ['p04-1', 'Validez, débloquez, récompensez', 'Validez élèves, équipes ou classe. Quand l’objectif est atteint, le passage s’ouvre et les équipes qui ont validé gagnent leur butin.'],
     ['p02-3', 'Dépensez les trésors', 'Les équipes achètent des pouvoirs (temps bonus, indice, seconde chance…) que vous déclenchez en un clic. En fin d’aventure : podium et diplômes à imprimer.']
   ];
-  return '<h2 class="h-title"><span class="gold-text">Comment ça marche ?</span></h2><div class="help-steps">' + map(steps, function (s, i) {
+  return '<div class="owl-head"><img src="assets/hibou/salut.webp" alt="Le hibou guide"><h2 class="h-title"><span class="gold-text">Comment ça marche ?</span></h2></div><div class="help-steps">' + map(steps, function (s, i) {
     return '<div class="help-step"><img src="assets/badges/' + s[0] + '.webp" alt=""><div><b class="cinzel" style="color:#fff3c4;font-size:18px">' + (i + 1) + '. ' + s[1] + '</b><div>' + s[2] + '</div></div></div>';
   }) + '</div><div class="row mt"><button class="btn btn-gold" data-act="wizard">▶ Commencer l’aventure</button></div>';
 }
@@ -1302,7 +1325,7 @@ function tick() {
   if (r.timer.end && left <= 5 && left > 0 && left !== lastBeep) { lastBeep = left; sfx('tick'); }
   if (!projected && r.timer.end && left <= 0) {
     r.timer = { end: 0, remaining: 0, total: 0 };
-    fire('Temps écoulé !', 'p04-2', 'time');
+    fire('Temps écoulé !', 'owl-temps', 'time');
     update();
   }
 }
@@ -1349,10 +1372,15 @@ var ACT = {
     each(C().teams, function (t) { var g = h.gains[t.id]; if (g) { var w = W(r, t.id); w.gold = Math.max(0, w.gold - g[0]); w.xp = Math.max(0, w.xp - g[1]); } });
     r.step = h.from; r.finished = false;
     var i = r.visited.lastIndexOf(h.from); if (i !== -1) { r.visited.splice(i, 1); }
-    r.event = null; sfx('undo'); toast('Retour à « ' + S().title + ' » (récompenses annulées).', 'p04-4'); update();
+    r.event = null; sfx('undo'); toast('Retour à « ' + S().title + ' » (récompenses annulées).', 'owl-dodo'); update();
   },
   resetRun: function () { ask('Recommencer l’aventure ?', 'La progression et les trésors de cette classe dans cette aventure seront effacés.', 'Recommencer', function () { delete state.runs[runKey()]; update(); }, true); },
   evt: function (id) { var e = EVENTS[Number(id)]; fire(e[0], e[1], 'event'); update(); },
+  draw: function () {
+    var list = activeTeams(); if (!list.length) { return; }
+    var t = list[Math.floor(Math.random() * list.length)];
+    fire('Tirage au sort !', 'x-de', 'event', t.name); update();
+  },
   evtFree: function () { var v = ($('evFree') || {}).value; if (v && v.replace(/\s/g, '')) { fire(v.slice(0, 120), 'p02-1', 'event'); update(); } },
   timer: function (id) { R().timer = { end: Date.now() + Number(id) * 1000, remaining: 0, total: Number(id) }; lastBeep = -1; update(); },
   timerCustom: function () { var m = num(($('tmin') || {}).value, 1, 120, 15); ACT.timer(m * 60); },
@@ -1467,7 +1495,7 @@ var ACT = {
   stuAbsent: function (id) { var f = findStudent(id); f.s.absent = !f.s.absent; update(); },
   stuDel: function (id) { var f = findStudent(id); f.t.students = f.t.students.filter(function (s) { return s.id !== id; }); closeModal(); update(); },
   stuMove: function (id) { var p = pair(id), f = findStudent(p[0]), t = find(C().teams, p[1]); if (f.t === t) { return; } f.t.students = f.t.students.filter(function (s) { return s.id !== f.s.id; }); t.students.push(f.s); closeModal(); update(); },
-  addTeam: function () { var c = C(), i = c.teams.length; c.teams.push({ id: uid(), name: 'Équipe ' + (i + 1), crest: CRESTS[i % CRESTS.length], color: COLORS[i % COLORS.length], students: [] }); update(); },
+  addTeam: function () { var c = C(), i = c.teams.length; c.teams.push({ id: uid(), name: 'Équipe ' + (i + 1), crest: CRESTS[i % CRESTS.length], color: CREST_COLORS[i % CREST_COLORS.length], students: [] }); update(); },
   delTeam: function (id) {
     var c = C(); if (c.teams.length < 2) { toast('Gardez au moins une équipe.', 'p04-2'); return; }
     var t = find(c.teams, id);
@@ -1496,7 +1524,7 @@ var ACT = {
     }, true);
   },
   crestPick: function (id) { openModal(function () { return crestHTML(id); }); },
-  setCrest: function (id) { var p = pair(id); find(C().teams, p[0]).crest = p[1]; update(); },
+  setCrest: function (id) { var p = pair(id), t = find(C().teams, p[0]), k = CRESTS.indexOf(p[1]); t.crest = p[1]; if (k !== -1) { t.color = CREST_COLORS[k]; } update(); },
   setColor: function (id) { var p = pair(id); find(C().teams, p[0]).color = p[1]; update(); },
 
   /* projection */
@@ -1549,9 +1577,11 @@ function printCerts() {
   $('print').innerHTML = map(list, function (t, i) {
     var w = W(r, t.id), rk = rankOf(w.xp), names = [];
     each(t.students, function (s) { names.push(esc(s.name)); });
-    return '<div class="cert"><img class="e" src="assets/l2-embleme.webp" alt=""><h1>Diplôme d’aventurier</h1><p>décerné à l’équipe</p><div class="tn">' + esc(t.crest) + ' ' + esc(t.name) + '</div>' +
+    return '<div class="cert"><img class="bg" src="assets/diplome.webp" alt=""><div class="cert-in"><h1>Diplôme d’aventurier</h1><p>décerné à l’équipe</p>' +
+      '<div class="tn">' + (has(CRESTS, t.crest) ? '<img src="assets/blasons/' + t.crest + '.webp" alt="">' : esc(t.crest)) + '<span>' + esc(t.name) + '</span></div>' +
       '<p class="members">' + names.join(' · ') + '</p><p>pour avoir mené l’aventure <b>« ' + esc(a.title) + ' »</b> (' + esc(x.name) + ')</p>' +
-      '<p>' + (i + 1) + '<sup>e</sup> place · ' + w.gold + ' ' + esc(x.cur) + ' · rang <b>' + rk.name + '</b> (niveau ' + rk.level + ')</p><div class="dt">' + esc(C().name) + ' · ' + today() + '</div><div class="sig">Le maître du jeu</div></div>';
+      '<p>' + (i ? (i + 1) + '<sup>e</sup>' : '1<sup>re</sup>') + ' place · ' + w.gold + ' ' + esc(x.cur) + ' · rang <b>' + rk.name + '</b> (niveau ' + rk.level + ')</p></div>' +
+      '<div class="dt">' + esc(C().name) + '<br>' + today() + '</div><div class="sig">Le maître du jeu</div></div>';
   });
   setTimeout(function () { window.print(); }, 300);
 }
