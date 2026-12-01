@@ -30,9 +30,20 @@ Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (loc
 - `hibou/` : les 6 poses détourées (salut, bravo, chut, temps, indice, dodo), utilisées dans l'aide, le lancement, les événements, le sablier, l'annulation et la fin d'aventure.
 - Un décor propre à une seule aventure peut aussi être importé depuis l'Atelier (1,5 Mo max, stocké dans le navigateur).
 
+## Langues (FR · EN · ES · DE)
+- **Langue de l'interface** (Paramètres, ou FR/EN/ES/DE en haut à droite de l'accueil) : la régie, pour le professeur.
+- **Langue de chaque aventure** (Atelier → « Langue de l'aventure ») : tout ce que voient les élèves (projection, « Vous êtes ici », animations, événements, monnaie, rangs, barre de pilotage, diplômes). Exemple : régie en français, aventure projetée en anglais.
+- **8 aventures modèles entièrement rédigées dans les 4 langues** (récits, consignes, boutique) : Aventures → « Pack des 8 aventures modèles » → choisir la langue → Ajouter.
+- Noms d'équipe laissés vides : ils s'adaptent à la langue de l'aventure (Équipe 1, Team 1, Equipo 1…).
+- Option : une version traduite de la maquette d'accueil se dépose sous `assets/l6-accueil-en.webp`, `-es.webp` ou `-de.webp` ; sans fichier, l'accueil garde la maquette française.
+
 ## Utilisation en classe
-- **Projeter** : ouvre une 2ᵉ fenêtre synchronisée à glisser sur le vidéoprojecteur (touche F = plein écran). Cliquez une fois sur « Activer le son ».
-- **Plein écran** : projette sur l'écran actuel (Échap pour revenir).
+- **Vidéoprojecteur en clone ou TBI** : cliquez sur « Plein écran » et pilotez tout depuis la projection, sans jamais montrer la régie aux élèves :
+  - bougez la souris (ou touchez le haut de l'écran) : une barre apparaît en haut avec les passages, le sablier, les événements et le tirage au sort, puis se cache seule (📌 pour la garder) ;
+  - cliquez sur une équipe en bas de l'écran pour la valider (ou valider ses élèves) et lui donner des pièces ;
+  - raccourcis : `1`…`9` valider l'équipe n°, `Entrée` ouvrir le passage, `Maj+Entrée` forcer, `←` annuler, `T` sablier 3 min, `Espace` pause, `+` une minute, `B` bravo, `D` tirage au sort, `H` garder la barre, `?` aide, `Échap` revenir à la régie.
+- **Deux écrans en mode étendu** :
+  - **Projeter** : ouvre une 2ᵉ fenêtre synchronisée à glisser sur le vidéoprojecteur (touche F = plein écran). Cliquez une fois sur « Activer le son ».
 - Les récompenses d'une étape vont aux équipes qui l'ont validée au moment du passage. « Annuler » revient en arrière et retire ces récompenses.
 
 ## Technique
