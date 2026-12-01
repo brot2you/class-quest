@@ -60,6 +60,14 @@ Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (loc
 - **QR code** automatique en projection quand l'étape a un lien de document (bibliothèque qrcode-generator, MIT, intégrée).
 - **Musique d'ambiance** générée en Web Audio, différente pour chaque univers (bouton ♪ ou `M`).
 
+## Clés, portes et coffres (v3.7)
+- **Clés** : chaque équipe a son trousseau 🗝️. On en gagne en validant une étape « qui donne une clé », dans un coffre, en l'achetant à la boutique (20 pièces) ou avec le bouton « Donner une clé ».
+- **Portes verrouillées** : une étape peut demander 1 à 6 clés. Le passage reste fermé tant que les équipes n'ont pas utilisé assez de clés (plusieurs équipes peuvent coopérer). Dans les aventures modèles, « La galerie » (route secrète du carrefour) demande 2 clés et cache un coffre ; la 1re étape donne une clé à chaque équipe qui la valide.
+- **Coffres** : bouton « Ouvrir un coffre » (ou coffre caché dans une étape). L'équipe tire au hasard une clé, des pièces ou un objet. Les objets vont dans son inventaire et s'utilisent en classe (« Utiliser » projette l'effet). Contenu et chances réglables dans Trésors → Contenu des coffres.
+- **Pouvoir bonus** : choisir l'équipe puis le pouvoir offert (ou au hasard).
+- **Bouclier** : si l'équipe en possède un, la fenêtre de malédiction propose de l'utiliser pour l'annuler.
+- En projection, cliquez sur une équipe : ± clé, ouvrir un coffre, utiliser une clé sur la porte.
+
 ## Technique
 - Un seul `index.html`, JavaScript **ES5** (pas de flèches, de gabarits ni de `?.`), données des univers et des modèles dans des blocs `<script type="application/json">`.
 - Aucune `alert()`, `confirm()` ni `prompt()` : modales maison (compatibles iOS).
