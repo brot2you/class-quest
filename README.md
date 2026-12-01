@@ -41,10 +41,24 @@ Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (loc
 - **Vidéoprojecteur en clone ou TBI** : cliquez sur « Plein écran » et pilotez tout depuis la projection, sans jamais montrer la régie aux élèves :
   - bougez la souris (ou touchez le haut de l'écran) : une barre apparaît en haut avec les passages, le sablier, les événements et le tirage au sort, puis se cache seule (📌 pour la garder) ;
   - cliquez sur une équipe en bas de l'écran pour la valider (ou valider ses élèves) et lui donner des pièces ;
-  - raccourcis : `1`…`9` valider l'équipe n°, `Entrée` ouvrir le passage, `Maj+Entrée` forcer, `←` annuler, `T` sablier 3 min, `Espace` pause, `+` une minute, `B` bravo, `D` tirage au sort, `H` garder la barre, `?` aide, `Échap` revenir à la régie.
+  - raccourcis : `1`…`9` valider l'équipe n°, `Entrée` ouvrir le passage, `Maj+Entrée` forcer, `←` annuler, `T` sablier 3 min, `Espace` pause, `+` une minute, `B` bravo, `D` tirage au sort, `H` garder la barre, `X` carte du destin, `C` défi éclair, `Q` quête secondaire, `M` musique, `?` aide, `Échap` revenir à la régie.
 - **Deux écrans en mode étendu** :
   - **Projeter** : ouvre une 2ᵉ fenêtre synchronisée à glisser sur le vidéoprojecteur (touche F = plein écran). Cliquez une fois sur « Activer le son ».
 - Les récompenses d'une étape vont aux équipes qui l'ont validée au moment du passage. « Annuler » revient en arrière et retire ces récompenses.
+
+## Pendant l'activité (v3.6)
+- **Univers neutre « Classic Quest »** : carte sobre sans thème, pièces « Points », aventure « Ma séance » à remplir (bouton « Neutre » sur l'accueil).
+- **Cartes du destin** : paquet propre à chaque univers, modifiable dans l'atelier (texte, cible, pièces). Tirage au bouton, touche `X`, ou automatique à mi-temps du sablier (Paramètres).
+- **Défi éclair** (60 s) et **quêtes secondaires** individuelles : +10 ⭐ pour l'élève, +5 XP pour l'équipe, classement « Héros du jour » dans Trésors.
+- **Système des cœurs** : 3 cœurs par équipe, −/+ (la fée 🧚 donne un cœur en plus), 💀 en dessous de zéro. « Bilan des cœurs » convertit : 3 = 5 pts, 2 = 3, 1 = 1, 0 = 0, −1 par crâne, puis remet 3 cœurs. Désactivable dans Paramètres.
+- **Malédictions** (💀) : raisons prêtes à l'emploi, l'équipe perd un cœur (ou 2 pièces si les cœurs sont désactivés).
+- **Coffre collectif** : toutes les pièces gagnées le remplissent ; paliers (100, 250, 500, 800) modifiables dans Trésors, remise à zéro possible.
+- **Boutique** en deux rayons : pouvoirs du jeu et **récompenses en classe** (choisir sa place, joker devoir, DJ de la classe…).
+- **Boss final** : étape avec barre de vie (12 PV par défaut), un coup par bonne réponse (+1 pièce), touches `1`…`9` en projection. Le passage reste fermé tant que le boss n'est pas vaincu.
+- **Mot de passe** : l'étape s'ouvre quand la classe trouve le mot (accents, majuscules et ponctuation ignorés) ; cases vides en projection.
+- **Useful language / phrases utiles** par étape, affichées en projection.
+- **QR code** automatique en projection quand l'étape a un lien de document (bibliothèque qrcode-generator, MIT, intégrée).
+- **Musique d'ambiance** générée en Web Audio, différente pour chaque univers (bouton ♪ ou `M`).
 
 ## Technique
 - Un seul `index.html`, JavaScript **ES5** (pas de flèches, de gabarits ni de `?.`), données des univers et des modèles dans des blocs `<script type="application/json">`.
